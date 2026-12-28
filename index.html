@@ -3,8 +3,15 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Kanishkar | Full Stack Developer</title>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+<title>Kanishkar | React Native Developer</title>
+<meta name="description" content="Kanishkar — React Native developer with 6 production apps live on Google Play and the App Store. Real-time video, payments, push notifications, OTA updates.">
+<meta property="og:title" content="Kanishkar | React Native Developer">
+<meta property="og:description" content="6 React Native / Expo apps live on Google Play and the App Store.">
+<meta property="og:image" content="kanishkar-portrait.jpg">
+<meta name="theme-color" content="#070c18">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
 <style>
   *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 
@@ -18,649 +25,517 @@
     --muted: #8b9ab5;
     --accent: #4a7ff4;
     --accent-light: #7aa8f8;
-    --accent-glow: rgba(74,127,244,0.2);
+    --violet: #a78bfa;
     --green: #4ade80;
   }
 
   html { scroll-behavior: smooth; }
-
   body {
-    background: var(--bg);
-    color: var(--text);
-    font-family: 'Inter', sans-serif;
-    min-height: 100vh;
-    overflow-x: hidden;
+    background: var(--bg); color: var(--text);
+    font-family: 'Inter', system-ui, sans-serif;
+    min-height: 100vh; overflow-x: hidden;
+    -webkit-font-smoothing: antialiased;
   }
+  a { color: inherit; }
+
+  /* ── BACKGROUND ── */
+  #starfield { position: fixed; inset: 0; width: 100%; height: 100%; z-index: 0; pointer-events: none; }
+  .nebula { position: fixed; border-radius: 50%; filter: blur(90px); pointer-events: none; z-index: 0; animation: nebula-drift 22s ease-in-out infinite alternate; }
+  .nebula-1 { width: 560px; height: 460px; background: radial-gradient(ellipse, rgba(74,127,244,0.13) 0%, transparent 70%); top: -120px; left: -120px; }
+  .nebula-2 { width: 620px; height: 520px; background: radial-gradient(ellipse, rgba(139,92,246,0.11) 0%, transparent 70%); top: 25%; right: -180px; animation-delay: -8s; }
+  @keyframes nebula-drift {
+    0% { transform: translate(0,0) scale(1); }
+    50% { transform: translate(40px,-30px) scale(1.08); }
+    100% { transform: translate(-20px,40px) scale(0.96); }
+  }
+  main, nav, footer { position: relative; z-index: 1; }
 
   /* ── NAV ── */
   nav {
     position: fixed; top: 0; left: 0; right: 0; z-index: 100;
     display: flex; justify-content: space-between; align-items: center;
-    padding: 1.25rem 4rem;
-    background: rgba(7,12,24,0.85);
-    backdrop-filter: blur(14px);
+    padding: 1.1rem 4rem;
+    background: rgba(7,12,24,0.78); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px);
     border-bottom: 1px solid var(--border);
   }
   .nav-logo {
-    font-size: 17px; font-weight: 800; letter-spacing: 0.04em;
-    color: var(--accent);
+    font-size: 17px; font-weight: 800; letter-spacing: 0.04em; text-decoration: none;
+    background: linear-gradient(90deg, var(--accent) 0%, var(--violet) 40%, var(--accent-light) 60%, var(--accent) 100%);
+    background-size: 200% auto; -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent;
+    animation: shimmer 4s linear infinite;
   }
-  .nav-logo span { color: var(--text); }
-  .nav-links { display: flex; gap: 2.5rem; list-style: none; }
-  .nav-links a {
-    font-size: 13px; color: var(--muted); text-decoration: none;
-    font-weight: 500; letter-spacing: 0.02em; transition: color 0.2s; cursor: pointer;
-  }
+  @keyframes shimmer { to { background-position: 200% center; } }
+  .nav-links { display: flex; gap: 2.25rem; list-style: none; align-items: center; }
+  .nav-links a { font-size: 13px; color: var(--muted); text-decoration: none; font-weight: 500; transition: color 0.2s; }
   .nav-links a:hover { color: var(--accent-light); }
+  .nav-cta {
+    padding: 8px 16px; border-radius: 50px; border: 1px solid var(--border-blue);
+    color: var(--accent-light) !important; font-weight: 600 !important;
+  }
+  .nav-cta:hover { background: rgba(74,127,244,0.12); }
 
   /* ── HERO ── */
   .hero {
-    min-height: 100vh;
-    position: relative;
-    display: flex;
-    align-items: center;
-    overflow: hidden;
+    min-height: 100vh; position: relative;
+    display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr);
+    align-items: center; gap: 1rem;
+    padding: 6.5rem 4rem 5.5rem 5rem;
   }
-
-  /* radial glow behind text */
   .hero::before {
-    content: '';
-    position: absolute; top: 0; left: 0; right: 0; bottom: 0;
-    background:
-      radial-gradient(ellipse 60% 70% at 25% 50%, rgba(74,127,244,0.1) 0%, transparent 65%),
-      radial-gradient(ellipse 40% 50% at 10% 80%, rgba(74,127,244,0.06) 0%, transparent 60%);
-    pointer-events: none; z-index: 1;
+    content: ''; position: absolute; inset: 0; pointer-events: none;
+    background: radial-gradient(ellipse 55% 60% at 22% 50%, rgba(74,127,244,0.10) 0%, transparent 65%);
   }
-
-  /* photo on right side of hero */
-  .hero-photo-side {
-    position: absolute; right: 0; top: 68px; bottom: 0;
-    width: 72%; overflow: hidden; z-index: 0;
+  @media (min-height: 1100px) { .hero { min-height: 900px; } }
+  .hero-content { position: relative; display: flex; flex-direction: column; gap: 1.2rem; }
+  .hero-status {
+    display: inline-flex; align-items: center; gap: 8px; align-self: flex-start;
+    font-size: 12px; font-weight: 600; color: var(--green);
+    padding: 6px 14px 6px 10px; border-radius: 50px;
+    background: rgba(74,222,128,0.08); border: 1px solid rgba(74,222,128,0.25);
   }
-  /* fade left edge into dark bg */
-  .hero-photo-side::before {
-    content: '';
-    position: absolute; inset: 0; z-index: 1;
-    background: linear-gradient(
-      to right,
-      var(--bg) 0%,
-      rgba(7,12,24,0.99) 18%,
-      rgba(7,12,24,0.9) 32%,
-      rgba(7,12,24,0.55) 52%,
-      rgba(7,12,24,0.15) 72%,
-      transparent 88%
-    );
+  .avail-dot { width: 7px; height: 7px; border-radius: 50%; background: var(--green); animation: avail-pulse 1.6s ease-in-out infinite; }
+  @keyframes avail-pulse {
+    0%,100% { box-shadow: 0 0 0 0 rgba(74,222,128,0.7); }
+    50% { box-shadow: 0 0 0 6px rgba(74,222,128,0); }
   }
-  /* subtle bottom fade */
-  .hero-photo-side::after {
-    content: '';
-    position: absolute; bottom: 0; left: 0; right: 0; z-index: 1;
-    height: 15%;
-    background: linear-gradient(to top, var(--bg) 0%, transparent 100%);
-  }
-  .hero-photo {
-    width: 100%; height: 100%;
-    object-fit: cover; object-position: 55% 12%;
-    display: block;
-    filter: brightness(0.9) contrast(1.05);
-  }
-
-  /* text content */
-  .hero-content {
-    position: relative; z-index: 2;
-    width: 52%;
-    padding: 8rem 3rem 10rem 5rem;
-    display: flex; flex-direction: column; gap: 1.25rem;
-  }
-  .hero-hi {
-    font-size: 15px; font-weight: 600;
-    color: var(--accent-light); letter-spacing: 0.14em; text-transform: uppercase;
-  }
+  .hero-hi { font-size: 15px; font-weight: 600; color: var(--accent-light); letter-spacing: 0.14em; text-transform: uppercase; }
   .hero-name {
-    font-size: clamp(52px, 7.5vw, 92px);
-    font-weight: 900; line-height: 0.95;
-    letter-spacing: -0.025em; color: var(--text);
+    font-size: clamp(52px, 7vw, 92px); font-weight: 900; line-height: 0.95; letter-spacing: -0.025em;
+    text-shadow: 0 0 50px rgba(74,127,244,0.28);
   }
   .hero-role {
     display: flex; align-items: center; gap: 14px;
-    font-size: clamp(14px, 1.8vw, 20px);
-    font-weight: 700; letter-spacing: 0.14em;
+    font-size: clamp(14px, 1.7vw, 19px); font-weight: 700; letter-spacing: 0.14em;
     color: var(--accent); text-transform: uppercase;
-    margin-top: 0.25rem;
   }
-  .hero-role-line { flex: 0 0 56px; height: 3px; background: var(--accent); border-radius: 2px; }
-  .hero-desc {
-    font-size: 15px; color: var(--muted); line-height: 1.85; max-width: 400px;
-  }
+  .hero-role-line { flex: 0 0 56px; height: 3px; background: var(--accent); border-radius: 2px; box-shadow: 0 0 12px rgba(74,127,244,0.7); }
+  .hero-desc { font-size: 15.5px; color: var(--muted); line-height: 1.8; max-width: 470px; }
+  .hero-desc strong { color: var(--text); font-weight: 600; }
 
-  /* tech stack */
-  .tech-label {
-    font-size: 11px; font-weight: 700; letter-spacing: 0.16em;
-    text-transform: uppercase; color: var(--accent); margin-top: 0.5rem;
-  }
-  .tech-icons { display: flex; flex-wrap: wrap; gap: 1.25rem; align-items: flex-end; }
-  .tech-item {
-    display: flex; flex-direction: column; align-items: center; gap: 5px;
-  }
-  .tech-item img {
-    width: 38px; height: 38px;
-    filter: drop-shadow(0 0 6px rgba(74,127,244,0.25));
-    transition: transform 0.25s, filter 0.25s;
-  }
-  .tech-item:hover img { transform: translateY(-4px); filter: drop-shadow(0 6px 12px rgba(74,127,244,0.55)); }
-  .tech-item span { font-size: 9px; color: var(--muted); letter-spacing: 0.06em; text-transform: uppercase; font-weight: 600; }
-  .tech-badge {
-    width: 38px; height: 38px; border-radius: 9px;
-    display: flex; align-items: center; justify-content: center;
-    font-size: 10px; font-weight: 800; color: #fff; letter-spacing: 0.02em;
-    transition: transform 0.25s;
-  }
-  .tech-item:hover .tech-badge { transform: translateY(-4px); }
+  .hero-metrics { display: flex; gap: 2rem; margin-top: 0.25rem; flex-wrap: wrap; }
+  .metric-num { font-size: 28px; font-weight: 900; line-height: 1; color: var(--text); }
+  .metric-num span { color: var(--accent); }
+  .metric-label { font-size: 10.5px; color: var(--muted); letter-spacing: 0.1em; text-transform: uppercase; font-weight: 600; margin-top: 6px; }
 
-  /* CTA */
-  .hero-cta { display: flex; gap: 1rem; margin-top: 0.5rem; align-items: center; }
+  .tech-icons { display: flex; flex-wrap: wrap; gap: 0.6rem; margin-top: 0.25rem; }
+  .tech-chip {
+    display: inline-flex; align-items: center; gap: 7px;
+    font-size: 11.5px; font-weight: 600; color: var(--text);
+    padding: 6px 12px 6px 7px; border-radius: 50px;
+    background: rgba(255,255,255,0.03); border: 1px solid var(--border);
+    transition: border-color 0.2s, transform 0.2s;
+  }
+  .tech-chip:hover { border-color: var(--border-blue); transform: translateY(-2px); }
+  .tech-chip img, .tech-chip .tb { width: 18px; height: 18px; border-radius: 5px; }
+  .tech-chip .tb { display: inline-flex; align-items: center; justify-content: center; font-size: 8px; font-weight: 800; color: #fff; }
+
+  .hero-cta { display: flex; gap: 1rem; margin-top: 0.4rem; align-items: center; flex-wrap: wrap; }
   .btn-primary {
-    background: var(--accent); color: #fff;
-    border: none; padding: 13px 30px;
-    font-family: 'Inter', sans-serif; font-size: 13px; font-weight: 600;
-    cursor: pointer; letter-spacing: 0.06em;
-    border-radius: 50px; transition: all 0.25s;
-    display: flex; align-items: center; gap: 8px;
-    box-shadow: 0 4px 24px rgba(74,127,244,0.35);
+    background: var(--accent); color: #fff; border: none; padding: 13px 28px;
+    font-family: inherit; font-size: 13px; font-weight: 600; letter-spacing: 0.04em;
+    border-radius: 50px; cursor: pointer; text-decoration: none;
+    display: inline-flex; align-items: center; gap: 8px;
+    box-shadow: 0 4px 24px rgba(74,127,244,0.35); transition: all 0.25s;
   }
-  .btn-primary:hover {
-    background: var(--accent-light);
-    box-shadow: 0 6px 32px rgba(74,127,244,0.55);
-    transform: translateY(-2px);
-  }
+  .btn-primary:hover { background: var(--accent-light); box-shadow: 0 6px 32px rgba(74,127,244,0.55); transform: translateY(-2px); }
   .btn-ghost {
-    background: transparent; color: var(--text);
-    border: 1px solid var(--border-blue); padding: 13px 30px;
-    font-family: 'Inter', sans-serif; font-size: 13px; font-weight: 500;
-    cursor: pointer; letter-spacing: 0.06em; border-radius: 50px;
-    transition: all 0.25s; text-decoration: none; display: inline-flex; align-items: center;
+    background: transparent; color: var(--text); border: 1px solid var(--border-blue); padding: 13px 26px;
+    font-family: inherit; font-size: 13px; font-weight: 500; letter-spacing: 0.04em; border-radius: 50px;
+    text-decoration: none; display: inline-flex; align-items: center; gap: 8px; transition: all 0.25s;
   }
   .btn-ghost:hover { border-color: var(--accent); color: var(--accent-light); transform: translateY(-2px); }
 
-  /* ── CONTACT BAR (hero bottom) ── */
+  /* 3D stage */
+  .stage-wrap { position: relative; height: min(78vh, 720px); min-height: 520px; }
+  #phone3d { position: absolute; inset: 0; cursor: grab; touch-action: pan-y; }
+  #phone3d:active { cursor: grabbing; }
+  #phone3d canvas.gl { position: absolute; inset: 0; width: 100% !important; height: 100% !important; opacity: 0; transition: opacity 0.8s ease; }
+  #phone3d.ready canvas.gl { opacity: 1; }
+  #phone3d.ready .phone-fallback { opacity: 0; pointer-events: none; }
+  .phone-fallback {
+    position: absolute; left: 50%; top: 46%; transform: translate(-50%, -50%) perspective(1000px) rotateY(-14deg) rotateX(4deg);
+    transition: opacity 0.6s ease;
+  }
+  .phone-fallback .mock-phone { width: 230px; }
+
+  .stage-glow {
+    position: absolute; left: 50%; top: 46%; width: 70%; aspect-ratio: 1; transform: translate(-50%,-50%);
+    background: radial-gradient(circle, rgba(74,127,244,0.22) 0%, rgba(139,92,246,0.10) 40%, transparent 68%);
+    filter: blur(10px); pointer-events: none;
+  }
+
+  .float-chip {
+    position: absolute; z-index: 2; pointer-events: none;
+    display: flex; align-items: center; gap: 10px;
+    padding: 10px 14px 10px 10px; border-radius: 14px;
+    background: rgba(13,20,38,0.72); border: 1px solid rgba(255,255,255,0.09);
+    backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px);
+    box-shadow: 0 12px 40px rgba(0,0,0,0.35);
+    animation: chip-float 6s ease-in-out infinite;
+  }
+  .float-chip .ic { width: 30px; height: 30px; border-radius: 9px; display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+  .float-chip .t1 { font-size: 12px; font-weight: 700; color: var(--text); white-space: nowrap; }
+  .float-chip .t2 { font-size: 10.5px; color: var(--muted); white-space: nowrap; margin-top: 2px; }
+  .chip-a { top: 12%; left: 0%; }
+  .chip-b { top: 30%; right: 0%; animation-delay: -1.5s; }
+  .chip-c { bottom: 26%; left: 2%; animation-delay: -3s; }
+  .chip-d { bottom: 12%; right: 4%; animation-delay: -4.5s; }
+  @keyframes chip-float { 0%,100% { transform: translateY(0); } 50% { transform: translateY(-10px); } }
+
+  .app-switcher {
+    position: absolute; left: 50%; bottom: 0; transform: translateX(-50%); z-index: 3;
+    display: flex; flex-direction: column; align-items: center; gap: 10px;
+  }
+  .app-switcher-label { font-size: 12px; font-weight: 600; color: var(--text); letter-spacing: 0.02em; min-height: 16px; }
+  .app-switcher-label span { color: var(--muted); font-weight: 500; }
+  .app-dots { display: flex; gap: 8px; }
+  .app-dot {
+    width: 9px; height: 9px; border-radius: 50px; border: none; cursor: pointer; padding: 0;
+    background: rgba(255,255,255,0.18); transition: all 0.3s;
+  }
+  .app-dot.active { width: 26px; background: var(--dot, var(--accent)); }
+  .stage-hint { font-size: 10.5px; color: var(--muted); letter-spacing: 0.08em; text-transform: uppercase; opacity: 0.7; }
+
+  /* contact bar */
   .hero-bar {
-    position: absolute; bottom: 0; left: 0; right: 0; z-index: 3;
-    background: rgba(8,13,26,0.92);
-    backdrop-filter: blur(10px);
+    position: absolute; bottom: 0; left: 0; right: 0;
+    background: rgba(8,13,26,0.9); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px);
     border-top: 1px solid var(--border);
-    padding: 0.9rem 5rem;
-    display: flex; align-items: center;
+    padding: 0.85rem 5rem; display: flex; align-items: center; flex-wrap: wrap;
   }
   .bar-item {
     display: flex; align-items: center; gap: 9px;
-    font-size: 12px; color: var(--muted); font-weight: 500;
-    text-decoration: none; white-space: nowrap;
-    padding: 0 1.75rem; border-right: 1px solid var(--border);
-    transition: color 0.2s;
+    font-size: 12px; color: var(--muted); font-weight: 500; text-decoration: none; white-space: nowrap;
+    padding: 0 1.6rem; border-right: 1px solid var(--border); transition: color 0.2s;
   }
   .bar-item:first-child { padding-left: 0; }
   .bar-item:last-child { border-right: none; }
   .bar-item:hover { color: var(--accent-light); }
-  .bar-item svg { opacity: 0.55; flex-shrink: 0; }
+  .bar-item svg { opacity: 0.6; flex-shrink: 0; }
 
   /* ── SECTIONS ── */
   section { padding: 5.5rem 5rem; }
   .section-label {
     display: flex; align-items: center; gap: 12px;
-    font-size: 11px; font-weight: 700; letter-spacing: 0.16em;
-    text-transform: uppercase; color: var(--accent); margin-bottom: 2.5rem;
+    font-size: 11px; font-weight: 700; letter-spacing: 0.16em; text-transform: uppercase;
+    color: var(--accent); margin-bottom: 1rem;
   }
-  .section-label::before { content: ''; width: 28px; height: 3px; background: var(--accent); border-radius: 2px; }
+  .section-label::before { content: ''; width: 28px; height: 3px; background: var(--accent); border-radius: 2px; box-shadow: 0 0 8px rgba(74,127,244,0.6); }
+  .section-title { font-size: clamp(28px, 3.6vw, 44px); font-weight: 800; line-height: 1.12; letter-spacing: -0.015em; margin-bottom: 2.5rem; max-width: 900px; }
+  .section-title em { font-style: normal; color: var(--accent-light); }
 
   /* ── ABOUT ── */
-  .about-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 4rem; align-items: start; }
-  .about-heading { font-size: clamp(28px, 4vw, 50px); font-weight: 800; line-height: 1.1; margin-bottom: 1.5rem; }
-  .about-heading em { font-style: normal; color: var(--accent-light); }
-  .about-body { font-size: 14px; color: var(--muted); line-height: 1.9; }
+  .about-grid { display: grid; grid-template-columns: 360px 1fr; gap: 4rem; align-items: center; }
+  .portrait {
+    position: relative; border-radius: 24px; padding: 2px;
+    background: linear-gradient(150deg, rgba(74,127,244,0.7), rgba(167,139,250,0.4) 45%, rgba(255,255,255,0.05));
+    box-shadow: 0 30px 80px rgba(0,0,0,0.45);
+  }
+  .portrait img { display: block; width: 100%; aspect-ratio: 4 / 5; object-fit: cover; object-position: 50% 20%; border-radius: 22px; }
+  .portrait-tag {
+    position: absolute; left: 16px; bottom: 16px; right: 16px;
+    display: flex; align-items: center; justify-content: space-between; gap: 10px;
+    padding: 12px 14px; border-radius: 14px;
+    background: rgba(7,12,24,0.78); border: 1px solid rgba(255,255,255,0.08);
+    backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px);
+  }
+  .portrait-tag b { font-size: 13px; display: block; }
+  .portrait-tag small { font-size: 11px; color: var(--muted); }
+  .about-body { font-size: 15px; color: var(--muted); line-height: 1.9; }
+  .about-body strong { color: var(--text); font-weight: 600; }
   .about-stats {
-    display: grid; grid-template-columns: 1fr 1fr; gap: 1px;
+    display: grid; grid-template-columns: repeat(4, 1fr); gap: 1px; margin-top: 2rem;
     background: var(--border); border: 1px solid var(--border); border-radius: 14px; overflow: hidden;
   }
-  .stat-box { background: var(--surface); padding: 2rem 1.5rem; transition: background 0.2s; }
+  .stat-box { background: var(--surface); padding: 1.5rem 1.25rem; transition: background 0.2s; }
   .stat-box:hover { background: var(--surface2); }
-  .stat-num { font-size: 40px; font-weight: 900; color: var(--accent); line-height: 1; margin-bottom: 6px; }
+  .stat-num { font-size: 34px; font-weight: 900; color: var(--accent); line-height: 1; margin-bottom: 6px; }
   .stat-label { font-size: 10px; color: var(--muted); letter-spacing: 0.1em; text-transform: uppercase; font-weight: 600; }
 
-  /* ── SKILLS ── */
-  .skills-grid {
-    display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 1px;
-    background: var(--border); border: 1px solid var(--border); border-radius: 14px; overflow: hidden;
+  /* ── CAPABILITIES ── */
+  .cap-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem; margin-bottom: 1.5rem; }
+  .cap {
+    position: relative; overflow: hidden;
+    background: var(--surface); border: 1px solid var(--border); border-radius: 16px; padding: 1.6rem 1.5rem;
+    transition: border-color 0.25s, transform 0.25s;
   }
-  .skill-col { background: var(--surface); padding: 2rem 1.5rem; }
-  .skill-col-title { font-size: 10px; font-weight: 700; color: var(--accent); letter-spacing: 0.14em; text-transform: uppercase; margin-bottom: 1.25rem; }
-  .skill-item { display: flex; align-items: center; gap: 10px; margin-bottom: 11px; font-size: 13px; color: var(--text); font-weight: 500; }
+  .cap:hover { border-color: var(--border-blue); transform: translateY(-3px); }
+  .cap::after {
+    content: ''; position: absolute; width: 160px; height: 160px; right: -60px; top: -60px; border-radius: 50%;
+    background: radial-gradient(circle, var(--c, rgba(74,127,244,0.18)), transparent 70%); pointer-events: none;
+  }
+  .cap-ic { width: 40px; height: 40px; border-radius: 12px; display: flex; align-items: center; justify-content: center; margin-bottom: 1rem; }
+  .cap h3 { font-size: 15.5px; font-weight: 700; margin-bottom: 6px; }
+  .cap p { font-size: 13px; color: var(--muted); line-height: 1.7; }
+  .cap .via { display: inline-block; margin-top: 10px; font-size: 10.5px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: var(--accent-light); }
+
+  .skills-grid {
+    display: grid; grid-template-columns: repeat(4, 1fr); gap: 1px;
+    background: var(--border); border: 1px solid var(--border); border-radius: 16px; overflow: hidden;
+  }
+  .skill-col { background: var(--surface); padding: 1.75rem 1.5rem; }
+  .skill-col-title { font-size: 10px; font-weight: 700; color: var(--accent); letter-spacing: 0.14em; text-transform: uppercase; margin-bottom: 1.1rem; }
+  .skill-item { display: flex; align-items: center; gap: 10px; margin-bottom: 10px; font-size: 13px; font-weight: 500; }
   .skill-dot { width: 5px; height: 5px; border-radius: 50%; background: var(--accent); flex-shrink: 0; box-shadow: 0 0 6px var(--accent); }
 
-  /* ── PROJECTS ── */
-  .projects-grid {
-    display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 1px;
-    background: var(--border); border: 1px solid var(--border); border-radius: 14px; overflow: hidden;
+  /* ── APPS ── */
+  .apps-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 1.25rem; }
+  .app-card {
+    position: relative; overflow: hidden;
+    display: grid; grid-template-columns: 170px 1fr; gap: 1.75rem; align-items: center;
+    background: var(--surface); border: 1px solid var(--border); border-radius: 20px;
+    padding: 1.75rem 1.75rem 1.75rem 1.5rem;
+    transition: border-color 0.3s, transform 0.3s;
   }
-  .project-card {
-    background: var(--surface); padding: 2.5rem 2rem;
-    transition: background 0.2s; position: relative; overflow: hidden;
+  .app-card:hover { border-color: color-mix(in srgb, var(--c1) 45%, transparent); transform: translateY(-3px); }
+  .app-card::before {
+    content: ''; position: absolute; left: -80px; top: 50%; width: 320px; height: 320px; transform: translateY(-50%);
+    background: radial-gradient(circle, color-mix(in srgb, var(--c1) 22%, transparent), transparent 65%);
+    pointer-events: none;
   }
-  .project-card:hover { background: var(--surface2); }
-  .project-card::before {
-    content: ''; position: absolute; top: 0; left: 0; right: 0; height: 3px;
-    background: transparent; transition: background 0.25s;
-  }
-  .project-card:hover::before { background: var(--accent); }
-  .project-number { font-size: 11px; color: var(--muted); margin-bottom: 1.25rem; letter-spacing: 0.1em; font-weight: 600; }
-  .project-title { font-size: 19px; font-weight: 700; margin-bottom: 0.8rem; line-height: 1.3; }
-  .project-desc { font-size: 13px; color: var(--muted); line-height: 1.8; margin-bottom: 1.5rem; }
-  .project-tags { display: flex; flex-wrap: wrap; gap: 6px; }
-  .tag {
-    font-size: 10px; font-weight: 600; letter-spacing: 0.06em; padding: 4px 12px;
-    border-radius: 50px; border: 1px solid rgba(255,255,255,0.1); color: var(--muted); text-transform: uppercase;
-  }
-  .tag.accent { border-color: rgba(74,127,244,0.4); color: var(--accent-light); background: rgba(74,127,244,0.08); }
+  .app-card.featured { grid-column: 1 / -1; grid-template-columns: 210px 1fr; padding: 2.25rem 2.5rem 2.25rem 2rem; }
+  .app-card.featured .mock-phone { width: 190px; }
 
-  .project-links { display: flex; gap: 10px; margin-bottom: 1.25rem; }
-  .project-link {
-    font-size: 11px; font-weight: 700; letter-spacing: 0.04em;
-    color: var(--accent-light); text-decoration: none;
-    border: 1px solid var(--border-blue); border-radius: 50px;
-    padding: 6px 14px; display: inline-flex; align-items: center; gap: 6px;
+  .mock { position: relative; display: flex; justify-content: center; perspective: 1000px; }
+  .mock-phone {
+    position: relative; width: 150px; padding: 6px; border-radius: 30px;
+    background: linear-gradient(145deg, #3a4152 0%, #151924 40%, #0b0e15 100%);
+    box-shadow:
+      inset 0 0 0 1px rgba(255,255,255,0.12),
+      0 30px 50px -10px rgba(0,0,0,0.6),
+      0 0 40px color-mix(in srgb, var(--c1, #4a7ff4) 20%, transparent);
+    transform: rotateY(-18deg) rotateX(6deg) rotateZ(1deg);
+    transition: transform 0.6s cubic-bezier(.2,.8,.2,1);
+  }
+  .app-card:hover .mock-phone { transform: rotateY(0) rotateX(0) rotateZ(0) translateY(-4px); }
+  .mock-phone canvas { display: block; width: 100%; height: auto; aspect-ratio: 600 / 1300; border-radius: 24px; background: #0b0e15; }
+  .mock-phone::after {
+    content: ''; position: absolute; inset: 6px; border-radius: 24px; pointer-events: none;
+    background: linear-gradient(120deg, rgba(255,255,255,0.16) 0%, transparent 28%, transparent 70%, rgba(255,255,255,0.05) 100%);
+  }
+
+  .app-meta { position: relative; }
+  .app-kicker { display: flex; align-items: center; gap: 10px; margin-bottom: 0.7rem; flex-wrap: wrap; }
+  .app-num { font-size: 11px; color: var(--muted); letter-spacing: 0.1em; font-weight: 700; }
+  .platform {
+    display: inline-flex; align-items: center; gap: 5px;
+    font-size: 10px; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase;
+    padding: 4px 10px; border-radius: 50px; color: var(--green);
+    background: rgba(74,222,128,0.08); border: 1px solid rgba(74,222,128,0.22);
+  }
+  .app-title { font-size: 21px; font-weight: 800; line-height: 1.25; margin-bottom: 4px; }
+  .app-sub { font-size: 13px; color: var(--c1); font-weight: 600; margin-bottom: 0.9rem; filter: brightness(1.25); }
+  .app-points { list-style: none; display: flex; flex-direction: column; gap: 8px; margin-bottom: 1.1rem; }
+  .app-points li { font-size: 13px; color: var(--muted); line-height: 1.7; display: flex; gap: 10px; }
+  .app-points li::before { content: ''; width: 6px; height: 6px; border-radius: 50%; background: var(--c1); margin-top: 8px; flex-shrink: 0; }
+  .app-foot { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+  .tags { display: flex; flex-wrap: wrap; gap: 6px; }
+  .tag {
+    font-size: 10px; font-weight: 600; letter-spacing: 0.05em; padding: 4px 11px; text-transform: uppercase;
+    border-radius: 50px; border: 1px solid rgba(255,255,255,0.1); color: var(--muted);
+  }
+  .tag.hl { border-color: color-mix(in srgb, var(--c1) 45%, transparent); color: var(--text); background: color-mix(in srgb, var(--c1) 12%, transparent); }
+  .store-links { display: flex; gap: 8px; }
+  .store-btn {
+    display: inline-flex; align-items: center; gap: 7px;
+    font-size: 11.5px; font-weight: 700; text-decoration: none; color: var(--text);
+    padding: 7px 13px; border-radius: 10px;
+    background: rgba(255,255,255,0.04); border: 1px solid rgba(255,255,255,0.12);
     transition: all 0.2s;
   }
-  .project-link:hover { background: rgba(74,127,244,0.12); border-color: var(--accent); transform: translateY(-2px); }
+  .store-btn:hover { background: rgba(255,255,255,0.09); border-color: rgba(255,255,255,0.25); transform: translateY(-2px); }
 
-  /* ── EXPERIENCE / EDUCATION ── */
+  .other-card {
+    margin-top: 1.25rem; display: flex; align-items: center; justify-content: space-between; gap: 2rem; flex-wrap: wrap;
+    background: var(--surface); border: 1px dashed rgba(255,255,255,0.12); border-radius: 20px; padding: 1.6rem 1.9rem;
+  }
+  .other-card h3 { font-size: 17px; font-weight: 700; margin-bottom: 4px; }
+  .other-card p { font-size: 13px; color: var(--muted); line-height: 1.7; max-width: 620px; }
+
+  /* ── EXPERIENCE ── */
   .exp-card {
-    background: var(--surface); border: 1px solid var(--border); border-radius: 14px;
-    padding: 2.5rem; position: relative; overflow: hidden;
+    background: var(--surface); border: 1px solid var(--border); border-radius: 16px;
+    padding: 2.25rem 2.5rem; position: relative; overflow: hidden;
   }
-  .exp-card::after {
-    content: ''; position: absolute; left: 0; top: 0; bottom: 0;
-    width: 3px; background: var(--accent); border-radius: 2px 0 0 2px;
-  }
-  .exp-card + .exp-card { margin-top: 1.5rem; }
-  .exp-header { display: flex; justify-content: space-between; align-items: flex-start; flex-wrap: wrap; gap: 1rem; margin-bottom: 2rem; }
-  .exp-role { font-size: 22px; font-weight: 700; margin-bottom: 4px; }
+  .exp-card::after { content: ''; position: absolute; left: 0; top: 0; bottom: 0; width: 3px; background: linear-gradient(var(--accent), var(--violet)); }
+  .exp-card + .exp-card { margin-top: 1.25rem; }
+  .exp-header { display: flex; justify-content: space-between; align-items: flex-start; flex-wrap: wrap; gap: 1rem; margin-bottom: 1.6rem; }
+  .exp-role { font-size: 21px; font-weight: 700; margin-bottom: 4px; }
   .exp-company { font-size: 13px; color: var(--accent-light); font-weight: 500; }
-  .exp-date {
-    font-size: 11px; color: var(--muted); font-weight: 600;
-    padding: 6px 16px; border: 1px solid var(--border-blue); border-radius: 50px; white-space: nowrap;
-  }
-  .exp-bullets { list-style: none; display: flex; flex-direction: column; gap: 12px; }
+  .exp-date { font-size: 11px; color: var(--muted); font-weight: 600; padding: 6px 16px; border: 1px solid var(--border-blue); border-radius: 50px; white-space: nowrap; }
+  .exp-bullets { list-style: none; display: grid; grid-template-columns: 1fr 1fr; gap: 12px 2.5rem; }
   .exp-bullets li { font-size: 13px; color: var(--muted); line-height: 1.75; display: flex; gap: 12px; }
   .exp-bullets li::before { content: '→'; color: var(--accent); flex-shrink: 0; }
 
   /* ── CONTACT ── */
-  .contact-inner { max-width: 640px; }
-  .contact-heading { font-size: clamp(32px, 5vw, 60px); font-weight: 800; line-height: 1.05; letter-spacing: -0.02em; margin-bottom: 1.5rem; }
+  .contact-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 4rem; align-items: start; }
+  .contact-heading { font-size: clamp(34px, 5vw, 62px); font-weight: 800; line-height: 1.04; letter-spacing: -0.02em; margin-bottom: 1.25rem; }
   .contact-heading em { font-style: normal; color: var(--accent-light); }
   .contact-links {
     display: flex; flex-direction: column; gap: 1px;
-    background: var(--border); border: 1px solid var(--border); border-radius: 14px; overflow: hidden; margin-top: 2.5rem;
+    background: var(--border); border: 1px solid var(--border); border-radius: 16px; overflow: hidden;
   }
   .contact-row {
-    background: var(--surface); padding: 1.25rem 1.5rem;
-    display: flex; justify-content: space-between; align-items: center;
-    font-size: 13px; transition: background 0.2s; text-decoration: none; color: var(--text);
+    background: var(--surface); padding: 1.15rem 1.5rem; display: flex; justify-content: space-between; align-items: center;
+    text-decoration: none; color: var(--text); transition: background 0.2s;
   }
   .contact-row:hover { background: var(--surface2); }
   .contact-row-label { font-size: 10px; color: var(--muted); text-transform: uppercase; letter-spacing: 0.1em; font-weight: 700; margin-bottom: 3px; }
-  .contact-row-val { font-size: 13px; color: var(--text); }
-  .contact-row-arrow { color: var(--accent); font-size: 18px; }
+  .contact-row-val { font-size: 13.5px; }
+  .contact-row-arrow { color: var(--accent); font-size: 18px; transition: transform 0.2s; }
+  .contact-row:hover .contact-row-arrow { transform: translate(3px,-3px); }
 
-  /* ── FOOTER ── */
   footer {
     padding: 2rem 5rem; border-top: 1px solid var(--border);
     display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1rem;
   }
   .footer-note { font-size: 12px; color: var(--muted); }
   .avail-badge { display: flex; align-items: center; gap: 8px; font-size: 12px; color: var(--green); font-weight: 600; }
-  .avail-dot { width: 7px; height: 7px; border-radius: 50%; background: var(--green); animation: pulse 2s infinite; box-shadow: 0 0 8px var(--green); }
-  @keyframes pulse { 0%,100%{opacity:1;} 50%{opacity:0.25;} }
 
-  /* ── SCROLL REVEAL ── */
-  .reveal { opacity: 0; transform: translateY(24px); transition: opacity 0.65s ease, transform 0.65s ease; }
+  /* ── REVEAL ── */
+  .reveal { opacity: 0; transform: translateY(24px); transition: opacity 0.7s ease, transform 0.7s ease; }
   .reveal.visible { opacity: 1; transform: none; }
 
   /* ── RESPONSIVE ── */
+  @media (max-width: 1180px) {
+    .apps-grid { grid-template-columns: 1fr; }
+    .app-card.featured { grid-template-columns: 170px 1fr; padding: 1.75rem; }
+    .app-card.featured .mock-phone { width: 150px; }
+    .skills-grid { grid-template-columns: repeat(2, 1fr); }
+    .cap-grid { grid-template-columns: repeat(2, 1fr); }
+  }
   @media (max-width: 960px) {
-    .hero-photo-side { width: 75%; }
-    .hero-photo-side::before {
-      background: linear-gradient(
-        to right,
-        var(--bg) 0%,
-        rgba(7,12,24,0.95) 25%,
-        rgba(7,12,24,0.5) 55%,
-        transparent 100%
-      );
-    }
-    .hero-content { width: 70%; padding: 8rem 2rem 10rem 3rem; }
+    nav { padding: 1rem 1.5rem; }
+    .hero { grid-template-columns: minmax(0, 1fr); min-height: 0; padding: 6.5rem 2rem 0; }
+    .stage-wrap { height: 560px; min-height: 0; }
+    .hero-bar { position: relative; margin: 1rem -2rem 0; padding: 0.85rem 2rem; grid-column: 1 / -1; }
+    section { padding: 4.5rem 2rem; }
+    .about-grid { grid-template-columns: 1fr; gap: 2.5rem; }
+    .portrait { max-width: 360px; }
+    .contact-grid { grid-template-columns: 1fr; gap: 2rem; }
+    .exp-bullets { grid-template-columns: 1fr; }
+    footer { padding: 2rem; }
   }
   @media (max-width: 700px) {
-    nav { padding: 1rem 1.5rem; }
-    .nav-links { display: none; }
-    section { padding: 4rem 1.5rem; }
-
-    /* Hero */
-    .hero-content { width: 100%; padding: 6rem 1.5rem 8rem; }
-    .hero-name { font-size: clamp(42px, 13vw, 72px); }
-    .hero-role { font-size: 13px; }
-    .hero-desc { font-size: 13px; }
-    .hero-photo-side { width: 100%; top: 0; }
-    .hero-photo-side::before {
-      background: linear-gradient(
-        to right,
-        var(--bg) 0%,
-        rgba(7,12,24,0.98) 35%,
-        rgba(7,12,24,0.85) 60%,
-        rgba(7,12,24,0.4) 100%
-      );
-    }
-    .hero-cta { flex-wrap: wrap; }
-    .btn-primary, .btn-ghost { padding: 11px 22px; font-size: 12px; }
-
-    /* Contact bar — stack vertically on very small screens */
-    .hero-bar { padding: 0.75rem 1.5rem; flex-wrap: wrap; gap: 0.5rem; }
-    .bar-item { padding: 0.3rem 0.6rem; font-size: 11px; border-right: none; }
-
-    /* About */
-    .about-grid { grid-template-columns: 1fr; gap: 2rem; }
+    .nav-links li:not(:last-child) { display: none; }
+    .hero { padding: 6rem 1.25rem 0; }
+    .hero-name { font-size: clamp(44px, 14vw, 72px); }
+    .hero-desc { font-size: 14px; }
+    .stage-wrap { height: 500px; }
+    .chip-b, .chip-d { display: none; }
+    .chip-a { top: 4%; left: 0; } .chip-c { bottom: 22%; left: auto; right: 0; }
+    .hero-bar { margin: 1rem -1.25rem 0; padding: 0.75rem 1.25rem; gap: 0.4rem; }
+    .bar-item { padding: 0.25rem 0.75rem 0.25rem 0; border-right: none; font-size: 11.5px; }
+    section { padding: 4rem 1.25rem; }
     .about-stats { grid-template-columns: 1fr 1fr; }
-
-    /* Skills / Projects */
-    .skills-grid { grid-template-columns: 1fr 1fr; }
-    .projects-grid { grid-template-columns: 1fr; }
-
-    /* Experience */
+    .cap-grid, .skills-grid { grid-template-columns: 1fr; }
+    .app-card, .app-card.featured { grid-template-columns: 1fr; padding: 1.75rem 1.4rem; gap: 1.5rem; }
+    .app-card .mock-phone, .app-card.featured .mock-phone { width: 150px; transform: rotateY(-12deg) rotateX(4deg); }
+    .exp-card { padding: 1.75rem 1.5rem; }
     .exp-header { flex-direction: column; }
-    .exp-date { align-self: flex-start; }
-
-    footer { padding: 2rem 1.5rem; }
+    footer { padding: 2rem 1.25rem; }
   }
 
-  @media (max-width: 400px) {
-    .hero-name { font-size: 38px; }
-    .about-stats { grid-template-columns: 1fr; }
-    .skills-grid { grid-template-columns: 1fr; }
-    .tech-icons { gap: 0.9rem; }
-    .tech-item img, .tech-badge { width: 30px; height: 30px; }
-  }
-
-  /* Tagline */
-  .hero-tagline {
-    display: flex; align-items: center; gap: 12px;
-  }
-  .hero-tagline::before {
-    content: ''; width: 20px; height: 2px;
-    background: var(--accent); border-radius: 2px; flex-shrink: 0;
-  }
-  .tagline-text {
-    font-size: 15px; font-weight: 600;
-    color: var(--muted); letter-spacing: 0.03em;
-  }
-  .tagline-text em {
-    font-style: normal; color: var(--accent-light);
-    font-weight: 700;
-    background: linear-gradient(90deg, var(--accent), #a78bfa, var(--accent-light));
-    background-size: 200% auto;
-    -webkit-background-clip: text; background-clip: text;
-    -webkit-text-fill-color: transparent;
-    animation: logo-shimmer 3s linear infinite;
-  }
-
-  /* ── SPACE ANIMATIONS ── */
-
-  /* Starfield canvas */
-  #starfield {
-    position: fixed; top: 0; left: 0;
-    width: 100%; height: 100%;
-    z-index: 0; pointer-events: none;
-  }
-
-  /* Nebula glow blobs */
-  .nebula {
-    position: fixed; border-radius: 50%;
-    filter: blur(80px); pointer-events: none; z-index: 0;
-    animation: nebula-drift 18s ease-in-out infinite alternate;
-  }
-  .nebula-1 {
-    width: 500px; height: 400px;
-    background: radial-gradient(ellipse, rgba(74,127,244,0.12) 0%, transparent 70%);
-    top: -100px; left: -100px;
-    animation-duration: 20s;
-  }
-  .nebula-2 {
-    width: 600px; height: 500px;
-    background: radial-gradient(ellipse, rgba(139,92,246,0.1) 0%, transparent 70%);
-    top: 30%; right: -150px;
-    animation-duration: 25s; animation-delay: -8s;
-  }
-  .nebula-3 {
-    width: 400px; height: 350px;
-    background: radial-gradient(ellipse, rgba(20,184,166,0.08) 0%, transparent 70%);
-    bottom: 10%; left: 20%;
-    animation-duration: 22s; animation-delay: -4s;
-  }
-  @keyframes nebula-drift {
-    0%   { transform: translate(0, 0) scale(1); }
-    33%  { transform: translate(40px, -30px) scale(1.08); }
-    66%  { transform: translate(-20px, 50px) scale(0.95); }
-    100% { transform: translate(30px, 20px) scale(1.05); }
-  }
-
-
-  /* Floating particles */
-  .particles { position: fixed; inset: 0; z-index: 0; pointer-events: none; }
-  .particle {
-    position: absolute;
-    width: 3px; height: 3px;
-    background: radial-gradient(circle, rgba(74,127,244,0.9), transparent);
-    border-radius: 50%;
-    animation: float-up linear infinite;
-  }
-  @keyframes float-up {
-    0%   { transform: translateY(100vh) translateX(0) scale(0); opacity: 0; }
-    10%  { opacity: 1; transform: translateY(85vh) translateX(15px) scale(1); }
-    90%  { opacity: 0.6; }
-    100% { transform: translateY(-10vh) translateX(-10px) scale(0.5); opacity: 0; }
-  }
-
-  /* Glowing hero name */
-  .hero-name {
-    text-shadow: 0 0 40px rgba(74,127,244,0.25), 0 0 80px rgba(74,127,244,0.1);
-    animation: name-glow 4s ease-in-out infinite alternate;
-  }
-  @keyframes name-glow {
-    0%   { text-shadow: 0 0 40px rgba(74,127,244,0.2), 0 0 80px rgba(74,127,244,0.08); }
-    100% { text-shadow: 0 0 60px rgba(74,127,244,0.4), 0 0 120px rgba(74,127,244,0.15); }
-  }
-
-  /* Pulsing accent line on role */
-  .hero-role-line {
-    animation: line-pulse 2.5s ease-in-out infinite;
-  }
-  @keyframes line-pulse {
-    0%,100% { opacity: 1; box-shadow: 0 0 0 rgba(74,127,244,0); }
-    50%      { opacity: 0.7; box-shadow: 0 0 12px rgba(74,127,244,0.8); }
-  }
-
-  /* Typewriter cursor on hi */
-  .hero-hi::after {
-    content: '|';
-    animation: cursor-blink 1s step-end infinite;
-    color: var(--accent); margin-left: 2px;
-  }
-  @keyframes cursor-blink { 0%,100%{opacity:1;} 50%{opacity:0;} }
-
-  /* Glowing skill dots */
-  .skill-dot { animation: dot-pulse 2s ease-in-out infinite; }
-  @keyframes dot-pulse {
-    0%,100% { box-shadow: 0 0 4px var(--accent); transform: scale(1); }
-    50%      { box-shadow: 0 0 10px var(--accent), 0 0 20px rgba(74,127,244,0.4); transform: scale(1.3); }
-  }
-  .skill-item:nth-child(2) .skill-dot { animation-delay: 0.3s; }
-  .skill-item:nth-child(3) .skill-dot { animation-delay: 0.6s; }
-  .skill-item:nth-child(4) .skill-dot { animation-delay: 0.9s; }
-
-  /* Stat number count-up glow */
-  .stat-num { animation: stat-glow 3s ease-in-out infinite alternate; }
-  @keyframes stat-glow {
-    0%   { text-shadow: 0 0 0 transparent; }
-    100% { text-shadow: 0 0 20px rgba(74,127,244,0.5); }
-  }
-
-  /* Nav logo shimmer */
-  .nav-logo {
-    background: linear-gradient(90deg, var(--accent) 0%, #a78bfa 40%, var(--accent-light) 60%, var(--accent) 100%);
-    background-size: 200% auto;
-    -webkit-background-clip: text; background-clip: text;
-    -webkit-text-fill-color: transparent;
-    animation: logo-shimmer 4s linear infinite;
-  }
-  .nav-logo span { -webkit-text-fill-color: transparent; }
-  @keyframes logo-shimmer { to { background-position: 200% center; } }
-
-  /* Avail dot enhanced */
-  .avail-dot { animation: avail-pulse 1.5s ease-in-out infinite; }
-  @keyframes avail-pulse {
-    0%,100% { transform: scale(1); box-shadow: 0 0 0 0 rgba(74,222,128,0.7); }
-    50%      { transform: scale(1.1); box-shadow: 0 0 0 6px rgba(74,222,128,0); }
-  }
-
-  /* Tech icon hover orbit ring */
-  .tech-item { position: relative; }
-  .tech-item::before {
-    content: ''; position: absolute;
-    inset: -4px; border-radius: 50%;
-    border: 1px solid transparent;
-    transition: border-color 0.3s, box-shadow 0.3s;
-  }
-  .tech-item:hover::before {
-    border-color: rgba(74,127,244,0.4);
-    box-shadow: 0 0 12px rgba(74,127,244,0.2);
-    animation: orbit-spin 3s linear infinite;
-  }
-  @keyframes orbit-spin { to { transform: rotate(360deg); } }
-
-  /* Project card shine sweep */
-  .project-card::after {
-    content: ''; position: absolute; inset: 0;
-    background: linear-gradient(105deg, transparent 40%, rgba(255,255,255,0.04) 50%, transparent 60%);
-    transform: translateX(-100%); transition: transform 0.5s ease;
-  }
-  .project-card:hover::after { transform: translateX(100%); }
-
-  /* Section label pulse */
-  .section-label::before {
-    animation: bar-grow 1.5s ease-out forwards, bar-glow 3s ease-in-out infinite;
-  }
-  @keyframes bar-grow { from { width: 0; opacity: 0; } to { width: 28px; opacity: 1; } }
-  @keyframes bar-glow {
-    0%,100% { box-shadow: 0 0 0 transparent; }
-    50%      { box-shadow: 0 0 8px rgba(74,127,244,0.7); }
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { animation: none !important; transition: none !important; }
+    html { scroll-behavior: auto; }
+    .reveal { opacity: 1; transform: none; }
   }
 </style>
 </head>
 <body>
 
-<!-- ── SPACE LAYER ── -->
 <canvas id="starfield"></canvas>
 <div class="nebula nebula-1"></div>
 <div class="nebula nebula-2"></div>
-<div class="nebula nebula-3"></div>
-<div class="particles" id="particles"></div>
 
-<!-- ── NAV ── -->
 <nav>
-  <div class="nav-logo">K<span>ANISHKAR</span></div>
+  <a class="nav-logo" href="#home">KANISHKAR</a>
   <ul class="nav-links">
-    <li><a onclick="scroll2('about')">About</a></li>
-    <li><a onclick="scroll2('skills')">Skills</a></li>
-    <li><a onclick="scroll2('projects')">Projects</a></li>
-    <li><a onclick="scroll2('experience')">Experience</a></li>
-    <li><a onclick="scroll2('contact')">Contact</a></li>
+    <li><a href="#about">About</a></li>
+    <li><a href="#skills">Skills</a></li>
+    <li><a href="#apps">Apps</a></li>
+    <li><a href="#experience">Experience</a></li>
+    <li><a class="nav-cta" href="#contact">Hire me</a></li>
   </ul>
 </nav>
 
+<main>
+
 <!-- ── HERO ── -->
 <section class="hero" id="home">
-
-  <div class="hero-photo-side">
-    <img src="kanishkar.jpg.png" alt="Kanishkar" class="hero-photo">
-  </div>
-
   <div class="hero-content">
+    <div class="hero-status"><span class="avail-dot"></span> Open to React Native roles</div>
     <div class="hero-hi">Hi, I'm</div>
     <h1 class="hero-name">KANISHKAR</h1>
-    <div class="hero-role">
-      <span class="hero-role-line"></span>
-      Full Stack Developer
+    <div class="hero-role"><span class="hero-role-line"></span>React Native Developer</div>
+    <p class="hero-desc">I build and ship <strong>production mobile apps</strong> with React Native &amp; Expo: real-time video calling, Razorpay payments, push notifications and offline-safe order sync. My full-stack background (ASP.NET, SQL, Angular) means I can build the APIs my apps call.</p>
+
+    <div class="hero-metrics">
+      <div><div class="metric-num">6</div><div class="metric-label">Apps live</div></div>
+      <div><div class="metric-num">2<span>×</span></div><div class="metric-label">iOS + Android</div></div>
+      <div><div class="metric-num">1<span>+</span></div><div class="metric-label">Year shipping</div></div>
     </div>
-    <p class="hero-desc">Passionate Full Stack Developer skilled in building modern, responsive, and user-friendly web and mobile applications that solve real-world problems.</p>
 
-    <!-- <div class="hero-tagline">
-      <span class="tagline-text">I can develop <em>anything.</em></span>
-    </div> -->
-
-    <div class="tech-label">Tech Stack</div>
     <div class="tech-icons">
-      <div class="tech-item">
-        <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/angularjs/angularjs-original.svg" alt="Angular">
-        <span>Angular</span>
-      </div>
-      <div class="tech-item">
-        <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/dot-net/dot-net-original.svg" alt=".NET">
-        <span>.NET</span>
-      </div>
-      <div class="tech-item">
-        <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/bootstrap/bootstrap-original.svg" alt="Bootstrap">
-        <span>Bootstrap</span>
-      </div>
-      <div class="tech-item">
-        <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/react/react-original.svg" alt="React Native">
-        <span>React Native</span>
-      </div>
-      <div class="tech-item">
-        <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/flutter/flutter-original.svg" alt="Flutter">
-        <span>Flutter</span>
-      </div>
-      <div class="tech-item">
-        <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/mysql/mysql-original.svg" alt="SQL">
-        <span>SQL</span>
-      </div>
-      <div class="tech-item">
-        <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/firebase/firebase-plain.svg" alt="Firebase">
-        <span>Firebase</span>
-      </div>
-      <div class="tech-item">
-        <div class="tech-badge" style="background: linear-gradient(135deg,#1a56db,#3b82f6);">JIT</div>
-        <span>Jitsi</span>
-      </div>
-      <div class="tech-item">
-        <div class="tech-badge" style="background: linear-gradient(135deg,#02042b,#3395ff);">RZP</div>
-        <span>Razorpay</span>
-      </div>
+      <span class="tech-chip"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/react/react-original.svg" alt="">React Native</span>
+      <span class="tech-chip"><span class="tb" style="background:#000;border:1px solid #333">EXP</span>Expo</span>
+      <span class="tech-chip"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/typescript/typescript-original.svg" alt="">TypeScript</span>
+      <span class="tech-chip"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/firebase/firebase-plain.svg" alt="">Firebase</span>
+      <span class="tech-chip"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/dot-net/dot-net-original.svg" alt="">ASP.NET</span>
+      <span class="tech-chip"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/microsoftsqlserver/microsoftsqlserver-plain.svg" alt="">SQL Server</span>
+      <span class="tech-chip"><span class="tb" style="background:linear-gradient(135deg,#02042b,#3395ff)">RZP</span>Razorpay</span>
+      <span class="tech-chip"><span class="tb" style="background:linear-gradient(135deg,#1a56db,#3b82f6)">JIT</span>Jitsi</span>
+      <span class="tech-chip"><span class="tb" style="background:#362d59">SEN</span>Sentry</span>
     </div>
 
     <div class="hero-cta">
-      <button class="btn-primary" onclick="scroll2('projects')">
-        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>
-        View My Work
-      </button>
-      <a class="btn-ghost" href="https://wa.me/919080463449" target="_blank">
-        <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" style="margin-right:2px"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 0 1 2.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 0 0 5.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 0 0-3.48-8.413Z"/></svg>
-        Get In Touch
+      <a class="btn-primary" href="#apps">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><rect x="6" y="2" width="12" height="20" rx="3"/><line x1="11" y1="18" x2="13" y2="18"/></svg>
+        See my apps
+      </a>
+      <a class="btn-ghost" href="https://wa.me/919080463449" target="_blank" rel="noopener">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 0 1 2.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 0 0 5.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 0 0-3.48-8.413Z"/></svg>
+        Get in touch
       </a>
     </div>
   </div>
 
-  <!-- Contact bar pinned to hero bottom -->
+  <!-- 3D phone stage -->
+  <div class="stage-wrap">
+    <div class="stage-glow"></div>
+    <div id="phone3d" aria-label="Interactive 3D phone showing Kanishkar's apps">
+      <div class="phone-fallback"><div class="mock-phone"><canvas data-app="hergym" width="600" height="1300"></canvas></div></div>
+    </div>
+
+    <div class="float-chip chip-a">
+      <div class="ic" style="background:linear-gradient(135deg,#ec4899,#8b5cf6)"><svg width="15" height="15" viewBox="0 0 24 24" fill="#fff"><path d="M15 8v8H5V8h10m1-2H4a1 1 0 0 0-1 1v10a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-3.5l4 4v-11l-4 4V7a1 1 0 0 0-1-1z"/></svg></div>
+      <div><div class="t1">Video call connected</div><div class="t2">Jitsi · live coaching</div></div>
+    </div>
+    <div class="float-chip chip-b">
+      <div class="ic" style="background:linear-gradient(135deg,#2563eb,#3395ff)"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg></div>
+      <div><div class="t1">Payment successful</div><div class="t2">Razorpay · plan upgraded</div></div>
+    </div>
+    <div class="float-chip chip-c">
+      <div class="ic" style="background:linear-gradient(135deg,#f97316,#ef4444)"><svg width="15" height="15" viewBox="0 0 24 24" fill="#fff"><path d="M12 22a2 2 0 0 0 2-2h-4a2 2 0 0 0 2 2zm6-6V11c0-3.07-1.64-5.64-4.5-6.32V4a1.5 1.5 0 0 0-3 0v.68C7.63 5.36 6 7.92 6 11v5l-2 2v1h16v-1l-2-2z"/></svg></div>
+      <div><div class="t1">New order · Table 4</div><div class="t2">Firebase push · KOT</div></div>
+    </div>
+    <div class="float-chip chip-d">
+      <div class="ic" style="background:linear-gradient(135deg,#14b8a6,#0ea5e9)"><svg width="15" height="15" viewBox="0 0 24 24" fill="#fff"><path d="M13 2 3 14h7l-1 8 10-12h-7l1-8z"/></svg></div>
+      <div><div class="t1">OTA update live</div><div class="t2">EAS Update · no store wait</div></div>
+    </div>
+
+    <div class="app-switcher">
+      <div class="app-switcher-label" id="appLabel">HerGym <span>· fitness coaching</span></div>
+      <div class="app-dots" id="appDots"></div>
+      <div class="stage-hint">Drag to rotate</div>
+    </div>
+  </div>
+
   <div class="hero-bar">
-    <a class="bar-item" href="mailto:kanishkarkani99220@gmail.com">
+    <a class="bar-item" href="mailto:kkanishkar01@gmail.com">
       <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m2 7 10 7 10-7"/></svg>
-      kanishkarkani99220@gmail.com
+      kkanishkar01@gmail.com
     </a>
     <a class="bar-item" href="tel:+919080463449">
       <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.14 12a19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 3 1.22h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.34 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
@@ -668,9 +543,9 @@
     </a>
     <span class="bar-item">
       <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
-      Tamil Nadu, India
+      Chennai, India
     </span>
-    <a class="bar-item" href="https://linkedin.com/in/kanishkar-k-3218931" target="_blank">
+    <a class="bar-item" href="https://linkedin.com/in/kanishkar-k-3218931" target="_blank" rel="noopener">
       <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 0 1-2.063-2.065 2.064 2.064 0 1 1 2.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg>
       linkedin.com/in/kanishkar
     </a>
@@ -679,30 +554,23 @@
 
 <!-- ── ABOUT ── -->
 <section id="about">
-  <div class="section-label">01 / About</div>
   <div class="about-grid reveal">
-    <div>
-      <h2 class="about-heading">Crafting digital<br>experiences that <em>scale.</em></h2>
-      <p class="about-body">Full Stack Developer with expertise across the entire stack — from Angular UIs to ASP.NET backends and React Native / Flutter mobile apps. I specialise in REST API integration, real-time communication systems, and delivering user-focused solutions including video calling, Razorpay payments, and push notifications. I've built and published 6 mobile apps live on the Google Play Store and Apple App Store.<br><br>Currently at Vcidex Solution Pvt. Ltd., Chennai, building production-grade systems since January 2025.</p>
+    <div class="portrait">
+      <img src="kanishkar-portrait.jpg" alt="Portrait of Kanishkar" loading="lazy" width="650" height="810">
+      <div class="portrait-tag">
+        <div><b>Kanishkar</b><small>React Native Developer · Chennai</small></div>
+        <span class="avail-badge"><span class="avail-dot"></span></span>
+      </div>
     </div>
     <div>
+      <div class="section-label">01 / About</div>
+      <h2 class="section-title">I turn business workflows into <em>apps people use every day.</em></h2>
+      <p class="about-body">I've built <strong>6 React Native / Expo apps that are live on Google Play and the App Store</strong>: a fitness coaching app with live video and payments, a restaurant ordering platform with a kitchen display, and costing and approval tools for manufacturers.<br><br>I work at <strong>Vcidex Solution Pvt. Ltd., Chennai</strong> (since Jan 2025) and own features end to end: requirements, build, testing and app-store release. I also ship OTA fixes with EAS Update and track crashes in Sentry.</p>
       <div class="about-stats">
-        <div class="stat-box">
-          <div class="stat-num">6</div>
-          <div class="stat-label">Apps published</div>
-        </div>
-        <div class="stat-box">
-          <div class="stat-num">7.89</div>
-          <div class="stat-label">CGPA (B.E. CSE)</div>
-        </div>
-        <div class="stat-box">
-          <div class="stat-num">8+</div>
-          <div class="stat-label">Technologies</div>
-        </div>
-        <div class="stat-box">
-          <div class="stat-num">2</div>
-          <div class="stat-label">App stores (iOS &amp; Android)</div>
-        </div>
+        <div class="stat-box"><div class="stat-num">6</div><div class="stat-label">Apps published</div></div>
+        <div class="stat-box"><div class="stat-num">2</div><div class="stat-label">App stores</div></div>
+        <div class="stat-box"><div class="stat-num">1+</div><div class="stat-label">Years in production</div></div>
+        <div class="stat-box"><div class="stat-num">7.89</div><div class="stat-label">CGPA · B.E. CSE</div></div>
       </div>
     </div>
   </div>
@@ -710,161 +578,214 @@
 
 <!-- ── SKILLS ── -->
 <section id="skills" style="padding-top:0">
-  <div class="section-label">02 / Skills</div>
+  <div class="section-label">02 / What I ship</div>
+  <h2 class="section-title">Production mobile features, <em>end to end.</em></h2>
+
+  <div class="cap-grid reveal">
+    <div class="cap" style="--c:rgba(236,72,153,0.2)">
+      <div class="cap-ic" style="background:linear-gradient(135deg,#ec4899,#8b5cf6)"><svg width="18" height="18" viewBox="0 0 24 24" fill="#fff"><path d="M15 8v8H5V8h10m1-2H4a1 1 0 0 0-1 1v10a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-3.5l4 4v-11l-4 4V7a1 1 0 0 0-1-1z"/></svg></div>
+      <h3>Real-time video calling</h3>
+      <p>Live coaching sessions: request, accept, join, complete. Booking status updates in real time.</p>
+      <span class="via">Jitsi</span>
+    </div>
+    <div class="cap" style="--c:rgba(51,149,255,0.2)">
+      <div class="cap-ic" style="background:linear-gradient(135deg,#1e3a8a,#3395ff)"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2"><rect x="2" y="5" width="20" height="14" rx="2"/><line x1="2" y1="10" x2="22" y2="10"/></svg></div>
+      <h3>In-app payments</h3>
+      <p>Membership payments that update the user's package automatically when payment succeeds.</p>
+      <span class="via">Razorpay</span>
+    </div>
+    <div class="cap" style="--c:rgba(249,115,22,0.2)">
+      <div class="cap-ic" style="background:linear-gradient(135deg,#f97316,#ef4444)"><svg width="18" height="18" viewBox="0 0 24 24" fill="#fff"><path d="M12 22a2 2 0 0 0 2-2h-4a2 2 0 0 0 2 2zm6-6V11c0-3.07-1.64-5.64-4.5-6.32V4a1.5 1.5 0 0 0-3 0v.68C7.63 5.36 6 7.92 6 11v5l-2 2v1h16v-1l-2-2z"/></svg></div>
+      <h3>Push notifications &amp; campaigns</h3>
+      <p>Approval alerts and order updates, plus a campaign tool for templated pushes with a header, body and image.</p>
+      <span class="via">Firebase FCM</span>
+    </div>
+    <div class="cap" style="--c:rgba(34,197,94,0.2)">
+      <div class="cap-ic" style="background:linear-gradient(135deg,#22c55e,#14b8a6)"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2"><path d="M21 12a9 9 0 1 1-3-6.7"/><polyline points="21 4 21 10 15 10"/></svg></div>
+      <h3>Real-time stock &amp; order sync</h3>
+      <p>Stock is deducted as orders come in and stays in sync between the ordering and kitchen apps.</p>
+      <span class="via">REST APIs · SQL</span>
+    </div>
+    <div class="cap" style="--c:rgba(167,139,250,0.2)">
+      <div class="cap-ic" style="background:linear-gradient(135deg,#6366f1,#a78bfa)"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg></div>
+      <h3>Biometric authentication</h3>
+      <p>Fingerprint and face unlock for fast, secure sign-in, plus OTP-based verification.</p>
+      <span class="via">Fingerprint · Face unlock · OTP</span>
+    </div>
+    <div class="cap" style="--c:rgba(20,184,166,0.2)">
+      <div class="cap-ic" style="background:linear-gradient(135deg,#14b8a6,#0ea5e9)"><svg width="18" height="18" viewBox="0 0 24 24" fill="#fff"><path d="M13 2 3 14h7l-1 8 10-12h-7l1-8z"/></svg></div>
+      <h3>OTA updates &amp; monitoring</h3>
+      <p>JS and asset fixes go out without waiting for store review. Sentry catches crashes so I can fix them quickly.</p>
+      <span class="via">EAS Update · Sentry</span>
+    </div>
+  </div>
+
   <div class="skills-grid reveal">
     <div class="skill-col">
       <div class="skill-col-title">Mobile</div>
       <div class="skill-item"><span class="skill-dot"></span>React Native</div>
-      <div class="skill-item"><span class="skill-dot"></span>Expo</div>
-      <div class="skill-item"><span class="skill-dot"></span>Flutter</div>
+      <div class="skill-item"><span class="skill-dot"></span>Expo &amp; EAS</div>
       <div class="skill-item"><span class="skill-dot"></span>Firebase (FCM)</div>
-      <div class="skill-item"><span class="skill-dot"></span>Jitsi</div>
-      <div class="skill-item"><span class="skill-dot"></span>Razorpay</div>
-      <div class="skill-item"><span class="skill-dot"></span>Play Store &amp; App Store Deployment</div>
+      <div class="skill-item"><span class="skill-dot"></span>Biometric Auth</div>
+      <div class="skill-item"><span class="skill-dot"></span>OTA Updates</div>
+      <div class="skill-item"><span class="skill-dot"></span>Play Store &amp; App Store releases</div>
     </div>
     <div class="skill-col">
       <div class="skill-col-title">Frontend</div>
-      <div class="skill-item"><span class="skill-dot"></span>Angular</div>
       <div class="skill-item"><span class="skill-dot"></span>TypeScript</div>
+      <div class="skill-item"><span class="skill-dot"></span>Angular</div>
       <div class="skill-item"><span class="skill-dot"></span>HTML / CSS</div>
       <div class="skill-item"><span class="skill-dot"></span>Bootstrap</div>
     </div>
     <div class="skill-col">
-      <div class="skill-col-title">Backend</div>
+      <div class="skill-col-title">Backend &amp; Data</div>
       <div class="skill-item"><span class="skill-dot"></span>ASP.NET (C#)</div>
-      <div class="skill-item"><span class="skill-dot"></span>Web API</div>
       <div class="skill-item"><span class="skill-dot"></span>REST APIs</div>
-    </div>
-    <div class="skill-col">
-      <div class="skill-col-title">Database &amp; Tools</div>
       <div class="skill-item"><span class="skill-dot"></span>SQL Server</div>
       <div class="skill-item"><span class="skill-dot"></span>MySQL</div>
-      <div class="skill-item"><span class="skill-dot"></span>Debugging</div>
-      <div class="skill-item"><span class="skill-dot"></span>Unit Testing</div>
+    </div>
+    <div class="skill-col">
+      <div class="skill-col-title">Integrations &amp; Tools</div>
+      <div class="skill-item"><span class="skill-dot"></span>Razorpay</div>
+      <div class="skill-item"><span class="skill-dot"></span>Jitsi</div>
+      <div class="skill-item"><span class="skill-dot"></span>Sentry</div>
+      <div class="skill-item"><span class="skill-dot"></span>Git</div>
+      <div class="skill-item"><span class="skill-dot"></span>Unit Testing &amp; Debugging</div>
     </div>
   </div>
 </section>
 
-<!-- ── PROJECTS ── -->
-<section id="projects" style="padding-top:0">
-  <div class="section-label">03 / Projects</div>
-  <div class="projects-grid reveal">
+<!-- ── APPS ── -->
+<section id="apps" style="padding-top:0">
+  <div class="section-label">03 / Published apps</div>
+  <h2 class="section-title">6 apps live on <em>Google Play &amp; the App Store.</em></h2>
 
-    <div class="project-card">
-      <div class="project-number">01 — Mobile App</div>
-      <div class="project-title">HerGym<br>Member &amp; Trainer Fitness App</div>
-      <p class="project-desc">Dual-flow React Native + Expo app with separate trainer and member experiences. Real-time video coaching via Jitsi, session booking with request → accept → join → complete lifecycle, and Razorpay membership payments.</p>
-      <div class="project-links">
-        <a class="project-link" href="https://play.google.com/store/apps/details?id=com.hergym.gymtrack" target="_blank">Android ↗</a>
-        <a class="project-link" href="https://apps.apple.com/in/app/c3-hergym/id6792724908" target="_blank">iOS ↗</a>
+  <div class="apps-grid">
+
+    <article class="app-card featured reveal" style="--c1:#ec4899">
+      <div class="mock"><div class="mock-phone"><canvas data-app="hergym" width="600" height="1300"></canvas></div></div>
+      <div class="app-meta">
+        <div class="app-kicker"><span class="app-num">01</span><span class="platform">● Android + iOS</span></div>
+        <h3 class="app-title">HerGym</h3>
+        <div class="app-sub">Fitness coaching app for members and trainers</div>
+        <ul class="app-points">
+          <li>Dual-flow React Native + Expo app with separate trainer and member experiences: session booking, real-time approval status, and program/assessment tracking.</li>
+          <li>Live video coaching via Jitsi (request → accept → join → complete) and Razorpay membership payments that update the package automatically on success.</li>
+        </ul>
+        <div class="app-foot">
+          <div class="tags"><span class="tag hl">React Native</span><span class="tag hl">Expo</span><span class="tag hl">Jitsi</span><span class="tag hl">Razorpay</span><span class="tag">Firebase</span></div>
+          <div class="store-links">
+            <a class="store-btn" href="https://play.google.com/store/apps/details?id=com.hergym.gymtrack" target="_blank" rel="noopener"><svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor"><path d="M3.6 1.8 13.8 12 3.6 22.2c-.4-.2-.6-.6-.6-1.1V2.9c0-.5.2-.9.6-1.1zm11.6 11.6 2.6 2.6-11.5 6.6 8.9-9.2zm0-2.8L6.3 1.4l11.5 6.6-2.6 2.6zm3.9 1.4 2.4 1.4c.7.4.7 1.5 0 1.9l-2.4 1.4-2.9-2.9 2.9-2.9z" transform="translate(0 -1)"/></svg>Google Play</a>
+            <a class="store-btn" href="https://apps.apple.com/in/app/c3-hergym/id6792724908" target="_blank" rel="noopener"><svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor"><path d="M16.37 12.62c-.02-2.4 1.96-3.56 2.05-3.62-1.12-1.63-2.86-1.86-3.48-1.88-1.48-.15-2.89.87-3.64.87-.76 0-1.91-.85-3.14-.83-1.62.02-3.11.94-3.94 2.39-1.68 2.92-.43 7.23 1.21 9.6.8 1.16 1.75 2.46 3 2.41 1.2-.05 1.66-.78 3.11-.78 1.46 0 1.86.78 3.13.75 1.3-.02 2.12-1.18 2.91-2.35.92-1.34 1.3-2.65 1.32-2.72-.03-.01-2.52-.97-2.53-3.84zM13.97 5.58c.66-.8 1.11-1.92.99-3.03-.95.04-2.11.64-2.8 1.44-.61.71-1.15 1.84-1.01 2.93 1.06.08 2.15-.54 2.82-1.34z"/></svg>App Store</a>
+          </div>
+        </div>
       </div>
-      <div class="project-tags">
-        <span class="tag accent">React Native</span>
-        <span class="tag accent">Expo</span>
-        <span class="tag accent">Jitsi</span>
-        <span class="tag accent">Razorpay</span>
-        <span class="tag">Firebase</span>
-        <span class="tag">C#</span>
-        <span class="tag">SQL</span>
+    </article>
+
+    <article class="app-card reveal" style="--c1:#f97316">
+      <div class="mock"><div class="mock-phone"><canvas data-app="kot" width="600" height="1300"></canvas></div></div>
+      <div class="app-meta">
+        <div class="app-kicker"><span class="app-num">02</span><span class="platform">● Android + iOS</span></div>
+        <h3 class="app-title">Detawo Order Manager</h3>
+        <div class="app-sub">Admin &amp; kitchen (KOT) app</div>
+        <ul class="app-points">
+          <li>Kitchen module with orders grouped by panel, cooking instructions per item, and a start-cooking workflow with timers.</li>
+          <li>Real-time stock deduction synced with the ordering app, and thermal-printer receipts for kitchen tickets.</li>
+          <li>Push campaign tool (templated header/body/image) that reaches customers who signed in with OTP.</li>
+        </ul>
+        <div class="app-foot">
+          <div class="tags"><span class="tag hl">React Native</span><span class="tag hl">Push Campaigns</span><span class="tag">Thermal Print</span></div>
+          <div class="store-links">
+            <a class="store-btn" href="https://play.google.com/store/apps/details?id=com.detawo.sr" target="_blank" rel="noopener"><svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor"><path d="M3.6 1.8 13.8 12 3.6 22.2c-.4-.2-.6-.6-.6-1.1V2.9c0-.5.2-.9.6-1.1zm11.6 11.6 2.6 2.6-11.5 6.6 8.9-9.2zm0-2.8L6.3 1.4l11.5 6.6-2.6 2.6zm3.9 1.4 2.4 1.4c.7.4.7 1.5 0 1.9l-2.4 1.4-2.9-2.9 2.9-2.9z" transform="translate(0 -1)"/></svg>Google Play</a>
+          </div>
+        </div>
       </div>
+    </article>
+
+    <article class="app-card reveal" style="--c1:#22c55e">
+      <div class="mock"><div class="mock-phone"><canvas data-app="detawo" width="600" height="1300"></canvas></div></div>
+      <div class="app-meta">
+        <div class="app-kicker"><span class="app-num">03</span><span class="platform">● Android + iOS</span></div>
+        <h3 class="app-title">DeTaWo — Food, Groceries &amp; More</h3>
+        <div class="app-sub">Customer ordering app</div>
+        <ul class="app-points">
+          <li>React Native + Expo app for ordering food and groceries. Customers can start as guests and verify with OTP when they're ready to order.</li>
+          <li>Live order-status tracking from placed to delivered.</li>
+        </ul>
+        <div class="app-foot">
+          <div class="tags"><span class="tag hl">React Native</span><span class="tag hl">Expo</span><span class="tag">OTP Auth</span><span class="tag">Live Tracking</span></div>
+        </div>
+      </div>
+    </article>
+
+    <article class="app-card reveal" style="--c1:#f59e0b">
+      <div class="mock"><div class="mock-phone"><canvas data-app="dosa" width="600" height="1300"></canvas></div></div>
+      <div class="app-meta">
+        <div class="app-kicker"><span class="app-num">04</span><span class="platform">● Android + iOS</span></div>
+        <h3 class="app-title">Dosa Idly</h3>
+        <div class="app-sub">Food ordering app for a restaurant chain</div>
+        <ul class="app-points">
+          <li>Built on the Detawo ordering platform as a branded customer app with live order-status tracking, published on both stores.</li>
+        </ul>
+        <div class="app-foot">
+          <div class="tags"><span class="tag hl">React Native</span><span class="tag hl">Expo</span><span class="tag">White-label</span></div>
+          <div class="store-links">
+            <a class="store-btn" href="https://play.google.com/store/apps/details?id=com.detawo.dosaidly" target="_blank" rel="noopener"><svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor"><path d="M3.6 1.8 13.8 12 3.6 22.2c-.4-.2-.6-.6-.6-1.1V2.9c0-.5.2-.9.6-1.1zm11.6 11.6 2.6 2.6-11.5 6.6 8.9-9.2zm0-2.8L6.3 1.4l11.5 6.6-2.6 2.6zm3.9 1.4 2.4 1.4c.7.4.7 1.5 0 1.9l-2.4 1.4-2.9-2.9 2.9-2.9z" transform="translate(0 -1)"/></svg>Play</a>
+            <a class="store-btn" href="https://apps.apple.com/in/app/dosa-idly-kada-shop/id6792690288" target="_blank" rel="noopener"><svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor"><path d="M16.37 12.62c-.02-2.4 1.96-3.56 2.05-3.62-1.12-1.63-2.86-1.86-3.48-1.88-1.48-.15-2.89.87-3.64.87-.76 0-1.91-.85-3.14-.83-1.62.02-3.11.94-3.94 2.39-1.68 2.92-.43 7.23 1.21 9.6.8 1.16 1.75 2.46 3 2.41 1.2-.05 1.66-.78 3.11-.78 1.46 0 1.86.78 3.13.75 1.3-.02 2.12-1.18 2.91-2.35.92-1.34 1.3-2.65 1.32-2.72-.03-.01-2.52-.97-2.53-3.84zM13.97 5.58c.66-.8 1.11-1.92.99-3.03-.95.04-2.11.64-2.8 1.44-.61.71-1.15 1.84-1.01 2.93 1.06.08 2.15-.54 2.82-1.34z"/></svg>App Store</a>
+          </div>
+        </div>
+      </div>
+    </article>
+
+    <article class="app-card reveal" style="--c1:#6366f1">
+      <div class="mock"><div class="mock-phone"><canvas data-app="textiles" width="600" height="1300"></canvas></div></div>
+      <div class="app-meta">
+        <div class="app-kicker"><span class="app-num">05</span><span class="platform">● Android + iOS</span></div>
+        <h3 class="app-title">Storyboard Textiles</h3>
+        <div class="app-sub">Fabric costing &amp; QC app for manufacturers</div>
+        <ul class="app-points">
+          <li>Automated fabric costing (yarn, dyeing, cost per process, margin analysis) to replace manual spreadsheets.</li>
+          <li>QC approval workflow and one-tap sharing of PDF reports on WhatsApp.</li>
+        </ul>
+        <div class="app-foot">
+          <div class="tags"><span class="tag hl">React Native</span><span class="tag">PDF Export</span><span class="tag">WhatsApp Share</span></div>
+          <div class="store-links">
+            <a class="store-btn" href="https://play.google.com/store/apps/details?id=com.storyboard.textiles" target="_blank" rel="noopener"><svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor"><path d="M3.6 1.8 13.8 12 3.6 22.2c-.4-.2-.6-.6-.6-1.1V2.9c0-.5.2-.9.6-1.1zm11.6 11.6 2.6 2.6-11.5 6.6 8.9-9.2zm0-2.8L6.3 1.4l11.5 6.6-2.6 2.6zm3.9 1.4 2.4 1.4c.7.4.7 1.5 0 1.9l-2.4 1.4-2.9-2.9 2.9-2.9z" transform="translate(0 -1)"/></svg>Play</a>
+            <a class="store-btn" href="https://apps.apple.com/in/app/storyboard-textiles/id6792996979" target="_blank" rel="noopener"><svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor"><path d="M16.37 12.62c-.02-2.4 1.96-3.56 2.05-3.62-1.12-1.63-2.86-1.86-3.48-1.88-1.48-.15-2.89.87-3.64.87-.76 0-1.91-.85-3.14-.83-1.62.02-3.11.94-3.94 2.39-1.68 2.92-.43 7.23 1.21 9.6.8 1.16 1.75 2.46 3 2.41 1.2-.05 1.66-.78 3.11-.78 1.46 0 1.86.78 3.13.75 1.3-.02 2.12-1.18 2.91-2.35.92-1.34 1.3-2.65 1.32-2.72-.03-.01-2.52-.97-2.53-3.84zM13.97 5.58c.66-.8 1.11-1.92.99-3.03-.95.04-2.11.64-2.8 1.44-.61.71-1.15 1.84-1.01 2.93 1.06.08 2.15-.54 2.82-1.34z"/></svg>App Store</a>
+          </div>
+        </div>
+      </div>
+    </article>
+
+    <article class="app-card featured reveal" style="--c1:#14b8a6">
+      <div class="mock"><div class="mock-phone"><canvas data-app="approval" width="600" height="1300"></canvas></div></div>
+      <div class="app-meta">
+        <div class="app-kicker"><span class="app-num">06</span><span class="platform">● Android + iOS</span></div>
+        <h3 class="app-title">Storyboard Approval</h3>
+        <div class="app-sub">Business approvals driven by notifications</div>
+        <ul class="app-points">
+          <li>Replaced email and paper approval chains with one-tap sign-off.</li>
+          <li>Firebase push alerts notify approvers the moment a request is raised.</li>
+        </ul>
+        <div class="app-foot">
+          <div class="tags"><span class="tag hl">React Native</span><span class="tag hl">Firebase FCM</span><span class="tag">REST APIs</span></div>
+          <div class="store-links">
+            <a class="store-btn" href="https://play.google.com/store/apps/details?id=com.vcidex.approval" target="_blank" rel="noopener"><svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor"><path d="M3.6 1.8 13.8 12 3.6 22.2c-.4-.2-.6-.6-.6-1.1V2.9c0-.5.2-.9.6-1.1zm11.6 11.6 2.6 2.6-11.5 6.6 8.9-9.2zm0-2.8L6.3 1.4l11.5 6.6-2.6 2.6zm3.9 1.4 2.4 1.4c.7.4.7 1.5 0 1.9l-2.4 1.4-2.9-2.9 2.9-2.9z" transform="translate(0 -1)"/></svg>Play</a>
+            <a class="store-btn" href="https://apps.apple.com/in/app/storyboard-approval/id6793019440" target="_blank" rel="noopener"><svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor"><path d="M16.37 12.62c-.02-2.4 1.96-3.56 2.05-3.62-1.12-1.63-2.86-1.86-3.48-1.88-1.48-.15-2.89.87-3.64.87-.76 0-1.91-.85-3.14-.83-1.62.02-3.11.94-3.94 2.39-1.68 2.92-.43 7.23 1.21 9.6.8 1.16 1.75 2.46 3 2.41 1.2-.05 1.66-.78 3.11-.78 1.46 0 1.86.78 3.13.75 1.3-.02 2.12-1.18 2.91-2.35.92-1.34 1.3-2.65 1.32-2.72-.03-.01-2.52-.97-2.53-3.84zM13.97 5.58c.66-.8 1.11-1.92.99-3.03-.95.04-2.11.64-2.8 1.44-.61.71-1.15 1.84-1.01 2.93 1.06.08 2.15-.54 2.82-1.34z"/></svg>App Store</a>
+          </div>
+        </div>
+      </div>
+    </article>
+
+  </div>
+
+  <div class="other-card reveal">
+    <div>
+      <div class="app-num" style="margin-bottom:6px">OTHER PROJECT · WEB</div>
+      <h3>Loan Origination System (LOS)</h3>
+      <p>Angular + ASP.NET system for processing loans, with role-based access for Admins, Loan Officers and Customers, and REST APIs for application workflows.</p>
     </div>
-
-    <div class="project-card">
-      <div class="project-number">02 — Mobile App</div>
-      <div class="project-title">Detawo<br>Ordering, Admin &amp; Kitchen KOT</div>
-      <p class="project-desc">All-in-one React Native + Expo app combining customer food ordering, an admin dashboard (OTP login, live orders, stock, RBAC), and a kitchen KOT module with cooking workflow and thermal-printer integration. Also built a marketing campaign system: phone numbers captured at OTP login are stored in the database, and the web admin panel lets admins select multiple members and run push-notification campaigns with a templated message (custom header, body, and image).</p>
-      <div class="project-links">
-        <a class="project-link" href="https://play.google.com/store/apps/details?id=com.detawo.sr" target="_blank">Android ↗</a>
-      </div>
-      <div class="project-tags">
-        <span class="tag accent">React Native</span>
-        <span class="tag accent">Expo</span>
-        <span class="tag accent">Push Campaigns</span>
-        <span class="tag">Firebase</span>
-        <span class="tag">C#</span>
-        <span class="tag">REST APIs</span>
-        <span class="tag">SQL</span>
-      </div>
-    </div>
-
-    <div class="project-card">
-      <div class="project-number">03 — Mobile App</div>
-      <div class="project-title">Dosa Idly<br>Food Ordering App</div>
-      <p class="project-desc">Customer-facing food ordering app for a restaurant chain, built on the Detawo ordering platform. Browsing, cart, order placement, and live order status tracking.</p>
-      <div class="project-links">
-        <a class="project-link" href="https://play.google.com/store/apps/details?id=com.detawo.dosaidly" target="_blank">Android ↗</a>
-        <a class="project-link" href="https://apps.apple.com/in/app/dosa-idly-kada-shop/id6792690288" target="_blank">iOS ↗</a>
-      </div>
-      <div class="project-tags">
-        <span class="tag accent">React Native</span>
-        <span class="tag accent">Expo</span>
-        <span class="tag">Firebase</span>
-        <span class="tag">C#</span>
-        <span class="tag">SQL</span>
-      </div>
-    </div>
-
-    <div class="project-card">
-      <div class="project-number">04 — Mobile App</div>
-      <div class="project-title">Storyboard Textiles<br>Fabric Costing &amp; QC App</div>
-      <p class="project-desc">Mobile costing and quality-control app for textile manufacturers. Automated fabric/dyeing cost calculation, QC inspection and approval workflow, PDF report generation, and one-tap WhatsApp sharing.</p>
-      <div class="project-links">
-        <a class="project-link" href="https://play.google.com/store/apps/details?id=com.storyboard.textiles" target="_blank">Android ↗</a>
-        <a class="project-link" href="https://apps.apple.com/in/app/storyboard-textiles/id6792996979" target="_blank">iOS ↗</a>
-      </div>
-      <div class="project-tags">
-        <span class="tag accent">React Native</span>
-        <span class="tag accent">Expo</span>
-        <span class="tag">PDF Export</span>
-        <span class="tag">C#</span>
-        <span class="tag">SQL</span>
-        <span class="tag">REST APIs</span>
-      </div>
-    </div>
-
-    <div class="project-card">
-      <div class="project-number">05 — Mobile App</div>
-      <div class="project-title">Storyboard Approval<br>Mobile Approval Workflow</div>
-      <p class="project-desc">Mobile approval app replacing slow email/paper approval chains with a single-tap, notification-driven workflow for faster business sign-offs.</p>
-      <div class="project-links">
-        <a class="project-link" href="https://play.google.com/store/apps/details?id=com.vcidex.approval" target="_blank">Android ↗</a>
-        <a class="project-link" href="https://apps.apple.com/in/app/storyboard-approval/id6793019440" target="_blank">iOS ↗</a>
-      </div>
-      <div class="project-tags">
-        <span class="tag accent">React Native</span>
-        <span class="tag accent">Expo</span>
-        <span class="tag">Firebase</span>
-        <span class="tag">REST APIs</span>
-      </div>
-    </div>
-
-    <div class="project-card">
-      <div class="project-number">06 — Personal Project</div>
-      <div class="project-title">Thayam<br>Multiplayer Board Game</div>
-      <p class="project-desc">Personal multiplayer board game with real-time room creation, friend invites, and in-game chat — built with Flutter and Firebase Realtime Database, outside of work hours.</p>
-      <div class="project-links">
-        <a class="project-link" href="https://play.google.com/store/apps/details?id=com.kanishkar.thayamgame" target="_blank">Android ↗</a>
-      </div>
-      <div class="project-tags">
-        <span class="tag accent">Flutter</span>
-        <span class="tag accent">Firebase Realtime DB</span>
-        <span class="tag">Firebase Auth</span>
-      </div>
-    </div>
-
-    <div class="project-card">
-      <div class="project-number">07 — Web App</div>
-      <div class="project-title">Loan Origination<br>System (LOS)</div>
-      <p class="project-desc">Scalable loan processing platform with Angular frontend and ASP.NET backend. Role-based access control for Admin, Loan Officer, and Customer. REST APIs for end-to-end loan workflows.</p>
-      <div class="project-tags">
-        <span class="tag accent">Angular</span>
-        <span class="tag accent">ASP.NET</span>
-        <span class="tag">C#</span>
-        <span class="tag">SQL</span>
-        <span class="tag">RBAC</span>
-      </div>
-    </div>
-
+    <div class="tags"><span class="tag">Angular</span><span class="tag">ASP.NET</span><span class="tag">REST APIs</span><span class="tag">RBAC</span></div>
   </div>
 </section>
 
@@ -880,18 +801,15 @@
       <div class="exp-date">Jan 2025 → Present</div>
     </div>
     <ul class="exp-bullets">
-      <li>Developed responsive, user-friendly web applications using Angular with Bootstrap for cross-platform performance.</li>
-      <li>Built and maintained server-side applications in C#, creating robust REST APIs to handle business logic and data processing.</li>
-      <li>Designed and optimised relational databases with SQL Server and MySQL, writing complex queries for efficient data retrieval and management.</li>
-      <li>Built and deployed React Native / Expo mobile apps with Firebase push notifications, Razorpay payments, and real-time features.</li>
+      <li>Build and deploy React Native (Expo) apps with Firebase push notifications and real-time features. Primary contributor on all 6 published apps.</li>
+      <li>Implement biometric authentication (fingerprint and face unlock) and monitor production errors with Sentry to find and fix crashes quickly.</li>
+      <li>Ship OTA updates with Expo EAS Update, so JS and asset fixes reach users without waiting for app-store review.</li>
+      <li>Develop RESTful APIs in ASP.NET (C#) and design the SQL Server and MySQL schemas the apps use.</li>
+      <li>Integrate Razorpay payments and own features end to end: requirements → build → test → app-store release.</li>
+      <li>Build responsive Angular / Bootstrap web apps, including the admin panels for these mobile apps.</li>
     </ul>
   </div>
-</section>
-
-<!-- ── EDUCATION ── -->
-<section style="padding-top:0">
-  <div class="section-label">05 / Education</div>
-  <div class="exp-card reveal" style="--accent: #7aa8f8;">
+  <div class="exp-card reveal">
     <div class="exp-header">
       <div>
         <div class="exp-role">B.E. Computer Science &amp; Engineering</div>
@@ -905,158 +823,675 @@
 
 <!-- ── CONTACT ── -->
 <section id="contact" style="padding-top:0">
-  <div class="section-label">06 / Contact</div>
-  <div class="contact-inner reveal">
-    <h2 class="contact-heading">Let's build<br>something <em>great.</em></h2>
-    <p style="font-size:14px; color:var(--muted); line-height:1.8;">Open to full-time roles, freelance projects, and collaborations. Feel free to reach out.</p>
+  <div class="section-label">05 / Contact</div>
+  <div class="contact-grid reveal">
+    <div>
+      <h2 class="contact-heading">Need an app <em>shipped?</em></h2>
+      <p style="font-size:15px; color:var(--muted); line-height:1.8; max-width:440px;">I'm open to full-time React Native roles, freelance mobile projects and collaborations. The quickest way to reach me is WhatsApp or email.</p>
+    </div>
     <div class="contact-links">
-      <a class="contact-row" href="mailto:kanishkarkani99220@gmail.com">
-        <div>
-          <div class="contact-row-label">Email</div>
-          <div class="contact-row-val">kanishkarkani99220@gmail.com</div>
-        </div>
+      <a class="contact-row" href="mailto:kkanishkar01@gmail.com">
+        <div><div class="contact-row-label">Email</div><div class="contact-row-val">kkanishkar01@gmail.com</div></div>
+        <div class="contact-row-arrow">↗</div>
+      </a>
+      <a class="contact-row" href="https://wa.me/919080463449" target="_blank" rel="noopener">
+        <div><div class="contact-row-label">WhatsApp</div><div class="contact-row-val">+91 90804 63449</div></div>
         <div class="contact-row-arrow">↗</div>
       </a>
       <a class="contact-row" href="tel:+919080463449">
-        <div>
-          <div class="contact-row-label">Phone</div>
-          <div class="contact-row-val">+91 90804 63449</div>
-        </div>
+        <div><div class="contact-row-label">Phone</div><div class="contact-row-val">+91 90804 63449</div></div>
         <div class="contact-row-arrow">↗</div>
       </a>
-      <a class="contact-row" href="https://linkedin.com/in/kanishkar-k-3218931" target="_blank">
-        <div>
-          <div class="contact-row-label">LinkedIn</div>
-          <div class="contact-row-val">linkedin.com/in/kanishkar-k-3218931</div>
-        </div>
-        <div class="contact-row-arrow">↗</div>
-      </a>
-      <a class="contact-row" href="https://wa.me/919080463449" target="_blank">
-        <div>
-          <div class="contact-row-label">WhatsApp</div>
-          <div class="contact-row-val">+91 90804 63449</div>
-        </div>
+      <a class="contact-row" href="https://linkedin.com/in/kanishkar-k-3218931" target="_blank" rel="noopener">
+        <div><div class="contact-row-label">LinkedIn</div><div class="contact-row-val">linkedin.com/in/kanishkar-k-3218931</div></div>
         <div class="contact-row-arrow">↗</div>
       </a>
     </div>
   </div>
 </section>
 
+</main>
+
 <footer>
-  <div class="footer-note">© 2025 Kanishkar — Full Stack Developer, Chennai</div>
+  <div class="footer-note">© 2026 Kanishkar · React Native Developer, Chennai</div>
   <div class="avail-badge"><span class="avail-dot"></span> Available for opportunities</div>
 </footer>
 
+<!-- ── APP SCREEN RENDERER (shared by 3D phone + card mockups) ── -->
 <script>
-function scroll2(id) {
-  const el = document.getElementById(id);
-  if (el) el.scrollIntoView({ behavior: 'smooth' });
-}
+(function () {
+  const APPS = {
+    hergym:   { name: 'HerGym',               sub: 'fitness coaching',   c1: '#ec4899', c2: '#8b5cf6', kicker: 'Good evening',          title: 'Ready to train?' },
+    kot:      { name: 'Detawo Order Manager', sub: 'kitchen KOT',        c1: '#f97316', c2: '#ef4444', kicker: 'Kitchen · Panel 2',     title: 'KOT Orders' },
+    detawo:   { name: 'DeTaWo',               sub: 'food & groceries',   c1: '#22c55e', c2: '#0d9488', kicker: 'Deliver to · Home',     title: 'What do you need?' },
+    dosa:     { name: 'Dosa Idly',            sub: 'restaurant ordering', c1: '#f59e0b', c2: '#dc2626', kicker: 'Hungry?',               title: 'Dosa Idly' },
+    textiles: { name: 'Storyboard Textiles',  sub: 'fabric costing & QC', c1: '#6366f1', c2: '#3b82f6', kicker: 'Costing · Style ST-118', title: 'Fabric Costing' },
+    approval: { name: 'Storyboard Approval',  sub: 'approval workflow',  c1: '#14b8a6', c2: '#0ea5e9', kicker: 'Approvals',             title: '3 pending' }
+  };
+  const ORDER = ['hergym', 'kot', 'detawo', 'dosa', 'textiles', 'approval'];
+  const INK = '#0f172a', SUB = '#64748b', LINE = '#e8edf4';
+  const FONT = 'Inter, system-ui, -apple-system, Segoe UI, sans-serif';
 
-const obs = new IntersectionObserver(entries => {
-  entries.forEach(e => {
-    if (e.isIntersecting) { e.target.classList.add('visible'); obs.unobserve(e.target); }
-  });
-}, { threshold: 0.1 });
-document.querySelectorAll('.reveal').forEach(el => obs.observe(el));
+  function hexA(hex, a) {
+    const n = parseInt(hex.slice(1), 16);
+    return `rgba(${n >> 16},${(n >> 8) & 255},${n & 255},${a})`;
+  }
+  function rp(ctx, x, y, w, h, r) {
+    r = Math.min(r, w / 2, h / 2);
+    ctx.beginPath();
+    ctx.moveTo(x + r, y);
+    ctx.arcTo(x + w, y, x + w, y + h, r);
+    ctx.arcTo(x + w, y + h, x, y + h, r);
+    ctx.arcTo(x, y + h, x, y, r);
+    ctx.arcTo(x, y, x + w, y, r);
+    ctx.closePath();
+  }
 
-/* ── STARFIELD ── */
-const canvas = document.getElementById('starfield');
-const ctx = canvas.getContext('2d');
-let stars = [];
+  function draw(ctx, W, H, key) {
+    const a = APPS[key];
+    const s = W / 390, h = H / s;
+    ctx.clearRect(0, 0, W, H);
+    ctx.save();
+    ctx.scale(s, s);
+    rp(ctx, 0, 0, 390, h, 52); ctx.clip();
 
-function resizeCanvas() {
-  canvas.width = window.innerWidth;
-  canvas.height = window.innerHeight;
-}
-resizeCanvas();
-window.addEventListener('resize', () => { resizeCanvas(); initStars(); });
+    const R = (x, y, w, hh, r, fill, shadow) => {
+      if (shadow) { ctx.shadowColor = 'rgba(15,23,42,0.09)'; ctx.shadowBlur = 18; ctx.shadowOffsetY = 6; }
+      rp(ctx, x, y, w, hh, r); ctx.fillStyle = fill; ctx.fill();
+      ctx.shadowColor = 'transparent'; ctx.shadowBlur = 0; ctx.shadowOffsetY = 0;
+    };
+    const T = (str, x, y, size, weight, color, align) => {
+      ctx.font = `${weight} ${size}px ${FONT}`; ctx.fillStyle = color;
+      ctx.textAlign = align || 'left'; ctx.textBaseline = 'alphabetic'; ctx.fillText(str, x, y);
+    };
+    const grad = (x, y, w, hh, c1, c2) => { const g = ctx.createLinearGradient(x, y, x + w, y + hh); g.addColorStop(0, c1); g.addColorStop(1, c2); return g; };
+    const pill = (str, x, y, bg, fg, alignRight) => {
+      ctx.font = `700 11px ${FONT}`; const w = ctx.measureText(str).width + 20;
+      const px = alignRight ? x - w : x;
+      R(px, y, w, 22, 11, bg); T(str, px + 10, y + 15, 11, 700, fg); return w;
+    };
+    const btn = (str, x, y, w, hh, c1, c2) => {
+      R(x, y, w, hh, hh / 2, grad(x, y, w, hh, c1, c2)); T(str, x + w / 2, y + hh / 2 + 5, 13, 700, '#fff', 'center');
+    };
+    const circle = (x, y, r, fill) => { ctx.beginPath(); ctx.arc(x, y, r, 0, Math.PI * 2); ctx.fillStyle = fill; ctx.fill(); };
 
-function initStars() {
-  stars = [];
-  const count = Math.floor((canvas.width * canvas.height) / 6000);
-  for (let i = 0; i < count; i++) {
-    stars.push({
-      x: Math.random() * canvas.width,
-      y: Math.random() * canvas.height,
-      r: Math.random() * 1.5 + 0.2,
-      alpha: Math.random(),
-      speed: Math.random() * 0.015 + 0.003,
-      dir: Math.random() > 0.5 ? 1 : -1,
-      color: Math.random() > 0.85
-        ? `rgba(122,168,248,`   // blue-tinted
-        : Math.random() > 0.7
-          ? `rgba(200,180,255,` // purple-tinted
-          : `rgba(255,255,255,` // white
+    // background + header
+    ctx.fillStyle = '#f3f5fa'; ctx.fillRect(0, 0, 390, h);
+    R(0, -40, 390, 272, 34, grad(0, 0, 390, 230, a.c1, a.c2));
+    circle(340, 40, 90, 'rgba(255,255,255,0.08)');
+    circle(30, 210, 60, 'rgba(255,255,255,0.06)');
+
+    // status bar + island
+    T('9:41', 40, 31, 15, 700, '#fff');
+    R(135, 11, 120, 34, 17, '#05070b');
+    for (let i = 0; i < 4; i++) R(300 + i * 6, 25 - i * 2.5, 4, 6 + i * 2.5, 1, '#fff');
+    R(330, 19, 26, 13, 4, 'rgba(255,255,255,0.35)'); R(332, 21, 18, 9, 2.5, '#fff'); R(357, 23, 2, 5, 1, 'rgba(255,255,255,0.5)');
+
+    // title
+    T(a.kicker, 24, 96, 14, 500, 'rgba(255,255,255,0.82)');
+    T(a.title, 24, 128, 27, 800, '#fff');
+    circle(344, 110, 22, 'rgba(255,255,255,0.22)');
+    T(a.name[0], 344, 116, 17, 800, '#fff', 'center');
+
+    BODY[key]({ ctx, a, h, R, T, pill, btn, circle, grad });
+
+    // tab bar
+    R(0, h - 86, 390, 86, 0, '#ffffff');
+    ctx.fillStyle = LINE; ctx.fillRect(0, h - 86, 390, 1);
+    for (let i = 0; i < 4; i++) {
+      const x = 58 + i * 91;
+      if (i === 0) { R(x - 26, h - 76, 52, 32, 16, hexA(a.c1, 0.14)); R(x - 10, h - 70, 20, 20, 6, a.c1); }
+      else R(x - 10, h - 70, 20, 20, 6, '#cbd5e1');
+    }
+    R(128, h - 14, 134, 5, 3, '#0f172a');
+    ctx.restore();
+  }
+
+  const BODY = {
+    hergym({ ctx, a, R, T, pill, btn, circle }) {
+      R(20, 168, 350, 152, 22, '#fff', true);
+      pill('● LIVE', 36, 186, '#fee2e2', '#dc2626');
+      T('Live coaching session', 36, 232, 18, 800, INK);
+      T('Trainer approved · 6:30 PM', 36, 254, 13, 500, SUB);
+      btn('Join video call', 36, 270, 176, 36, a.c1, a.c2);
+      circle(316, 244, 36, hexA(a.c1, 0.14));
+      R(300, 234, 24, 20, 5, a.c1);
+      ctx.beginPath(); ctx.moveTo(326, 240); ctx.lineTo(336, 234); ctx.lineTo(336, 254); ctx.lineTo(326, 248); ctx.closePath(); ctx.fillStyle = a.c1; ctx.fill();
+
+      const stats = [['Sessions', '12'], ['Streak', '5 days']];
+      stats.forEach((st, i) => {
+        const x = 20 + i * 118;
+        R(x, 336, 108, 96, 18, '#fff', true);
+        T(st[0], x + 14, 362, 12, 600, SUB);
+        T(st[1], x + 14, 402, i ? 22 : 28, 800, INK);
+      });
+      R(256, 336, 114, 96, 18, '#fff', true);
+      ctx.lineWidth = 7; ctx.lineCap = 'round';
+      ctx.beginPath(); ctx.arc(313, 384, 26, 0, Math.PI * 2); ctx.strokeStyle = '#eef2f7'; ctx.stroke();
+      ctx.beginPath(); ctx.arc(313, 384, 26, -Math.PI / 2, -Math.PI / 2 + Math.PI * 2 * 0.78); ctx.strokeStyle = a.c1; ctx.stroke();
+      T('78%', 313, 389, 13, 800, INK, 'center');
+
+      R(20, 448, 350, 94, 20, '#fff', true);
+      T('Membership', 36, 476, 12, 600, SUB);
+      T('Gold · 3 months', 36, 504, 18, 800, INK);
+      T('Paid via Razorpay ✓', 36, 526, 12, 700, '#2563eb');
+      pill('Active', 354, 464, '#dcfce7', '#16a34a', true);
+
+      R(20, 558, 350, 150, 20, '#fff', true);
+      T('Program progress', 36, 588, 15, 800, INK);
+      [['Strength', 0.72], ['Cardio', 0.55], ['Mobility', 0.84]].forEach((b, i) => {
+        const y = 606 + i * 32;
+        T(b[0], 36, y + 13, 12, 600, SUB);
+        R(126, y + 4, 226, 10, 5, '#eef2f7');
+        R(126, y + 4, 226 * b[1], 10, 5, a.c1);
+      });
+    },
+
+    kot({ a, R, T, pill, btn }) {
+      R(20, 168, 350, 52, 16, '#fff', true);
+      T('6 active tickets', 36, 200, 14, 800, INK);
+      pill('Stock synced ✓', 354, 183, '#dcfce7', '#16a34a', true);
+      const tickets = [
+        { id: '#KOT-1042', t: 'Table 4 · Dine-in', items: ['2× Masala Dosa', 'Less spicy, extra chutney'], time: '04:12', cooking: 0.62 },
+        { id: '#KOT-1043', t: 'Takeaway', items: ['3× Idly Vada', '1× Ven Pongal'], time: '00:45' },
+        { id: '#KOT-1044', t: 'Table 9 · Dine-in', items: ['1× Ghee Roast', '2× Filter Coffee'], time: '00:10' }
+      ];
+      tickets.forEach((k, i) => {
+        const y = 236 + i * 162;
+        R(20, y, 350, 150, 20, '#fff', true);
+        R(20, y + 18, 4, 40, 2, a.c1);
+        T(k.id, 36, y + 32, 15, 800, INK);
+        T(k.t, 36, y + 52, 12, 600, SUB);
+        pill('⏱ ' + k.time, 354, y + 16, '#ffedd5', '#c2410c', true);
+        T(k.items[0], 36, y + 80, 13, 600, INK);
+        T(k.items[1], 36, y + 98, 12, i === 0 ? 500 : 600, i === 0 ? '#c2410c' : INK);
+        if (k.cooking) {
+          R(36, y + 114, 318, 8, 4, '#f1f5f9');
+          R(36, y + 114, 318 * k.cooking, 8, 4, a.c1);
+          T('Cooking · 62%', 36, y + 140, 12, 700, a.c1);
+        } else {
+          btn('Start cooking', 36, y + 106, 150, 32, a.c1, a.c2);
+          R(196, y + 106, 120, 32, 16, '#f1f5f9');
+          T('Print KOT', 256, y + 127, 12, 700, INK, 'center');
+        }
+      });
+    },
+
+    detawo({ a, R, T, pill, circle }) {
+      R(20, 168, 350, 50, 16, '#fff', true);
+      T('⌕', 34, 200, 20, 700, '#94a3b8');
+      T('Search food, groceries…', 60, 198, 14, 500, '#94a3b8');
+      const cats = [['Food', '#f97316'], ['Groceries', '#22c55e'], ['Fresh', '#ef4444'], ['More', '#6366f1']];
+      cats.forEach((c, i) => {
+        const x = 20 + i * 89;
+        R(x, 234, 81, 88, 18, '#fff', true);
+        circle(x + 40, 266, 18, hexA(c[1], 0.15));
+        circle(x + 40, 266, 8, c[1]);
+        T(c[0], x + 40, 306, 12, 700, INK, 'center');
+      });
+      R(20, 338, 350, 170, 20, '#fff', true);
+      T('Order #DT-2291', 36, 368, 15, 800, INK);
+      pill('● Live', 354, 352, '#dcfce7', '#16a34a', true);
+      R(56, 414, 278, 4, 2, '#e2e8f0');
+      R(56, 414, 186, 4, 2, a.c1);
+      ['Placed', 'Accepted', 'Preparing', 'On the way'].forEach((l, i) => {
+        const x = 56 + i * 92.7;
+        circle(x, 416, 9, i <= 2 ? a.c1 : '#e2e8f0');
+        if (i <= 2) T('✓', x, 420, 10, 800, '#fff', 'center');
+        T(l, x, 448, 11, 600, i <= 2 ? INK : SUB, 'center');
+      });
+      T('Arriving in ~18 min', 36, 488, 13, 600, SUB);
+      T('Order again', 20, 544, 16, 800, INK);
+      [['Veg Biryani', '₹180', '#fed7aa'], ['Fresh Fruits', '₹120', '#bbf7d0']].forEach((p, i) => {
+        const x = 20 + i * 183;
+        R(x, 558, 167, 150, 18, '#fff', true);
+        R(x + 12, 570, 143, 70, 12, p[2]);
+        T(p[0], x + 14, 664, 14, 700, INK);
+        T(p[1], x + 14, 688, 13, 800, a.c1);
+        R(x + 125, 668, 28, 28, 9, a.c1); T('+', x + 139, 688, 18, 700, '#fff', 'center');
+      });
+    },
+
+    dosa({ a, R, T, circle }) {
+      R(20, 168, 350, 110, 22, '#fff', true);
+      T("Today's special", 36, 198, 12, 700, a.c2);
+      T('Ghee Podi Dosa', 36, 226, 20, 800, INK);
+      T('Crispy · 3 chutneys & sambar', 36, 248, 12, 500, SUB);
+      circle(318, 223, 38, '#fef3c7'); circle(318, 223, 27, '#fbbf24'); circle(318, 223, 12, '#f59e0b');
+      T('Menu', 20, 312, 16, 800, INK);
+      ['Dosa', 'Idly', 'Combos', 'Drinks'].forEach((c, i) => {
+        const x = 20 + i * 82;
+        R(x, 324, 74, 28, 14, i === 0 ? a.c1 : '#fff', i !== 0);
+        T(c, x + 37, 343, 12, 700, i === 0 ? '#fff' : INK, 'center');
+      });
+      [['Masala Dosa', 'Potato masala, crisp', '₹90'], ['Idly (2 pcs)', 'Soft, steamed', '₹50'], ['Medu Vada', 'With coconut chutney', '₹40'], ['Filter Coffee', 'Strong & frothy', '₹30']].forEach((m, i) => {
+        const y = 366 + i * 82;
+        R(20, y, 350, 72, 18, '#fff', true);
+        circle(56, y + 36, 22, i % 2 ? '#fde68a' : '#fed7aa');
+        T(m[0], 90, y + 31, 14, 700, INK);
+        T(m[1], 90, y + 51, 12, 500, SUB);
+        T(m[2], 300, y + 42, 14, 800, INK, 'right');
+        R(316, y + 22, 40, 28, 10, i < 2 ? a.c1 : hexA(a.c1, 0.15));
+        T(i < 2 ? '1' : '+', 336, y + 41, 14, 800, i < 2 ? '#fff' : a.c2, 'center');
+      });
+      ctx_btn(R, T, a);
+    },
+
+    textiles({ ctx, a, R, T, pill, btn }) {
+      R(20, 168, 350, 120, 22, '#fff', true);
+      T('Cost per metre', 36, 196, 12, 600, SUB);
+      T('₹ 186.40', 36, 234, 30, 800, INK);
+      pill('Margin 18.5%', 354, 182, '#e0e7ff', '#4338ca', true);
+      const seg = [[0.42, a.c1], [0.24, '#22c55e'], [0.20, '#f59e0b'], [0.14, '#ec4899']];
+      ctx.save(); rp(ctx, 36, 254, 318, 14, 7); ctx.clip();
+      let x = 36; seg.forEach(sg => { ctx.fillStyle = sg[1]; ctx.fillRect(x, 254, 318 * sg[0], 14); x += 318 * sg[0]; });
+      ctx.restore();
+
+      R(20, 304, 350, 196, 20, '#fff', true);
+      T('Breakdown', 36, 332, 15, 800, INK);
+      [['Yarn', '₹ 78.30'], ['Dyeing', '₹ 44.70'], ['Process', '₹ 37.20'], ['Margin', '₹ 26.20']].forEach((r, i) => {
+        const y = 350 + i * 36;
+        if (i) { ctx.fillStyle = LINE; ctx.fillRect(36, y, 318, 1); }
+        R(36, y + 13, 10, 10, 3, seg[i][1]);
+        T(r[0], 56, y + 23, 13, 600, INK);
+        T(r[1], 354, y + 23, 13, 800, INK, 'right');
+      });
+
+      R(20, 516, 350, 86, 20, '#fff', true);
+      T('QC inspection', 36, 544, 12, 600, SUB);
+      T('Lot 24 · 0 defects', 36, 570, 16, 800, INK);
+      pill('Approved ✓', 354, 534, '#dcfce7', '#16a34a', true);
+      btn('Share PDF on WhatsApp', 20, 620, 350, 52, '#22c55e', '#15803d');
+    },
+
+    approval({ a, R, T, pill, btn, circle }) {
+      R(20, 168, 350, 66, 18, '#fff', true);
+      circle(50, 201, 17, hexA(a.c1, 0.15));
+      circle(50, 199, 7, a.c1); R(46, 205, 8, 4, 2, a.c1);
+      T('New request · Purchase', 78, 196, 13, 800, INK);
+      T('PO-7781 · just now', 78, 216, 12, 500, SUB);
+      const list = [
+        ['Purchase Order PO-7781', 'Purchase · ₹2,40,000'],
+        ['Leave request · 2 days', 'HR · 12–13 Jan'],
+        ['Expense claim EX-219', 'Sales · ₹8,450', true]
+      ];
+      list.forEach((it, i) => {
+        const y = 250 + i * 126;
+        R(20, y, 350, 112, 20, '#fff', true);
+        T(it[0], 36, y + 30, 15, 800, INK);
+        T(it[1], 36, y + 50, 12, 500, SUB);
+        if (it[2]) {
+          pill('Approved ✓', 36, y + 70, '#dcfce7', '#16a34a');
+          T('Signed off in 1 tap', 354, y + 85, 12, 600, SUB, 'right');
+        } else {
+          btn('Approve', 36, y + 64, 152, 34, a.c1, a.c2);
+          R(198, y + 64, 156, 34, 17, '#fee2e2');
+          T('Reject', 276, y + 86, 13, 800, '#dc2626', 'center');
+        }
+      });
+    }
+  };
+
+  function ctx_btn(R, T, a) {
+    // floating cart bar for Dosa Idly
+    R(20, 696, 350, 52, 18, a.c2);
+    T('2 items · ₹140', 40, 728, 14, 800, '#fff');
+    T('View cart →', 350, 728, 14, 800, '#fff', 'right');
+  }
+
+  const cache = {};
+  function render(key, W, H) {
+    W = W || 600; H = H || 1300;
+    const id = key + W;
+    if (cache[id]) return cache[id];
+    const c = document.createElement('canvas');
+    c.width = W; c.height = H;
+    draw(c.getContext('2d'), W, H, key);
+    return (cache[id] = c);
+  }
+  function paintAll() {
+    document.querySelectorAll('canvas[data-app]').forEach(cv => {
+      const ctx = cv.getContext('2d');
+      draw(ctx, cv.width, cv.height, cv.dataset.app);
     });
   }
-}
-initStars();
+  function clearCache() { for (const k in cache) delete cache[k]; }
 
-function drawStars() {
-  ctx.clearRect(0, 0, canvas.width, canvas.height);
-  stars.forEach(s => {
-    s.alpha += s.speed * s.dir;
-    if (s.alpha >= 1)   { s.alpha = 1;   s.dir = -1; }
-    if (s.alpha <= 0.1) { s.alpha = 0.1; s.dir =  1; }
+  window.PhoneScreens = { APPS, ORDER, render, draw, paintAll, clearCache };
 
-    ctx.beginPath();
-    ctx.arc(s.x, s.y, s.r, 0, Math.PI * 2);
-    ctx.fillStyle = s.color + s.alpha + ')';
-    ctx.fill();
-
-    // glow on bigger stars
-    if (s.r > 1.1) {
-      ctx.beginPath();
-      ctx.arc(s.x, s.y, s.r * 2.5, 0, Math.PI * 2);
-      ctx.fillStyle = s.color + (s.alpha * 0.15) + ')';
-      ctx.fill();
-    }
-  });
-  requestAnimationFrame(drawStars);
-}
-drawStars();
-
-/* ── FLOATING PARTICLES ── */
-const particleContainer = document.getElementById('particles');
-const PARTICLE_COUNT = 22;
-for (let i = 0; i < PARTICLE_COUNT; i++) {
-  const p = document.createElement('div');
-  p.className = 'particle';
-  const hue = [210, 230, 260, 180][Math.floor(Math.random() * 4)];
-  p.style.cssText = `
-    left: ${Math.random() * 100}%;
-    width: ${Math.random() * 3 + 1.5}px;
-    height: ${Math.random() * 3 + 1.5}px;
-    background: radial-gradient(circle, hsla(${hue},90%,70%,0.9), transparent);
-    animation-duration: ${Math.random() * 14 + 10}s;
-    animation-delay: ${Math.random() * 12}s;
-  `;
-  particleContainer.appendChild(p);
-}
-
-/* ── COUNT-UP ANIMATION on stats ── */
-function countUp(el) {
-  const target = parseFloat(el.textContent);
-  const isDecimal = el.textContent.includes('.');
-  const suffix = el.textContent.replace(/[\d.]/g, '');
-  const duration = 1600;
-  const start = performance.now();
-  function step(now) {
-    const t = Math.min((now - start) / duration, 1);
-    const ease = 1 - Math.pow(1 - t, 3);
-    const val = target * ease;
-    el.textContent = (isDecimal ? val.toFixed(2) : Math.floor(val)) + suffix;
-    if (t < 1) requestAnimationFrame(step);
+  paintAll();
+  if (document.fonts && document.fonts.ready) {
+    document.fonts.ready.then(() => { clearCache(); paintAll(); window.dispatchEvent(new Event('screens-ready')); });
   }
-  requestAnimationFrame(step);
+})();
+</script>
+
+<!-- ── PAGE SCRIPTS ── -->
+<script>
+const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+/* reveal on scroll */
+const obs = new IntersectionObserver(entries => {
+  entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('visible'); obs.unobserve(e.target); } });
+}, { threshold: 0.08 });
+document.querySelectorAll('.reveal').forEach(el => obs.observe(el));
+
+/* count-up */
+function countUp(el) {
+  const raw = el.textContent, target = parseFloat(raw), isDec = raw.includes('.'), suffix = raw.replace(/[\d.]/g, '');
+  const start = performance.now(), dur = 1500;
+  (function step(now) {
+    const t = Math.min((now - start) / dur, 1), v = target * (1 - Math.pow(1 - t, 3));
+    el.textContent = (isDec ? v.toFixed(2) : Math.floor(v)) + suffix;
+    if (t < 1) requestAnimationFrame(step); else el.textContent = raw;
+  })(start);
 }
-const statObs = new IntersectionObserver(entries => {
-  entries.forEach(e => {
-    if (e.isIntersecting) { countUp(e.target); statObs.unobserve(e.target); }
+if (!reduceMotion) {
+  const statObs = new IntersectionObserver(entries => {
+    entries.forEach(e => { if (e.isIntersecting) { countUp(e.target); statObs.unobserve(e.target); } });
+  }, { threshold: 0.6 });
+  document.querySelectorAll('.stat-num').forEach(el => statObs.observe(el));
+}
+
+/* starfield */
+(function () {
+  const canvas = document.getElementById('starfield'), ctx = canvas.getContext('2d');
+  let stars = [];
+  function resize() {
+    canvas.width = innerWidth; canvas.height = innerHeight;
+    stars = Array.from({ length: Math.floor(innerWidth * innerHeight / 7000) }, () => ({
+      x: Math.random() * canvas.width, y: Math.random() * canvas.height,
+      r: Math.random() * 1.4 + 0.2, a: Math.random(), sp: Math.random() * 0.012 + 0.003, d: Math.random() > 0.5 ? 1 : -1,
+      c: Math.random() > 0.85 ? '122,168,248' : Math.random() > 0.7 ? '200,180,255' : '255,255,255'
+    }));
+  }
+  resize(); addEventListener('resize', resize);
+  function frame() {
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
+    for (const s of stars) {
+      if (!reduceMotion) { s.a += s.sp * s.d; if (s.a >= 1) { s.a = 1; s.d = -1; } if (s.a <= 0.1) { s.a = 0.1; s.d = 1; } }
+      ctx.beginPath(); ctx.arc(s.x, s.y, s.r, 0, Math.PI * 2); ctx.fillStyle = `rgba(${s.c},${s.a})`; ctx.fill();
+    }
+    if (!reduceMotion) requestAnimationFrame(frame);
+  }
+  frame();
+})();
+</script>
+
+<!-- ── 3D PHONE (three.js) ── -->
+<script type="importmap">
+{ "imports": {
+  "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js",
+  "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"
+} }
+</script>
+<script type="module">
+import * as THREE from 'three';
+import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
+
+const stage = document.getElementById('phone3d');
+const labelEl = document.getElementById('appLabel');
+const dotsEl = document.getElementById('appDots');
+const PS = window.PhoneScreens;
+const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+/* app switcher dots (work even if WebGL fails) */
+let current = 0, target = 0, fade = 1, lastSwitch = performance.now(), hovering = false;
+PS.ORDER.forEach((key, i) => {
+  const b = document.createElement('button');
+  b.className = 'app-dot' + (i === 0 ? ' active' : '');
+  b.style.setProperty('--dot', PS.APPS[key].c1);
+  b.setAttribute('aria-label', 'Show ' + PS.APPS[key].name);
+  b.onclick = () => go(i);
+  dotsEl.appendChild(b);
+});
+const fallbackCanvas = stage.querySelector('.phone-fallback canvas');
+function go(i) {
+  if (i === target) return;
+  current = target; target = i; fade = 0; lastSwitch = performance.now();
+  const a = PS.APPS[PS.ORDER[i]];
+  labelEl.innerHTML = `${a.name} <span>· ${a.sub}</span>`;
+  [...dotsEl.children].forEach((d, j) => d.classList.toggle('active', j === i));
+  if (fallbackCanvas) { fallbackCanvas.dataset.app = PS.ORDER[i]; PS.draw(fallbackCanvas.getContext('2d'), 600, 1300, PS.ORDER[i]); }
+}
+stage.addEventListener('pointerenter', () => hovering = true);
+stage.addEventListener('pointerleave', () => hovering = false);
+
+function roundedRectShape(w, h, r) {
+  const s = new THREE.Shape(), x = -w / 2, y = -h / 2;
+  s.moveTo(x + r, y);
+  s.lineTo(x + w - r, y); s.quadraticCurveTo(x + w, y, x + w, y + r);
+  s.lineTo(x + w, y + h - r); s.quadraticCurveTo(x + w, y + h, x + w - r, y + h);
+  s.lineTo(x + r, y + h); s.quadraticCurveTo(x, y + h, x, y + h - r);
+  s.lineTo(x, y + r); s.quadraticCurveTo(x, y, x + r, y);
+  return s;
+}
+function roundedSlab(w, h, r, depth, bevel, seg = 6) {
+  const g = new THREE.ExtrudeGeometry(roundedRectShape(w - bevel * 2, h - bevel * 2, Math.max(r - bevel, 0.01)), {
+    depth: Math.max(depth - bevel * 2, 0.001), bevelEnabled: true, bevelThickness: bevel, bevelSize: bevel,
+    bevelSegments: seg, curveSegments: 32
   });
-}, { threshold: 0.5 });
-document.querySelectorAll('.stat-num').forEach(el => statObs.observe(el));
+  g.translate(0, 0, -(depth - bevel * 2) / 2);
+  return g;
+}
+
+function init() {
+  let renderer;
+  try {
+    renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true, powerPreference: 'high-performance' });
+  } catch (e) { return; }
+  renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+  renderer.outputColorSpace = THREE.SRGBColorSpace;
+  renderer.toneMapping = THREE.ACESFilmicToneMapping;
+  renderer.toneMappingExposure = 1.05;
+  renderer.domElement.className = 'gl';
+  stage.appendChild(renderer.domElement);
+
+  const scene = new THREE.Scene();
+  const pmrem = new THREE.PMREMGenerator(renderer);
+  scene.environment = pmrem.fromScene(new RoomEnvironment(renderer), 0.04).texture;
+
+  const camera = new THREE.PerspectiveCamera(26, 1, 0.1, 100);
+  camera.position.set(0, 0.1, 13);
+
+  // studio lights (key + coloured rims, Blender-style three-point setup)
+  const key = new THREE.DirectionalLight(0xffffff, 1.4); key.position.set(3, 4, 6); scene.add(key);
+  const rimB = new THREE.PointLight(0x4a7ff4, 60, 30); rimB.position.set(-4, 2, -3); scene.add(rimB);
+  const rimV = new THREE.PointLight(0xa78bfa, 50, 30); rimV.position.set(4, -2.5, -2); scene.add(rimV);
+
+  // ── phone model ──
+  const SW = 1.9, SH = SW * 1300 / 600, BZ = 0.075;
+  const W = SW + BZ * 2, H = SH + BZ * 2, D = 0.26, RAD = 0.34;
+  const phone = new THREE.Group();
+
+  const frameMat = new THREE.MeshPhysicalMaterial({ color: 0x2b3140, metalness: 1, roughness: 0.22, clearcoat: 1, clearcoatRoughness: 0.1 });
+  const body = new THREE.Mesh(roundedSlab(W, H, RAD, D, 0.07, 8), frameMat);
+  phone.add(body);
+
+  const glassMat = new THREE.MeshPhysicalMaterial({ color: 0x030407, metalness: 0.2, roughness: 0.05, clearcoat: 1, clearcoatRoughness: 0.02 });
+  const front = new THREE.Mesh(new THREE.ShapeGeometry(roundedRectShape(W - 0.05, H - 0.05, RAD - 0.03), 32), glassMat);
+  front.position.z = D / 2 + 0.002; phone.add(front);
+
+  const backMat = new THREE.MeshPhysicalMaterial({ color: 0x1b2030, metalness: 0.5, roughness: 0.35, clearcoat: 1, clearcoatRoughness: 0.25 });
+  const back = new THREE.Mesh(new THREE.ShapeGeometry(roundedRectShape(W - 0.05, H - 0.05, RAD - 0.03), 32), backMat);
+  back.rotation.y = Math.PI; back.position.z = -D / 2 - 0.002; phone.add(back);
+
+  // screen texture
+  const screenCanvas = document.createElement('canvas');
+  screenCanvas.width = 600; screenCanvas.height = 1300;
+  const sctx = screenCanvas.getContext('2d');
+  const tex = new THREE.CanvasTexture(screenCanvas);
+  tex.colorSpace = THREE.SRGBColorSpace;
+  tex.anisotropy = renderer.capabilities.getMaxAnisotropy();
+  const screen = new THREE.Mesh(
+    new THREE.PlaneGeometry(SW, SH),
+    new THREE.MeshBasicMaterial({ map: tex, transparent: true, toneMapped: false })
+  );
+  screen.position.z = D / 2 + 0.004; phone.add(screen);
+
+  // glass reflection sheen over screen
+  const sheen = new THREE.Mesh(
+    new THREE.ShapeGeometry(roundedRectShape(W - 0.05, H - 0.05, RAD - 0.03), 32),
+    new THREE.MeshPhysicalMaterial({ color: 0xffffff, transparent: true, opacity: 0.06, roughness: 0, metalness: 0, clearcoat: 1 })
+  );
+  sheen.position.z = D / 2 + 0.006; phone.add(sheen);
+
+  // camera module on back
+  const camBump = new THREE.Mesh(roundedSlab(0.86, 0.86, 0.24, 0.06, 0.02, 4), backMat.clone());
+  camBump.material.color.set(0x262c3d);
+  camBump.position.set(-W / 2 + 0.58, H / 2 - 0.58, -D / 2 - 0.03); phone.add(camBump);
+  const lensRing = new THREE.MeshPhysicalMaterial({ color: 0x3a4152, metalness: 1, roughness: 0.2 });
+  const lensGlass = new THREE.MeshPhysicalMaterial({ color: 0x05060a, metalness: 0.3, roughness: 0.02, clearcoat: 1 });
+  [[-0.17, 0.17], [-0.17, -0.17], [0.19, 0.0]].forEach(([x, y], i) => {
+    const r = i === 2 ? 0.07 : 0.13;
+    const ring = new THREE.Mesh(new THREE.CylinderGeometry(r + 0.03, r + 0.03, 0.06, 40), lensRing);
+    ring.rotation.x = Math.PI / 2; ring.position.set(camBump.position.x + x, camBump.position.y + y, -D / 2 - 0.08);
+    const glass = new THREE.Mesh(new THREE.CylinderGeometry(r, r, 0.065, 40), i === 2 ? new THREE.MeshBasicMaterial({ color: 0xfff3d6 }) : lensGlass);
+    glass.rotation.x = Math.PI / 2; glass.position.copy(ring.position); glass.position.z -= 0.004;
+    phone.add(ring, glass);
+  });
+
+  // side buttons
+  const btnGeo = (h) => roundedSlab(0.05, h, 0.02, 0.09, 0.012, 2);
+  [[W / 2 + 0.012, 0.9, 0.55], [-W / 2 - 0.012, 1.15, 0.3], [-W / 2 - 0.012, 0.65, 0.42]].forEach(([x, y, h]) => {
+    const b = new THREE.Mesh(btnGeo(h), frameMat); b.rotation.y = Math.PI / 2; b.position.set(x, y, 0); phone.add(b);
+  });
+
+  phone.rotation.set(-0.05, -0.35, 0.03);
+  scene.add(phone);
+
+  // ── floating "app icon" tiles ──
+  function iconTexture(color2, glyph) {
+    const c = document.createElement('canvas'); c.width = c.height = 256;
+    const x = c.getContext('2d');
+    x.fillStyle = 'rgba(0,0,0,0)'; x.fillRect(0, 0, 256, 256);
+    x.fillStyle = '#fff'; x.strokeStyle = '#fff'; x.lineWidth = 22; x.lineCap = 'round'; x.lineJoin = 'round';
+    if (glyph === 'play') { x.beginPath(); x.moveTo(96, 70); x.lineTo(186, 128); x.lineTo(96, 186); x.closePath(); x.fill(); }
+    if (glyph === 'rupee') { x.font = '800 150px Inter, system-ui, sans-serif'; x.textAlign = 'center'; x.textBaseline = 'middle'; x.fillText('₹', 128, 136); }
+    if (glyph === 'check') { x.beginPath(); x.moveTo(70, 132); x.lineTo(112, 174); x.lineTo(190, 90); x.stroke(); }
+    if (glyph === 'bell') { x.beginPath(); x.moveTo(128, 60); x.quadraticCurveTo(70, 66, 76, 150); x.lineTo(62, 176); x.lineTo(194, 176); x.lineTo(180, 150); x.quadraticCurveTo(186, 66, 128, 60); x.fill(); x.beginPath(); x.arc(128, 194, 18, 0, Math.PI * 2); x.fill(); }
+    if (glyph === 'bolt') { x.beginPath(); x.moveTo(142, 52); x.lineTo(78, 140); x.lineTo(124, 140); x.lineTo(112, 204); x.lineTo(178, 112); x.lineTo(132, 112); x.closePath(); x.fill(); }
+    if (glyph === 'lock') { x.lineWidth = 18; x.beginPath(); x.arc(128, 108, 34, Math.PI, 0); x.stroke(); x.fillRect(80, 110, 96, 78); }
+    const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; return t;
+  }
+  const tiles = [];
+  const tileDefs = [
+    { c: 0xec4899, g: 'play',  p: [-2.0, 1.25, -0.6], s: 0.6 },
+    { c: 0x3395ff, g: 'rupee', p: [2.0, 2.15, -1.0],  s: 0.54 },
+    { c: 0xf97316, g: 'bell',  p: [-1.95, -1.0, 0.1], s: 0.56 },
+    { c: 0x14b8a6, g: 'bolt',  p: [1.95, -1.45, 0.3], s: 0.56 },
+    { c: 0x22c55e, g: 'check', p: [0.95, 2.95, -1.6],  s: 0.46 },
+    { c: 0x6366f1, g: 'lock',  p: [-1.35, -2.6, -1.0], s: 0.48 }
+  ];
+  tileDefs.forEach((d, i) => {
+    const grp = new THREE.Group();
+    const m = new THREE.Mesh(roundedSlab(d.s, d.s, d.s * 0.26, d.s * 0.28, d.s * 0.07, 5),
+      new THREE.MeshPhysicalMaterial({ color: d.c, metalness: 0.15, roughness: 0.25, clearcoat: 1, clearcoatRoughness: 0.08, emissive: d.c, emissiveIntensity: 0.12 }));
+    const icon = new THREE.Mesh(new THREE.PlaneGeometry(d.s * 0.62, d.s * 0.62),
+      new THREE.MeshBasicMaterial({ map: iconTexture(d.c, d.g), transparent: true, toneMapped: false }));
+    icon.position.z = d.s * 0.14 + 0.003;
+    grp.add(m, icon);
+    grp.position.set(...d.p);
+    grp.userData = { base: new THREE.Vector3(...d.p), phase: i * 1.3, spin: (i % 2 ? 1 : -1) * (0.25 + i * 0.04) };
+    scene.add(grp); tiles.push(grp);
+  });
+
+  // soft contact shadow
+  const shC = document.createElement('canvas'); shC.width = shC.height = 256;
+  const shX = shC.getContext('2d'); const rg = shX.createRadialGradient(128, 128, 0, 128, 128, 128);
+  rg.addColorStop(0, 'rgba(0,0,0,0.55)'); rg.addColorStop(1, 'rgba(0,0,0,0)'); shX.fillStyle = rg; shX.fillRect(0, 0, 256, 256);
+  const shadow = new THREE.Mesh(new THREE.PlaneGeometry(3.4, 1.0), new THREE.MeshBasicMaterial({ map: new THREE.CanvasTexture(shC), transparent: true, depthWrite: false }));
+  shadow.rotation.x = -Math.PI / 2; shadow.position.set(0, -H / 2 - 0.45, 0); scene.add(shadow);
+
+  // ── screen compositing (crossfade between apps) ──
+  let screens = PS.ORDER.map(k => PS.render(k));
+  window.addEventListener('screens-ready', () => { screens = PS.ORDER.map(k => PS.render(k)); paintScreen(true); });
+  let painted = -1;
+  function paintScreen(force) {
+    if (!force && fade >= 1 && painted === target) return;
+    sctx.clearRect(0, 0, 600, 1300);
+    if (fade < 1) {
+      sctx.globalAlpha = 1; sctx.drawImage(screens[current], 0, 0);
+      sctx.globalAlpha = fade; sctx.drawImage(screens[target], 0, 0);
+      sctx.globalAlpha = 1;
+    } else {
+      sctx.drawImage(screens[target], 0, 0);
+    }
+    painted = target; tex.needsUpdate = true;
+  }
+  paintScreen(true);
+
+  // ── interaction ──
+  let mx = 0, my = 0, dragging = false, lastX = 0, spin = 0, spinVel = 0;
+  window.addEventListener('pointermove', e => {
+    const r = stage.getBoundingClientRect();
+    mx = ((e.clientX - r.left) / r.width - 0.5) * 2;
+    my = ((e.clientY - r.top) / r.height - 0.5) * 2;
+    if (dragging) { const dx = e.clientX - lastX; lastX = e.clientX; spinVel = dx * 0.012; spin += spinVel; }
+  });
+  stage.addEventListener('pointerdown', e => { dragging = true; lastX = e.clientX; });
+  window.addEventListener('pointerup', () => { dragging = false; });
+
+  // ── sizing / visibility ──
+  function resize() {
+    const w = stage.clientWidth, h = stage.clientHeight;
+    renderer.setSize(w, h, false);
+    camera.aspect = w / h;
+    // keep the whole phone + tiles in frame on narrow screens
+    camera.position.z = w / h < 0.85 ? 15.5 : 13;
+    camera.updateProjectionMatrix();
+  }
+  new ResizeObserver(resize).observe(stage); resize();
+
+  let visible = true;
+  new IntersectionObserver(([e]) => { visible = e.isIntersecting; }, { threshold: 0 }).observe(stage);
+
+  const clock = new THREE.Clock();
+  let rotX = phone.rotation.x, rotY = phone.rotation.y;
+  function tick() {
+    requestAnimationFrame(tick);
+    if (!visible || document.hidden) return;
+    const t = clock.getElapsedTime();
+
+    if (!reduce && !hovering && performance.now() - lastSwitch > 3800) go((target + 1) % PS.ORDER.length);
+    if (fade < 1) fade = Math.min(1, fade + 0.05);
+    paintScreen(false);
+
+    if (!dragging) {
+      spinVel *= 0.94; spin += spinVel;
+      const nearest = Math.round(spin / (Math.PI * 2)) * Math.PI * 2;
+      if (Math.abs(spinVel) < 0.02) spin += (nearest - spin) * 0.06;
+    }
+    const sway = reduce ? 0 : Math.sin(t * 0.5) * 0.18;
+    const tY = -0.32 + sway + mx * 0.35;
+    const tX = -0.04 + my * 0.18;
+    rotY += (tY - rotY) * 0.06;
+    rotX += (tX - rotX) * 0.06;
+    phone.rotation.y = rotY + spin;
+    phone.rotation.x = rotX;
+    phone.rotation.z = reduce ? 0.03 : 0.03 + Math.sin(t * 0.7) * 0.02;
+    const bob = reduce ? 0 : Math.sin(t * 1.1) * 0.09;
+    phone.position.y = bob;
+    shadow.material.opacity = 0.75 - bob * 1.5;
+    shadow.scale.setScalar(1 - bob * 0.4);
+
+    tiles.forEach(g => {
+      const u = g.userData;
+      if (!reduce) {
+        g.position.y = u.base.y + Math.sin(t * 0.9 + u.phase) * 0.14;
+        g.position.x = u.base.x + mx * 0.12 * (u.base.z + 2);
+        g.rotation.y = Math.sin(t * u.spin + u.phase) * 0.6;
+        g.rotation.x = Math.cos(t * 0.6 + u.phase) * 0.25;
+      }
+    });
+
+    renderer.render(scene, camera);
+  }
+  tick();
+  requestAnimationFrame(() => stage.classList.add('ready'));
+}
+
+init();
 </script>
 </body>
 </html>

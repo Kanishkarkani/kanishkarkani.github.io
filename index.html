@@ -4,1499 +4,699 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Kanishkar | React Native Developer</title>
-<meta name="description" content="Kanishkar — React Native developer with 6 production apps live on Google Play and the App Store. Real-time video, payments, push notifications, OTA updates.">
+<meta name="description" content="Kanishkar is a React Native developer in Chennai with 6 apps live on Google Play and the App Store, including HerGym, a fitness coaching app with live video and Razorpay payments.">
 <meta property="og:title" content="Kanishkar | React Native Developer">
-<meta property="og:description" content="6 React Native / Expo apps live on Google Play and the App Store.">
+<meta property="og:description" content="6 React Native apps live on Google Play and the App Store. Main project: HerGym.">
 <meta property="og:image" content="kanishkar-portrait.jpg">
-<meta name="theme-color" content="#070c18">
+<meta name="theme-color" content="#f6f8fd">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,400..800&family=Instrument+Sans:wght@400..700&family=Inter:wght@500..800&display=swap" rel="stylesheet">
 <style>
   *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 
+  /* Palette taken from the navy-and-white gingham shirt */
   :root {
-    --bg: #070c18;
-    --surface: #0d1426;
-    --surface2: #121d36;
-    --border: rgba(255,255,255,0.07);
-    --border-blue: rgba(74,127,244,0.35);
-    --text: #e2e8f4;
-    --muted: #8b9ab5;
-    --accent: #4a7ff4;
-    --accent-light: #7aa8f8;
-    --violet: #a78bfa;
-    --green: #4ade80;
+    --cotton: #f6f8fd;     /* the white of the shirt: page background */
+    --paper: #ffffff;
+    --navy: #1c2f6e;       /* the dark check: headings, buttons, bands */
+    --royal: #2c55d6;      /* the bright thread: links and focus */
+    --wash: #d5def4;       /* where the threads cross: lines, borders */
+    --ink: #0e1838;
+    --slate: #4f5d7e;
+    --go: #148a4a;
+    --check: rgba(44, 85, 214, 0.06);
+    --display: 'Bricolage Grotesque', 'Instrument Sans', system-ui, sans-serif;
+    --body: 'Instrument Sans', system-ui, -apple-system, 'Segoe UI', sans-serif;
+    --pad: clamp(20px, 5vw, 72px);
   }
 
   html { scroll-behavior: smooth; }
   body {
-    background: var(--bg); color: var(--text);
-    font-family: 'Inter', system-ui, sans-serif;
-    min-height: 100vh; overflow-x: hidden;
-    -webkit-font-smoothing: antialiased;
+    background: var(--cotton); color: var(--ink);
+    font-family: var(--body); font-size: 17px; line-height: 1.6;
+    -webkit-font-smoothing: antialiased; overflow-x: hidden;
   }
   a { color: inherit; }
+  img { display: block; max-width: 100%; }
+  :focus-visible { outline: 3px solid var(--royal); outline-offset: 3px; border-radius: 6px; }
 
-  /* ── BACKGROUND ── */
-  #starfield { position: fixed; inset: 0; width: 100%; height: 100%; z-index: 0; pointer-events: none; }
-  .nebula { position: fixed; border-radius: 50%; filter: blur(90px); pointer-events: none; z-index: 0; animation: nebula-drift 22s ease-in-out infinite alternate; }
-  .nebula-1 { width: 560px; height: 460px; background: radial-gradient(ellipse, rgba(74,127,244,0.13) 0%, transparent 70%); top: -120px; left: -120px; }
-  .nebula-2 { width: 620px; height: 520px; background: radial-gradient(ellipse, rgba(139,92,246,0.11) 0%, transparent 70%); top: 25%; right: -180px; animation-delay: -8s; }
-  @keyframes nebula-drift {
-    0% { transform: translate(0,0) scale(1); }
-    50% { transform: translate(40px,-30px) scale(1.08); }
-    100% { transform: translate(-20px,40px) scale(0.96); }
+  .wrap { max-width: 1280px; margin: 0 auto; padding-inline: var(--pad); }
+  .gingham {
+    background-image:
+      linear-gradient(90deg, var(--check) 50%, transparent 0),
+      linear-gradient(var(--check) 50%, transparent 0);
+    background-size: 48px 48px;
   }
-  main, nav, footer { position: relative; z-index: 1; }
 
-  /* ── NAV ── */
-  nav {
-    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
-    display: flex; justify-content: space-between; align-items: center;
-    padding: 1.1rem 4rem;
-    background: rgba(7,12,24,0.78); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px);
-    border-bottom: 1px solid var(--border);
-  }
-  .nav-logo {
-    font-size: 17px; font-weight: 800; letter-spacing: 0.04em; text-decoration: none;
-    background: linear-gradient(90deg, var(--accent) 0%, var(--violet) 40%, var(--accent-light) 60%, var(--accent) 100%);
-    background-size: 200% auto; -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent;
-    animation: shimmer 4s linear infinite;
-  }
-  @keyframes shimmer { to { background-position: 200% center; } }
-  .nav-links { display: flex; gap: 2.25rem; list-style: none; align-items: center; }
-  .nav-links a { font-size: 13px; color: var(--muted); text-decoration: none; font-weight: 500; transition: color 0.2s; }
-  .nav-links a:hover { color: var(--accent-light); }
-  .nav-cta {
-    padding: 8px 16px; border-radius: 50px; border: 1px solid var(--border-blue);
-    color: var(--accent-light) !important; font-weight: 600 !important;
-  }
-  .nav-cta:hover { background: rgba(74,127,244,0.12); }
+  h1, h2, h3 { font-family: var(--display); color: var(--navy); font-weight: 750; letter-spacing: -0.02em; line-height: 1.05; }
+  h2 { font-size: clamp(36px, 4.6vw, 60px); font-variation-settings: 'wdth' 88; }
+  h3 { font-size: clamp(28px, 3vw, 40px); font-variation-settings: 'wdth' 90; }
+  .lede { font-size: clamp(18px, 1.5vw, 20px); color: var(--slate); max-width: 60ch; }
 
-  /* ── HERO ── */
-  .hero {
-    min-height: 100vh; position: relative;
-    display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr);
-    align-items: center; gap: 1rem;
-    padding: 6.5rem 4rem 5.5rem 5rem;
+  /* ── buttons ── */
+  .btn {
+    display: inline-flex; align-items: center; gap: 10px;
+    font: 600 16px/1 var(--body); text-decoration: none; cursor: pointer;
+    padding: 15px 22px; border-radius: 14px; border: 1.5px solid var(--navy);
+    transition: transform 0.2s, background-color 0.2s, color 0.2s, box-shadow 0.2s;
   }
-  .hero::before {
-    content: ''; position: absolute; inset: 0; pointer-events: none;
-    background: radial-gradient(ellipse 55% 60% at 22% 50%, rgba(74,127,244,0.10) 0%, transparent 65%);
-  }
-  @media (min-height: 1100px) { .hero { min-height: 900px; } }
-  .hero-content { position: relative; display: flex; flex-direction: column; gap: 1.2rem; }
-  .hero-status {
-    display: inline-flex; align-items: center; gap: 8px; align-self: flex-start;
-    font-size: 12px; font-weight: 600; color: var(--green);
-    padding: 6px 14px 6px 10px; border-radius: 50px;
-    background: rgba(74,222,128,0.08); border: 1px solid rgba(74,222,128,0.25);
-  }
-  .avail-dot { width: 7px; height: 7px; border-radius: 50%; background: var(--green); animation: avail-pulse 1.6s ease-in-out infinite; }
-  @keyframes avail-pulse {
-    0%,100% { box-shadow: 0 0 0 0 rgba(74,222,128,0.7); }
-    50% { box-shadow: 0 0 0 6px rgba(74,222,128,0); }
-  }
-  .hero-hi { font-size: 15px; font-weight: 600; color: var(--accent-light); letter-spacing: 0.14em; text-transform: uppercase; }
-  .hero-name {
-    font-size: clamp(52px, 7vw, 92px); font-weight: 900; line-height: 0.95; letter-spacing: -0.025em;
-    text-shadow: 0 0 50px rgba(74,127,244,0.28);
-  }
-  .hero-role {
-    display: flex; align-items: center; gap: 14px;
-    font-size: clamp(14px, 1.7vw, 19px); font-weight: 700; letter-spacing: 0.14em;
-    color: var(--accent); text-transform: uppercase;
-  }
-  .hero-role-line { flex: 0 0 56px; height: 3px; background: var(--accent); border-radius: 2px; box-shadow: 0 0 12px rgba(74,127,244,0.7); }
-  .hero-desc { font-size: 15.5px; color: var(--muted); line-height: 1.8; max-width: 470px; }
-  .hero-desc strong { color: var(--text); font-weight: 600; }
-
-  .hero-metrics { display: flex; gap: 2rem; margin-top: 0.25rem; flex-wrap: wrap; }
-  .metric-num { font-size: 28px; font-weight: 900; line-height: 1; color: var(--text); }
-  .metric-num span { color: var(--accent); }
-  .metric-label { font-size: 10.5px; color: var(--muted); letter-spacing: 0.1em; text-transform: uppercase; font-weight: 600; margin-top: 6px; }
-
-  .tech-icons { display: flex; flex-wrap: wrap; gap: 0.6rem; margin-top: 0.25rem; }
-  .tech-chip {
-    display: inline-flex; align-items: center; gap: 7px;
-    font-size: 11.5px; font-weight: 600; color: var(--text);
-    padding: 6px 12px 6px 7px; border-radius: 50px;
-    background: rgba(255,255,255,0.03); border: 1px solid var(--border);
+  .btn-solid { background: var(--navy); color: #fff; box-shadow: 0 10px 24px -10px rgba(28,47,110,0.6); }
+  .btn-solid:hover { background: var(--royal); border-color: var(--royal); transform: translateY(-2px); }
+  .btn-line { background: var(--paper); color: var(--navy); }
+  .btn-line:hover { background: var(--navy); color: #fff; transform: translateY(-2px); }
+  .store {
+    display: inline-flex; align-items: center; gap: 8px;
+    font: 600 14px/1 var(--body); text-decoration: none; color: var(--navy);
+    padding: 10px 14px; border-radius: 12px; background: var(--paper); border: 1px solid var(--wash);
     transition: border-color 0.2s, transform 0.2s;
   }
-  .tech-chip:hover { border-color: var(--border-blue); transform: translateY(-2px); }
-  .tech-chip img, .tech-chip .tb { width: 18px; height: 18px; border-radius: 5px; }
-  .tech-chip .tb { display: inline-flex; align-items: center; justify-content: center; font-size: 8px; font-weight: 800; color: #fff; }
+  .store:hover { border-color: var(--navy); transform: translateY(-1px); }
+  .store svg { width: 16px; height: 16px; }
 
-  .hero-cta { display: flex; gap: 1rem; margin-top: 0.4rem; align-items: center; flex-wrap: wrap; }
-  .btn-primary {
-    background: var(--accent); color: #fff; border: none; padding: 13px 28px;
-    font-family: inherit; font-size: 13px; font-weight: 600; letter-spacing: 0.04em;
-    border-radius: 50px; cursor: pointer; text-decoration: none;
-    display: inline-flex; align-items: center; gap: 8px;
-    box-shadow: 0 4px 24px rgba(74,127,244,0.35); transition: all 0.25s;
+  /* ── nav ── */
+  .nav {
+    position: fixed; inset: 0 0 auto 0; z-index: 50;
+    background: rgba(246,248,253,0.82); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px);
+    border-bottom: 1px solid transparent; transition: border-color 0.3s;
   }
-  .btn-primary:hover { background: var(--accent-light); box-shadow: 0 6px 32px rgba(74,127,244,0.55); transform: translateY(-2px); }
-  .btn-ghost {
-    background: transparent; color: var(--text); border: 1px solid var(--border-blue); padding: 13px 26px;
-    font-family: inherit; font-size: 13px; font-weight: 500; letter-spacing: 0.04em; border-radius: 50px;
-    text-decoration: none; display: inline-flex; align-items: center; gap: 8px; transition: all 0.25s;
-  }
-  .btn-ghost:hover { border-color: var(--accent); color: var(--accent-light); transform: translateY(-2px); }
+  .nav.scrolled { border-bottom-color: var(--wash); }
+  .nav .wrap { display: flex; align-items: center; justify-content: space-between; height: 72px; }
+  .wordmark { font: 800 22px/1 var(--display); color: var(--navy); text-decoration: none; letter-spacing: -0.02em; }
+  .nav ul { display: flex; align-items: center; gap: 32px; list-style: none; }
+  .nav ul a { font-weight: 500; font-size: 15px; color: var(--slate); text-decoration: none; }
+  .nav ul a:hover { color: var(--navy); }
+  .nav .btn { padding: 11px 18px; font-size: 15px; }
+  .nav ul a.btn-solid { color: #fff; }
 
-  /* 3D stage */
-  .stage-wrap { position: relative; height: min(78vh, 720px); min-height: 520px; }
-  #phone3d { position: absolute; inset: 0; cursor: grab; touch-action: pan-y; }
-  #phone3d:active { cursor: grabbing; }
-  #phone3d canvas.gl { position: absolute; inset: 0; width: 100% !important; height: 100% !important; opacity: 0; transition: opacity 0.8s ease; }
-  #phone3d.ready canvas.gl { opacity: 1; }
-  #phone3d.ready .phone-fallback { opacity: 0; pointer-events: none; }
-  .phone-fallback {
-    position: absolute; left: 50%; top: 46%; transform: translate(-50%, -50%) perspective(1000px) rotateY(-14deg) rotateX(4deg);
-    transition: opacity 0.6s ease;
+  /* ── hero ── */
+  .hero { position: relative; min-height: 100svh; padding-top: 96px; overflow: hidden; }
+  .hero::before {
+    content: ''; position: absolute; inset: 0; pointer-events: none;
+    background-image: linear-gradient(90deg, var(--check) 50%, transparent 0), linear-gradient(var(--check) 50%, transparent 0);
+    background-size: 64px 64px;
+    -webkit-mask-image: radial-gradient(ellipse 60% 70% at 72% 45%, #000 10%, transparent 75%);
+    mask-image: radial-gradient(ellipse 60% 70% at 72% 45%, #000 10%, transparent 75%);
   }
-  .phone-fallback .mock-phone { width: 230px; }
+  .hero .wrap { position: relative; min-height: calc(100svh - 96px); display: flex; flex-direction: column; justify-content: center; padding-bottom: 56px; }
+  .status {
+    display: inline-flex; align-items: center; gap: 9px; align-self: flex-start;
+    font-size: 14px; font-weight: 600; color: var(--go);
+    padding: 7px 14px 7px 11px; border-radius: 999px; background: #e7f6ee; border: 1px solid #c3e8d3;
+    position: relative; z-index: 3;
+  }
+  .dot { width: 8px; height: 8px; border-radius: 50%; background: var(--go); box-shadow: 0 0 0 0 rgba(20,138,74,0.5); animation: ping 2s infinite; }
+  @keyframes ping { 70% { box-shadow: 0 0 0 7px rgba(20,138,74,0); } 100% { box-shadow: 0 0 0 0 rgba(20,138,74,0); } }
 
-  .stage-glow {
-    position: absolute; left: 50%; top: 46%; width: 70%; aspect-ratio: 1; transform: translate(-50%,-50%);
-    background: radial-gradient(circle, rgba(74,127,244,0.22) 0%, rgba(139,92,246,0.10) 40%, transparent 68%);
-    filter: blur(10px); pointer-events: none;
+  .name {
+    position: relative; z-index: 1;
+    font-size: clamp(76px, 12.5vw, 196px); line-height: 0.9; font-weight: 800;
+    font-variation-settings: 'wdth' 78, 'opsz' 96; letter-spacing: -0.04em;
+    margin: 18px 0 8px -0.04em;
   }
+  .name .mask { display: block; overflow: hidden; padding: 0.04em 0 0.06em; }
+  .name .ch { display: inline-block; transform: translateY(110%); animation: rise 1s cubic-bezier(.2,.8,.2,1) forwards; animation-delay: calc(120ms + var(--i) * 45ms); }
+  @keyframes rise { to { transform: none; } }
 
-  .float-chip {
-    position: absolute; z-index: 2; pointer-events: none;
-    display: flex; align-items: center; gap: 10px;
-    padding: 10px 14px 10px 10px; border-radius: 14px;
-    background: rgba(13,20,38,0.72); border: 1px solid rgba(255,255,255,0.09);
-    backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px);
-    box-shadow: 0 12px 40px rgba(0,0,0,0.35);
-    animation: chip-float 6s ease-in-out infinite;
-  }
-  .float-chip .ic { width: 30px; height: 30px; border-radius: 9px; display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
-  .float-chip .t1 { font-size: 12px; font-weight: 700; color: var(--text); white-space: nowrap; }
-  .float-chip .t2 { font-size: 10.5px; color: var(--muted); white-space: nowrap; margin-top: 2px; }
-  .chip-a { top: 12%; left: 0%; }
-  .chip-b { top: 30%; right: 0%; animation-delay: -1.5s; }
-  .chip-c { bottom: 26%; left: 2%; animation-delay: -3s; }
-  .chip-d { bottom: 12%; right: 4%; animation-delay: -4.5s; }
-  @keyframes chip-float { 0%,100% { transform: translateY(0); } 50% { transform: translateY(-10px); } }
+  .hero-copy { position: relative; z-index: 3; max-width: 560px; }
+  .hero-role { font: 650 clamp(22px, 2.2vw, 30px)/1.25 var(--display); color: var(--ink); font-variation-settings: 'wdth' 92; margin-bottom: 14px; }
+  .hero-copy .lede { margin-bottom: 30px; }
+  .cta { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; }
+  .cta .text-link { font-weight: 600; color: var(--royal); text-decoration-thickness: 1.5px; text-underline-offset: 4px; margin-left: 6px; }
+  .proof { display: flex; flex-wrap: wrap; gap: 10px 28px; margin-top: 40px; font-size: 15px; color: var(--slate); }
+  .proof span { display: inline-flex; align-items: center; gap: 8px; }
+  .proof svg { width: 18px; height: 18px; color: var(--navy); }
 
-  .app-switcher {
-    position: absolute; left: 50%; bottom: 0; transform: translateX(-50%); z-index: 3;
-    display: flex; flex-direction: column; align-items: center; gap: 10px;
+  #hero3d { position: absolute; z-index: 2; top: 40px; right: 0; bottom: 0; width: 54%; cursor: grab; touch-action: pan-y; }
+  #hero3d:active { cursor: grabbing; }
+  .stage canvas.gl { position: absolute; inset: 0; width: 100% !important; height: 100% !important; opacity: 0; transition: opacity 0.6s; }
+  .stage.ready canvas.gl { opacity: 1; }
+  .stage.ready .fallback { display: none; }
+  .fallback { position: absolute; left: 50%; top: 45%; transform: translate(-50%,-50%) perspective(1000px) rotateY(-14deg); }
+  .fallback .phone { width: 230px; }
+  .caption {
+    position: absolute; z-index: 3; right: 6%; bottom: 56px; left: 46%;
+    display: flex; justify-content: center; pointer-events: none;
   }
-  .app-switcher-label { font-size: 12px; font-weight: 600; color: var(--text); letter-spacing: 0.02em; min-height: 16px; }
-  .app-switcher-label span { color: var(--muted); font-weight: 500; }
-  .app-dots { display: flex; gap: 8px; }
-  .app-dot {
-    width: 9px; height: 9px; border-radius: 50px; border: none; cursor: pointer; padding: 0;
-    background: rgba(255,255,255,0.18); transition: all 0.3s;
-  }
-  .app-dot.active { width: 26px; background: var(--dot, var(--accent)); }
-  .stage-hint { font-size: 10.5px; color: var(--muted); letter-spacing: 0.08em; text-transform: uppercase; opacity: 0.7; }
-
-  /* contact bar */
-  .hero-bar {
-    position: absolute; bottom: 0; left: 0; right: 0;
-    background: rgba(8,13,26,0.9); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px);
-    border-top: 1px solid var(--border);
-    padding: 0.85rem 5rem; display: flex; align-items: center; flex-wrap: wrap;
-  }
-  .bar-item {
-    display: flex; align-items: center; gap: 9px;
-    font-size: 12px; color: var(--muted); font-weight: 500; text-decoration: none; white-space: nowrap;
-    padding: 0 1.6rem; border-right: 1px solid var(--border); transition: color 0.2s;
-  }
-  .bar-item:first-child { padding-left: 0; }
-  .bar-item:last-child { border-right: none; }
-  .bar-item:hover { color: var(--accent-light); }
-  .bar-item svg { opacity: 0.6; flex-shrink: 0; }
-
-  /* ── SECTIONS ── */
-  section { padding: 5.5rem 5rem; }
-  .section-label {
-    display: flex; align-items: center; gap: 12px;
-    font-size: 11px; font-weight: 700; letter-spacing: 0.16em; text-transform: uppercase;
-    color: var(--accent); margin-bottom: 1rem;
-  }
-  .section-label::before { content: ''; width: 28px; height: 3px; background: var(--accent); border-radius: 2px; box-shadow: 0 0 8px rgba(74,127,244,0.6); }
-  .section-title { font-size: clamp(28px, 3.6vw, 44px); font-weight: 800; line-height: 1.12; letter-spacing: -0.015em; margin-bottom: 2.5rem; max-width: 900px; }
-  .section-title em { font-style: normal; color: var(--accent-light); }
-
-  /* ── ABOUT ── */
-  .about-grid { display: grid; grid-template-columns: 360px 1fr; gap: 4rem; align-items: center; }
-  .portrait {
-    position: relative; border-radius: 24px; padding: 2px;
-    background: linear-gradient(150deg, rgba(74,127,244,0.7), rgba(167,139,250,0.4) 45%, rgba(255,255,255,0.05));
-    box-shadow: 0 30px 80px rgba(0,0,0,0.45);
-  }
-  .portrait img { display: block; width: 100%; aspect-ratio: 4 / 5; object-fit: cover; object-position: 50% 20%; border-radius: 22px; }
-  .portrait-tag {
-    position: absolute; left: 16px; bottom: 16px; right: 16px;
-    display: flex; align-items: center; justify-content: space-between; gap: 10px;
-    padding: 12px 14px; border-radius: 14px;
-    background: rgba(7,12,24,0.78); border: 1px solid rgba(255,255,255,0.08);
-    backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px);
-  }
-  .portrait-tag b { font-size: 13px; display: block; }
-  .portrait-tag small { font-size: 11px; color: var(--muted); }
-  .about-body { font-size: 15px; color: var(--muted); line-height: 1.9; }
-  .about-body strong { color: var(--text); font-weight: 600; }
-  .about-stats {
-    display: grid; grid-template-columns: repeat(4, 1fr); gap: 1px; margin-top: 2rem;
-    background: var(--border); border: 1px solid var(--border); border-radius: 14px; overflow: hidden;
-  }
-  .stat-box { background: var(--surface); padding: 1.5rem 1.25rem; transition: background 0.2s; }
-  .stat-box:hover { background: var(--surface2); }
-  .stat-num { font-size: 34px; font-weight: 900; color: var(--accent); line-height: 1; margin-bottom: 6px; }
-  .stat-label { font-size: 10px; color: var(--muted); letter-spacing: 0.1em; text-transform: uppercase; font-weight: 600; }
-
-  /* ── CAPABILITIES ── */
-  .cap-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem; margin-bottom: 1.5rem; }
-  .cap {
-    position: relative; overflow: hidden;
-    background: var(--surface); border: 1px solid var(--border); border-radius: 16px; padding: 1.6rem 1.5rem;
-    transition: border-color 0.25s, transform 0.25s;
-  }
-  .cap:hover { border-color: var(--border-blue); transform: translateY(-3px); }
-  .cap::after {
-    content: ''; position: absolute; width: 160px; height: 160px; right: -60px; top: -60px; border-radius: 50%;
-    background: radial-gradient(circle, var(--c, rgba(74,127,244,0.18)), transparent 70%); pointer-events: none;
-  }
-  .cap-ic { width: 40px; height: 40px; border-radius: 12px; display: flex; align-items: center; justify-content: center; margin-bottom: 1rem; }
-  .cap h3 { font-size: 15.5px; font-weight: 700; margin-bottom: 6px; }
-  .cap p { font-size: 13px; color: var(--muted); line-height: 1.7; }
-  .cap .via { display: inline-block; margin-top: 10px; font-size: 10.5px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: var(--accent-light); }
-
-  .skills-grid {
-    display: grid; grid-template-columns: repeat(4, 1fr); gap: 1px;
-    background: var(--border); border: 1px solid var(--border); border-radius: 16px; overflow: hidden;
-  }
-  .skill-col { background: var(--surface); padding: 1.75rem 1.5rem; }
-  .skill-col-title { font-size: 10px; font-weight: 700; color: var(--accent); letter-spacing: 0.14em; text-transform: uppercase; margin-bottom: 1.1rem; }
-  .skill-item { display: flex; align-items: center; gap: 10px; margin-bottom: 10px; font-size: 13px; font-weight: 500; }
-  .skill-dot { width: 5px; height: 5px; border-radius: 50%; background: var(--accent); flex-shrink: 0; box-shadow: 0 0 6px var(--accent); }
-
-  /* ── APPS ── */
-  .apps-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 1.25rem; }
-  .app-card {
-    position: relative; overflow: hidden;
-    display: grid; grid-template-columns: 170px 1fr; gap: 1.75rem; align-items: center;
-    background: var(--surface); border: 1px solid var(--border); border-radius: 20px;
-    padding: 1.75rem 1.75rem 1.75rem 1.5rem;
-    transition: border-color 0.3s, transform 0.3s;
-  }
-  .app-card:hover { border-color: color-mix(in srgb, var(--c1) 45%, transparent); transform: translateY(-3px); }
-  .app-card::before {
-    content: ''; position: absolute; left: -80px; top: 50%; width: 320px; height: 320px; transform: translateY(-50%);
-    background: radial-gradient(circle, color-mix(in srgb, var(--c1) 22%, transparent), transparent 65%);
-    pointer-events: none;
-  }
-  .app-card.featured { grid-column: 1 / -1; grid-template-columns: 210px 1fr; padding: 2.25rem 2.5rem 2.25rem 2rem; }
-  .app-card.featured .mock-phone { width: 190px; }
-
-  .mock { position: relative; display: flex; justify-content: center; perspective: 1000px; }
-  .mock-phone {
-    position: relative; width: 150px; padding: 6px; border-radius: 30px;
-    background: linear-gradient(145deg, #3a4152 0%, #151924 40%, #0b0e15 100%);
-    box-shadow:
-      inset 0 0 0 1px rgba(255,255,255,0.12),
-      0 30px 50px -10px rgba(0,0,0,0.6),
-      0 0 40px color-mix(in srgb, var(--c1, #4a7ff4) 20%, transparent);
-    transform: rotateY(-18deg) rotateX(6deg) rotateZ(1deg);
-    transition: transform 0.6s cubic-bezier(.2,.8,.2,1);
-  }
-  .app-card:hover .mock-phone { transform: rotateY(0) rotateX(0) rotateZ(0) translateY(-4px); }
-  .mock-phone canvas { display: block; width: 100%; height: auto; aspect-ratio: 600 / 1300; border-radius: 24px; background: #0b0e15; }
-  .mock-phone::after {
-    content: ''; position: absolute; inset: 6px; border-radius: 24px; pointer-events: none;
-    background: linear-gradient(120deg, rgba(255,255,255,0.16) 0%, transparent 28%, transparent 70%, rgba(255,255,255,0.05) 100%);
+  .caption span {
+    font-size: 14px; font-weight: 600; color: var(--navy);
+    background: rgba(255,255,255,0.9); border: 1px solid var(--wash); border-radius: 999px; padding: 8px 16px;
+    box-shadow: 0 8px 24px -12px rgba(28,47,110,0.35);
   }
 
-  .app-meta { position: relative; }
-  .app-kicker { display: flex; align-items: center; gap: 10px; margin-bottom: 0.7rem; flex-wrap: wrap; }
-  .app-num { font-size: 11px; color: var(--muted); letter-spacing: 0.1em; font-weight: 700; }
-  .platform {
-    display: inline-flex; align-items: center; gap: 5px;
-    font-size: 10px; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase;
-    padding: 4px 10px; border-radius: 50px; color: var(--green);
-    background: rgba(74,222,128,0.08); border: 1px solid rgba(74,222,128,0.22);
+  /* CSS phone used for fallbacks and on mobile */
+  .phone {
+    position: relative; width: 200px; padding: 7px; border-radius: 34px;
+    background: linear-gradient(150deg, #4a63ad 0%, #1c2f6e 45%, #121f4d 100%);
+    box-shadow: inset 0 0 0 1px rgba(255,255,255,0.18), 0 30px 60px -20px rgba(28,47,110,0.55);
   }
-  .app-title { font-size: 21px; font-weight: 800; line-height: 1.25; margin-bottom: 4px; }
-  .app-sub { font-size: 13px; color: var(--c1); font-weight: 600; margin-bottom: 0.9rem; filter: brightness(1.25); }
-  .app-points { list-style: none; display: flex; flex-direction: column; gap: 8px; margin-bottom: 1.1rem; }
-  .app-points li { font-size: 13px; color: var(--muted); line-height: 1.7; display: flex; gap: 10px; }
-  .app-points li::before { content: ''; width: 6px; height: 6px; border-radius: 50%; background: var(--c1); margin-top: 8px; flex-shrink: 0; }
-  .app-foot { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
-  .tags { display: flex; flex-wrap: wrap; gap: 6px; }
-  .tag {
-    font-size: 10px; font-weight: 600; letter-spacing: 0.05em; padding: 4px 11px; text-transform: uppercase;
-    border-radius: 50px; border: 1px solid rgba(255,255,255,0.1); color: var(--muted);
-  }
-  .tag.hl { border-color: color-mix(in srgb, var(--c1) 45%, transparent); color: var(--text); background: color-mix(in srgb, var(--c1) 12%, transparent); }
-  .store-links { display: flex; gap: 8px; }
-  .store-btn {
-    display: inline-flex; align-items: center; gap: 7px;
-    font-size: 11.5px; font-weight: 700; text-decoration: none; color: var(--text);
-    padding: 7px 13px; border-radius: 10px;
-    background: rgba(255,255,255,0.04); border: 1px solid rgba(255,255,255,0.12);
-    transition: all 0.2s;
-  }
-  .store-btn:hover { background: rgba(255,255,255,0.09); border-color: rgba(255,255,255,0.25); transform: translateY(-2px); }
+  .phone canvas { display: block; width: 100%; height: auto; aspect-ratio: 600 / 1300; border-radius: 27px; background: #0b0e15; }
 
-  .other-card {
-    margin-top: 1.25rem; display: flex; align-items: center; justify-content: space-between; gap: 2rem; flex-wrap: wrap;
-    background: var(--surface); border: 1px dashed rgba(255,255,255,0.12); border-radius: 20px; padding: 1.6rem 1.9rem;
-  }
-  .other-card h3 { font-size: 17px; font-weight: 700; margin-bottom: 4px; }
-  .other-card p { font-size: 13px; color: var(--muted); line-height: 1.7; max-width: 620px; }
+  /* ── work (sticky 3D + scrolling steps) ── */
+  .section { padding-block: clamp(80px, 11vw, 140px); }
+  .section-head { max-width: 760px; margin-bottom: 24px; }
+  .section-head p { margin-top: 18px; }
 
-  /* ── EXPERIENCE ── */
-  .exp-card {
-    background: var(--surface); border: 1px solid var(--border); border-radius: 16px;
-    padding: 2.25rem 2.5rem; position: relative; overflow: hidden;
+  .work-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: clamp(32px, 5vw, 88px); }
+  .work-stage { position: sticky; top: 0; height: 100svh; align-self: start; --glow: #ec4899; }
+  .work-stage .halo {
+    position: absolute; left: 50%; top: 46%; width: 62%; aspect-ratio: 1; transform: translate(-50%, -50%);
+    border-radius: 50%; background: var(--glow); opacity: 0.16; filter: blur(70px); transition: background-color 0.8s;
   }
-  .exp-card::after { content: ''; position: absolute; left: 0; top: 0; bottom: 0; width: 3px; background: linear-gradient(var(--accent), var(--violet)); }
-  .exp-card + .exp-card { margin-top: 1.25rem; }
-  .exp-header { display: flex; justify-content: space-between; align-items: flex-start; flex-wrap: wrap; gap: 1rem; margin-bottom: 1.6rem; }
-  .exp-role { font-size: 21px; font-weight: 700; margin-bottom: 4px; }
-  .exp-company { font-size: 13px; color: var(--accent-light); font-weight: 500; }
-  .exp-date { font-size: 11px; color: var(--muted); font-weight: 600; padding: 6px 16px; border: 1px solid var(--border-blue); border-radius: 50px; white-space: nowrap; }
-  .exp-bullets { list-style: none; display: grid; grid-template-columns: 1fr 1fr; gap: 12px 2.5rem; }
-  .exp-bullets li { font-size: 13px; color: var(--muted); line-height: 1.75; display: flex; gap: 12px; }
-  .exp-bullets li::before { content: '→'; color: var(--accent); flex-shrink: 0; }
-
-  /* ── CONTACT ── */
-  .contact-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 4rem; align-items: start; }
-  .contact-heading { font-size: clamp(34px, 5vw, 62px); font-weight: 800; line-height: 1.04; letter-spacing: -0.02em; margin-bottom: 1.25rem; }
-  .contact-heading em { font-style: normal; color: var(--accent-light); }
-  .contact-links {
-    display: flex; flex-direction: column; gap: 1px;
-    background: var(--border); border: 1px solid var(--border); border-radius: 16px; overflow: hidden;
+  .work-stage .ring {
+    position: absolute; left: 50%; top: 46%; width: 78%; aspect-ratio: 1; transform: translate(-50%, -50%);
+    border-radius: 50%; border: 1px dashed var(--wash);
   }
-  .contact-row {
-    background: var(--surface); padding: 1.15rem 1.5rem; display: flex; justify-content: space-between; align-items: center;
-    text-decoration: none; color: var(--text); transition: background 0.2s;
+  #work3d { position: absolute; inset: 0 0 84px; cursor: grab; touch-action: pan-y; }
+  .work-index { position: absolute; left: 0; right: 0; bottom: 28px; display: flex; flex-wrap: wrap; justify-content: center; gap: 2px; list-style: none; }
+  .work-index button {
+    font: 600 13px/1 var(--body); color: var(--slate); background: transparent; cursor: pointer;
+    border: 1px solid transparent; border-radius: 999px; padding: 8px 9px; transition: all 0.25s;
   }
-  .contact-row:hover { background: var(--surface2); }
-  .contact-row-label { font-size: 10px; color: var(--muted); text-transform: uppercase; letter-spacing: 0.1em; font-weight: 700; margin-bottom: 3px; }
-  .contact-row-val { font-size: 13.5px; }
-  .contact-row-arrow { color: var(--accent); font-size: 18px; transition: transform 0.2s; }
-  .contact-row:hover .contact-row-arrow { transform: translate(3px,-3px); }
+  .work-index button:hover { color: var(--navy); }
+  .work-index button.active { color: #fff; background: var(--navy); }
 
-  footer {
-    padding: 2rem 5rem; border-top: 1px solid var(--border);
-    display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1rem;
+  .app-step { min-height: 88svh; display: flex; flex-direction: column; justify-content: center; padding-block: 48px; }
+  .app-step.sub { min-height: 64svh; }
+  .step-mock { display: none; justify-content: center; margin-bottom: 32px; perspective: 1000px; }
+  .step-mock .phone { width: 190px; transform: rotateY(-10deg) rotateX(3deg); }
+
+  .app-meta { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-bottom: 18px; }
+  .chip { font-size: 13px; font-weight: 600; color: var(--navy); background: var(--paper); border: 1px solid var(--wash); border-radius: 999px; padding: 6px 12px; }
+  .chip.main { background: var(--navy); color: #fff; border-color: var(--navy); }
+  .app-step h3 + .role { font-size: 18px; font-weight: 600; color: var(--royal); margin: 8px 0 16px; }
+  .app-step p { color: var(--slate); max-width: 56ch; }
+  .app-step ul.points { list-style: none; margin: 14px 0 0; display: grid; gap: 10px; max-width: 56ch; }
+  .app-step ul.points li { position: relative; padding-left: 22px; color: var(--slate); }
+  .app-step ul.points li::before { content: ''; position: absolute; left: 0; top: 0.62em; width: 9px; height: 9px; border-radius: 2px; background: var(--navy); }
+  .stack { margin-top: 20px; font-size: 15px; color: var(--slate); }
+  .stack b { color: var(--ink); font-weight: 600; }
+  .stores { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 22px; }
+
+  .hergym-title { font-size: clamp(52px, 6vw, 84px); font-variation-settings: 'wdth' 80; letter-spacing: -0.035em; }
+  .step-n {
+    display: inline-flex; align-items: center; justify-content: center;
+    width: 40px; height: 40px; border-radius: 12px; margin-bottom: 18px;
+    font: 750 18px/1 var(--display); color: var(--navy); background: var(--paper); border: 1.5px solid var(--navy);
   }
-  .footer-note { font-size: 12px; color: var(--muted); }
-  .avail-badge { display: flex; align-items: center; gap: 8px; font-size: 12px; color: var(--green); font-weight: 600; }
+  .app-step.sub h3 { font-size: clamp(26px, 2.6vw, 34px); margin-bottom: 12px; }
 
-  /* ── REVEAL ── */
-  .reveal { opacity: 0; transform: translateY(24px); transition: opacity 0.7s ease, transform 0.7s ease; }
-  .reveal.visible { opacity: 1; transform: none; }
+  .gym-more { padding: 56px 0 24px; border-top: 1px solid var(--wash); margin-top: 24px; }
+  .gym-more h3 { font-size: clamp(26px, 2.6vw, 34px); margin-bottom: 24px; }
+  .gym-more h4 { font: 700 18px/1.3 var(--display); color: var(--navy); margin-bottom: 12px; }
+  .gym-cols { display: grid; grid-template-columns: 1fr 1fr; gap: 32px; }
+  .gym-more ul { list-style: none; display: grid; gap: 10px; }
+  .gym-more li { position: relative; padding-left: 20px; color: var(--slate); font-size: 16px; }
+  .gym-more li::before { content: ''; position: absolute; left: 0; top: 0.6em; width: 8px; height: 8px; border-radius: 2px; background: #ec4899; }
+  .gym-more .eng-title { margin-top: 36px; }
+  .gym-more .eng { padding: 20px 24px; border-radius: 18px; background: var(--paper); border: 1px solid var(--wash); }
+  .gym-more .eng li::before { background: var(--navy); }
+  .others-head { padding-top: 64px; }
+  .others-head h3 { font-size: clamp(30px, 3.2vw, 44px); }
+  .others-head p { color: var(--slate); margin-top: 10px; }
 
-  /* ── RESPONSIVE ── */
-  @media (max-width: 1180px) {
-    .apps-grid { grid-template-columns: 1fr; }
-    .app-card.featured { grid-template-columns: 170px 1fr; padding: 1.75rem; }
-    .app-card.featured .mock-phone { width: 150px; }
-    .skills-grid { grid-template-columns: repeat(2, 1fr); }
-    .cap-grid { grid-template-columns: repeat(2, 1fr); }
+  .also {
+    margin-top: 48px; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 16px 40px; align-items: center;
+    padding: 28px 32px; border-radius: 24px; background: var(--paper); border: 1px solid var(--wash);
+  }
+  .also h3 { font-size: 24px; margin-bottom: 4px; }
+  .also p { color: var(--slate); max-width: 64ch; }
+
+  /* ── features table ── */
+  .feat { margin-top: 48px; border-top: 2px solid var(--navy); }
+  .feat-row { display: grid; grid-template-columns: 1.3fr 1fr 1fr; gap: 24px; padding: 20px 4px; border-bottom: 1px solid var(--wash); align-items: baseline; }
+  .feat-row.head { font-size: 14px; color: var(--slate); font-weight: 600; padding-block: 14px; }
+  .feat-row .f { font: 650 20px/1.3 var(--display); color: var(--navy); font-variation-settings: 'wdth' 92; }
+  .feat-row .u, .feat-row .t { color: var(--slate); font-size: 16px; }
+  .feat-row .t { color: var(--ink); font-weight: 500; }
+
+  .skills { margin-top: 64px; display: grid; grid-template-columns: repeat(5, 1fr); gap: 32px; }
+  .skills h4 { font: 700 17px/1.3 var(--display); color: var(--navy); margin-bottom: 10px; }
+  .skills p { color: var(--slate); font-size: 16px; }
+
+  /* ── about ── */
+  .about { display: grid; grid-template-columns: minmax(260px, 400px) 1fr; gap: clamp(40px, 6vw, 96px); align-items: center; }
+  .portrait { padding: 12px; border-radius: 28px; background-color: var(--navy); }
+  .portrait.gingham { --check: rgba(255,255,255,0.09); background-size: 24px 24px; }
+  .portrait img { border-radius: 18px; width: 100%; aspect-ratio: 4 / 5; object-fit: cover; }
+  .about p { color: var(--slate); margin-top: 18px; max-width: 60ch; }
+  .about p strong { color: var(--ink); font-weight: 600; }
+
+  /* ── experience timeline ── */
+  .timeline { list-style: none; margin-top: 48px; border-left: 2px solid var(--wash); margin-left: 8px; }
+  .timeline li { position: relative; padding: 0 0 48px 40px; }
+  .timeline li:last-child { padding-bottom: 0; }
+  .timeline li::before { content: ''; position: absolute; left: -9px; top: 6px; width: 16px; height: 16px; border-radius: 50%; background: var(--cotton); border: 3px solid var(--navy); }
+  .timeline time { font-size: 15px; font-weight: 600; color: var(--royal); }
+  .timeline h3 { font-size: clamp(24px, 2.4vw, 32px); margin: 6px 0 4px; }
+  .timeline .org { color: var(--slate); margin-bottom: 16px; }
+  .timeline ul { list-style: none; display: grid; grid-template-columns: 1fr 1fr; gap: 10px 40px; max-width: 1000px; }
+  .timeline ul li { padding: 0 0 0 20px; color: var(--slate); font-size: 16px; }
+  .timeline ul li::before { width: 8px; height: 8px; left: 0; top: 0.6em; border: 0; border-radius: 2px; background: var(--navy); }
+
+  /* ── contact band ── */
+  .contact { background-color: var(--navy); color: #fff; border-radius: clamp(24px, 4vw, 48px) clamp(24px, 4vw, 48px) 0 0; }
+  .contact.gingham { --check: rgba(255,255,255,0.05); background-size: 56px 56px; }
+  .contact h2 { color: #fff; max-width: 14ch; }
+  .contact p { color: rgba(255,255,255,0.78); margin-top: 18px; max-width: 52ch; font-size: 19px; }
+  .contact-grid { display: grid; grid-template-columns: 1.1fr 1fr; gap: 48px; align-items: end; }
+  .email { display: inline-block; margin-top: 36px; font: 700 clamp(24px, 3vw, 40px)/1.2 var(--display); color: #fff; text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 8px; word-break: break-all; }
+  .email:hover { color: #bcd0ff; }
+  .contact-list { list-style: none; display: grid; gap: 12px; }
+  .contact-list a {
+    display: flex; justify-content: space-between; align-items: center; gap: 16px;
+    padding: 18px 22px; border-radius: 16px; text-decoration: none;
+    background: rgba(255,255,255,0.07); border: 1px solid rgba(255,255,255,0.14); transition: background-color 0.2s;
+  }
+  .contact-list a:hover { background: rgba(255,255,255,0.14); }
+  .contact-list small { display: block; font-size: 13px; color: rgba(255,255,255,0.6); }
+  .contact-list b { font-weight: 600; font-size: 17px; }
+  .contact-list svg { width: 18px; height: 18px; flex-shrink: 0; opacity: 0.8; }
+  footer { background: var(--navy); color: rgba(255,255,255,0.6); font-size: 14px; }
+  footer .wrap { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 12px; padding-block: 28px; border-top: 1px solid rgba(255,255,255,0.12); }
+
+  /* ── responsive ── */
+  @media (max-width: 1100px) {
+    .skills { grid-template-columns: repeat(2, 1fr); }
   }
   @media (max-width: 960px) {
-    nav { padding: 1rem 1.5rem; }
-    .hero { grid-template-columns: minmax(0, 1fr); min-height: 0; padding: 6.5rem 2rem 0; }
-    .stage-wrap { height: 560px; min-height: 0; }
-    .hero-bar { position: relative; margin: 1rem -2rem 0; padding: 0.85rem 2rem; grid-column: 1 / -1; }
-    section { padding: 4.5rem 2rem; }
-    .about-grid { grid-template-columns: 1fr; gap: 2.5rem; }
-    .portrait { max-width: 360px; }
-    .contact-grid { grid-template-columns: 1fr; gap: 2rem; }
-    .exp-bullets { grid-template-columns: 1fr; }
-    footer { padding: 2rem; }
+    .nav ul li:not(:last-child) { display: none; }
+    .hero .wrap { min-height: 0; padding-bottom: 0; }
+    #hero3d { position: relative; width: auto; height: 540px; top: 0; margin: 8px calc(var(--pad) * -1) 0; }
+    .caption { left: 0; right: 0; bottom: 18px; }
+    .work-grid { grid-template-columns: minmax(0, 1fr); }
+    .work-stage { display: none; }
+    .step-mock { display: flex; }
+    .app-step, .app-step.sub { min-height: 0; padding-block: 40px; }
+    .about { grid-template-columns: 1fr; }
+    .portrait { max-width: 380px; }
+    .contact-grid { grid-template-columns: 1fr; }
+    .timeline ul { grid-template-columns: 1fr; }
   }
-  @media (max-width: 700px) {
-    .nav-links li:not(:last-child) { display: none; }
-    .hero { padding: 6rem 1.25rem 0; }
-    .hero-name { font-size: clamp(44px, 14vw, 72px); }
-    .hero-desc { font-size: 14px; }
-    .stage-wrap { height: 500px; }
-    .chip-b, .chip-d { display: none; }
-    .chip-a { top: 4%; left: 0; } .chip-c { bottom: 22%; left: auto; right: 0; }
-    .hero-bar { margin: 1rem -1.25rem 0; padding: 0.75rem 1.25rem; gap: 0.4rem; }
-    .bar-item { padding: 0.25rem 0.75rem 0.25rem 0; border-right: none; font-size: 11.5px; }
-    section { padding: 4rem 1.25rem; }
-    .about-stats { grid-template-columns: 1fr 1fr; }
-    .cap-grid, .skills-grid { grid-template-columns: 1fr; }
-    .app-card, .app-card.featured { grid-template-columns: 1fr; padding: 1.75rem 1.4rem; gap: 1.5rem; }
-    .app-card .mock-phone, .app-card.featured .mock-phone { width: 150px; transform: rotateY(-12deg) rotateX(4deg); }
-    .exp-card { padding: 1.75rem 1.5rem; }
-    .exp-header { flex-direction: column; }
-    footer { padding: 2rem 1.25rem; }
+  @media (max-width: 1180px) { .gym-cols { grid-template-columns: 1fr; } }
+  @media (min-width: 961px) {
+    body.no-work-gl .work-grid { grid-template-columns: minmax(0, 1fr); }
+    body.no-work-gl .work-stage { display: none; }
+    body.no-work-gl .app-step { min-height: 0; display: block; position: relative; padding: 40px 0 40px 260px; }
+    body.no-work-gl .step-mock { display: flex; position: absolute; left: 0; top: 40px; margin: 0; }
+    body.no-work-gl .app-step .step-mock .phone { width: 200px; }
   }
-
+  @media (max-width: 640px) {
+    body { font-size: 16px; }
+    .feat-row { grid-template-columns: 1fr; gap: 4px; }
+    .feat-row.head { display: none; }
+    .feat-row .u::before { content: 'Built into: '; color: var(--slate); }
+    .feat-row .t::before { content: 'Using: '; color: var(--slate); font-weight: 400; }
+    .skills { grid-template-columns: 1fr; gap: 24px; }
+    #hero3d { height: 470px; }
+    .also { padding: 24px; }
+  }
   @media (prefers-reduced-motion: reduce) {
-    *, *::before, *::after { animation: none !important; transition: none !important; }
     html { scroll-behavior: auto; }
-    .reveal { opacity: 1; transform: none; }
+    *, *::before, *::after { animation: none !important; transition: none !important; }
+    .name .ch { transform: none; }
   }
 </style>
 </head>
 <body>
 
-<canvas id="starfield"></canvas>
-<div class="nebula nebula-1"></div>
-<div class="nebula nebula-2"></div>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-play" viewBox="0 0 24 24"><path fill="currentColor" d="M3.6 1.8 13.8 12 3.6 22.2c-.4-.2-.6-.6-.6-1.1V2.9c0-.5.2-.9.6-1.1zm11.6 11.6 2.6 2.6-11.5 6.6 8.9-9.2zm0-2.8L6.3 1.4l11.5 6.6-2.6 2.6zm3.9 1.4 2.4 1.4c.7.4.7 1.5 0 1.9l-2.4 1.4-2.9-2.9 2.9-2.9z" transform="translate(0 -1)"/></symbol>
+  <symbol id="i-apple" viewBox="0 0 24 24"><path fill="currentColor" d="M16.37 12.62c-.02-2.4 1.96-3.56 2.05-3.62-1.12-1.63-2.86-1.86-3.48-1.88-1.48-.15-2.89.87-3.64.87-.76 0-1.91-.85-3.14-.83-1.62.02-3.11.94-3.94 2.39-1.68 2.92-.43 7.23 1.21 9.6.8 1.16 1.75 2.46 3 2.41 1.2-.05 1.66-.78 3.11-.78 1.46 0 1.86.78 3.13.75 1.3-.02 2.12-1.18 2.91-2.35.92-1.34 1.3-2.65 1.32-2.72-.03-.01-2.52-.97-2.53-3.84zM13.97 5.58c.66-.8 1.11-1.92.99-3.03-.95.04-2.11.64-2.8 1.44-.61.71-1.15 1.84-1.01 2.93 1.06.08 2.15-.54 2.82-1.34z"/></symbol>
+  <symbol id="i-wa" viewBox="0 0 24 24"><path fill="currentColor" d="M17.47 14.38c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.16-.17.2-.35.22-.64.07-.3-.15-1.26-.46-2.39-1.47-.88-.79-1.48-1.76-1.65-2.06-.17-.3-.02-.46.13-.6.13-.14.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.03-.52-.07-.15-.67-1.61-.92-2.2-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.79.37-.27.3-1.04 1.02-1.04 2.48 0 1.46 1.07 2.88 1.21 3.07.15.2 2.1 3.2 5.08 4.49.71.31 1.26.49 1.7.63.71.22 1.36.19 1.87.12.57-.09 1.76-.72 2-1.41.25-.7.25-1.29.17-1.41-.07-.13-.27-.2-.57-.35M12.05 21.78h-.01a9.87 9.87 0 0 1-5.03-1.38l-.36-.21-3.74.98 1-3.65-.24-.37a9.86 9.86 0 0 1-1.51-5.26c0-5.45 4.44-9.88 9.89-9.88 2.64 0 5.12 1.03 6.99 2.9a9.83 9.83 0 0 1 2.89 6.99c0 5.45-4.44 9.88-9.88 9.88m8.41-18.3A11.82 11.82 0 0 0 12.05 0C5.5 0 .16 5.34.16 11.89c0 2.1.55 4.14 1.59 5.95L.06 24l6.3-1.65a11.88 11.88 0 0 0 5.68 1.45h.01c6.55 0 11.89-5.34 11.89-11.89a11.82 11.82 0 0 0-3.48-8.41Z"/></symbol>
+  <symbol id="i-in" viewBox="0 0 24 24"><path fill="currentColor" d="M20.45 20.45h-3.55v-5.57c0-1.33-.03-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13zM7.12 20.45H3.56V9h3.56v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0z"/></symbol>
+  <symbol id="i-phone" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z"/></symbol>
+</svg>
 
-<nav>
-  <a class="nav-logo" href="#home">KANISHKAR</a>
-  <ul class="nav-links">
-    <li><a href="#about">About</a></li>
-    <li><a href="#skills">Skills</a></li>
-    <li><a href="#apps">Apps</a></li>
-    <li><a href="#experience">Experience</a></li>
-    <li><a class="nav-cta" href="#contact">Hire me</a></li>
-  </ul>
-</nav>
-
-<main>
-
-<!-- ── HERO ── -->
-<section class="hero" id="home">
-  <div class="hero-content">
-    <div class="hero-status"><span class="avail-dot"></span> Open to React Native roles</div>
-    <div class="hero-hi">Hi, I'm</div>
-    <h1 class="hero-name">KANISHKAR</h1>
-    <div class="hero-role"><span class="hero-role-line"></span>React Native Developer</div>
-    <p class="hero-desc">I build and ship <strong>production mobile apps</strong> with React Native &amp; Expo: real-time video calling, Razorpay payments, push notifications and offline-safe order sync. My full-stack background (ASP.NET, SQL, Angular) means I can build the APIs my apps call.</p>
-
-    <div class="hero-metrics">
-      <div><div class="metric-num">6</div><div class="metric-label">Apps live</div></div>
-      <div><div class="metric-num">2<span>×</span></div><div class="metric-label">iOS + Android</div></div>
-      <div><div class="metric-num">1<span>+</span></div><div class="metric-label">Year shipping</div></div>
-    </div>
-
-    <div class="tech-icons">
-      <span class="tech-chip"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/react/react-original.svg" alt="">React Native</span>
-      <span class="tech-chip"><span class="tb" style="background:#000;border:1px solid #333">EXP</span>Expo</span>
-      <span class="tech-chip"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/typescript/typescript-original.svg" alt="">TypeScript</span>
-      <span class="tech-chip"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/firebase/firebase-plain.svg" alt="">Firebase</span>
-      <span class="tech-chip"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/dot-net/dot-net-original.svg" alt="">ASP.NET</span>
-      <span class="tech-chip"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/microsoftsqlserver/microsoftsqlserver-plain.svg" alt="">SQL Server</span>
-      <span class="tech-chip"><span class="tb" style="background:linear-gradient(135deg,#02042b,#3395ff)">RZP</span>Razorpay</span>
-      <span class="tech-chip"><span class="tb" style="background:linear-gradient(135deg,#1a56db,#3b82f6)">JIT</span>Jitsi</span>
-      <span class="tech-chip"><span class="tb" style="background:#362d59">SEN</span>Sentry</span>
-    </div>
-
-    <div class="hero-cta">
-      <a class="btn-primary" href="#apps">
-        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><rect x="6" y="2" width="12" height="20" rx="3"/><line x1="11" y1="18" x2="13" y2="18"/></svg>
-        See my apps
-      </a>
-      <a class="btn-ghost" href="https://wa.me/919080463449" target="_blank" rel="noopener">
-        <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 0 1 2.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 0 0 5.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 0 0-3.48-8.413Z"/></svg>
-        Get in touch
-      </a>
-    </div>
-  </div>
-
-  <!-- 3D phone stage -->
-  <div class="stage-wrap">
-    <div class="stage-glow"></div>
-    <div id="phone3d" aria-label="Interactive 3D phone showing Kanishkar's apps">
-      <div class="phone-fallback"><div class="mock-phone"><canvas data-app="hergym" width="600" height="1300"></canvas></div></div>
-    </div>
-
-    <div class="float-chip chip-a">
-      <div class="ic" style="background:linear-gradient(135deg,#ec4899,#8b5cf6)"><svg width="15" height="15" viewBox="0 0 24 24" fill="#fff"><path d="M15 8v8H5V8h10m1-2H4a1 1 0 0 0-1 1v10a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-3.5l4 4v-11l-4 4V7a1 1 0 0 0-1-1z"/></svg></div>
-      <div><div class="t1">Video call connected</div><div class="t2">Jitsi · live coaching</div></div>
-    </div>
-    <div class="float-chip chip-b">
-      <div class="ic" style="background:linear-gradient(135deg,#2563eb,#3395ff)"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg></div>
-      <div><div class="t1">Payment successful</div><div class="t2">Razorpay · plan upgraded</div></div>
-    </div>
-    <div class="float-chip chip-c">
-      <div class="ic" style="background:linear-gradient(135deg,#f97316,#ef4444)"><svg width="15" height="15" viewBox="0 0 24 24" fill="#fff"><path d="M12 22a2 2 0 0 0 2-2h-4a2 2 0 0 0 2 2zm6-6V11c0-3.07-1.64-5.64-4.5-6.32V4a1.5 1.5 0 0 0-3 0v.68C7.63 5.36 6 7.92 6 11v5l-2 2v1h16v-1l-2-2z"/></svg></div>
-      <div><div class="t1">New order · Table 4</div><div class="t2">Firebase push · KOT</div></div>
-    </div>
-    <div class="float-chip chip-d">
-      <div class="ic" style="background:linear-gradient(135deg,#14b8a6,#0ea5e9)"><svg width="15" height="15" viewBox="0 0 24 24" fill="#fff"><path d="M13 2 3 14h7l-1 8 10-12h-7l1-8z"/></svg></div>
-      <div><div class="t1">OTA update live</div><div class="t2">EAS Update · no store wait</div></div>
-    </div>
-
-    <div class="app-switcher">
-      <div class="app-switcher-label" id="appLabel">HerGym <span>· fitness coaching</span></div>
-      <div class="app-dots" id="appDots"></div>
-      <div class="stage-hint">Drag to rotate</div>
-    </div>
-  </div>
-
-  <div class="hero-bar">
-    <a class="bar-item" href="mailto:kkanishkar01@gmail.com">
-      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m2 7 10 7 10-7"/></svg>
-      kkanishkar01@gmail.com
-    </a>
-    <a class="bar-item" href="tel:+919080463449">
-      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.14 12a19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 3 1.22h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.34 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
-      +91 90804 63449
-    </a>
-    <span class="bar-item">
-      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
-      Chennai, India
-    </span>
-    <a class="bar-item" href="https://www.linkedin.com/in/kanishkar-k-321893195" target="_blank" rel="noopener">
-      <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 0 1-2.063-2.065 2.064 2.064 0 1 1 2.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg>
-      linkedin.com/in/kanishkar
-    </a>
-  </div>
-</section>
-
-<!-- ── ABOUT ── -->
-<section id="about">
-  <div class="about-grid reveal">
-    <div class="portrait">
-      <img src="kanishkar-portrait.jpg" alt="Portrait of Kanishkar" loading="lazy" width="650" height="810">
-      <div class="portrait-tag">
-        <div><b>Kanishkar</b><small>React Native Developer · Chennai</small></div>
-        <span class="avail-badge"><span class="avail-dot"></span></span>
-      </div>
-    </div>
-    <div>
-      <div class="section-label">01 / About</div>
-      <h2 class="section-title">I turn business workflows into <em>apps people use every day.</em></h2>
-      <p class="about-body">I've built <strong>6 React Native / Expo apps that are live on Google Play and the App Store</strong>: a fitness coaching app with live video and payments, a restaurant ordering platform with a kitchen display, and costing and approval tools for manufacturers.<br><br>I work at <strong>Vcidex Solution Pvt. Ltd., Chennai</strong> (since Jan 2025) and own features end to end: requirements, build, testing and app-store release. I also ship OTA fixes with EAS Update and track crashes in Sentry.</p>
-      <div class="about-stats">
-        <div class="stat-box"><div class="stat-num">6</div><div class="stat-label">Apps published</div></div>
-        <div class="stat-box"><div class="stat-num">2</div><div class="stat-label">App stores</div></div>
-        <div class="stat-box"><div class="stat-num">1+</div><div class="stat-label">Years in production</div></div>
-        <div class="stat-box"><div class="stat-num">7.89</div><div class="stat-label">CGPA · B.E. CSE</div></div>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- ── SKILLS ── -->
-<section id="skills" style="padding-top:0">
-  <div class="section-label">02 / What I ship</div>
-  <h2 class="section-title">Production mobile features, <em>end to end.</em></h2>
-
-  <div class="cap-grid reveal">
-    <div class="cap" style="--c:rgba(236,72,153,0.2)">
-      <div class="cap-ic" style="background:linear-gradient(135deg,#ec4899,#8b5cf6)"><svg width="18" height="18" viewBox="0 0 24 24" fill="#fff"><path d="M15 8v8H5V8h10m1-2H4a1 1 0 0 0-1 1v10a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-3.5l4 4v-11l-4 4V7a1 1 0 0 0-1-1z"/></svg></div>
-      <h3>Real-time video calling</h3>
-      <p>Live coaching sessions: request, accept, join, complete. Booking status updates in real time.</p>
-      <span class="via">Jitsi</span>
-    </div>
-    <div class="cap" style="--c:rgba(51,149,255,0.2)">
-      <div class="cap-ic" style="background:linear-gradient(135deg,#1e3a8a,#3395ff)"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2"><rect x="2" y="5" width="20" height="14" rx="2"/><line x1="2" y1="10" x2="22" y2="10"/></svg></div>
-      <h3>In-app payments</h3>
-      <p>Membership payments that update the user's package automatically when payment succeeds.</p>
-      <span class="via">Razorpay</span>
-    </div>
-    <div class="cap" style="--c:rgba(249,115,22,0.2)">
-      <div class="cap-ic" style="background:linear-gradient(135deg,#f97316,#ef4444)"><svg width="18" height="18" viewBox="0 0 24 24" fill="#fff"><path d="M12 22a2 2 0 0 0 2-2h-4a2 2 0 0 0 2 2zm6-6V11c0-3.07-1.64-5.64-4.5-6.32V4a1.5 1.5 0 0 0-3 0v.68C7.63 5.36 6 7.92 6 11v5l-2 2v1h16v-1l-2-2z"/></svg></div>
-      <h3>Push notifications &amp; campaigns</h3>
-      <p>Approval alerts and order updates, plus a campaign tool for templated pushes with a header, body and image.</p>
-      <span class="via">Firebase FCM</span>
-    </div>
-    <div class="cap" style="--c:rgba(34,197,94,0.2)">
-      <div class="cap-ic" style="background:linear-gradient(135deg,#22c55e,#14b8a6)"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2"><path d="M21 12a9 9 0 1 1-3-6.7"/><polyline points="21 4 21 10 15 10"/></svg></div>
-      <h3>Real-time stock &amp; order sync</h3>
-      <p>Stock is deducted as orders come in and stays in sync between the ordering and kitchen apps.</p>
-      <span class="via">REST APIs · SQL</span>
-    </div>
-    <div class="cap" style="--c:rgba(167,139,250,0.2)">
-      <div class="cap-ic" style="background:linear-gradient(135deg,#6366f1,#a78bfa)"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg></div>
-      <h3>Biometric authentication</h3>
-      <p>Fingerprint and face unlock for fast, secure sign-in, plus OTP-based verification.</p>
-      <span class="via">Fingerprint · Face unlock · OTP</span>
-    </div>
-    <div class="cap" style="--c:rgba(20,184,166,0.2)">
-      <div class="cap-ic" style="background:linear-gradient(135deg,#14b8a6,#0ea5e9)"><svg width="18" height="18" viewBox="0 0 24 24" fill="#fff"><path d="M13 2 3 14h7l-1 8 10-12h-7l1-8z"/></svg></div>
-      <h3>OTA updates &amp; monitoring</h3>
-      <p>JS and asset fixes go out without waiting for store review. Sentry catches crashes so I can fix them quickly.</p>
-      <span class="via">EAS Update · Sentry</span>
-    </div>
-  </div>
-
-  <div class="skills-grid reveal">
-    <div class="skill-col">
-      <div class="skill-col-title">Mobile</div>
-      <div class="skill-item"><span class="skill-dot"></span>React Native</div>
-      <div class="skill-item"><span class="skill-dot"></span>Expo &amp; EAS</div>
-      <div class="skill-item"><span class="skill-dot"></span>Firebase (FCM)</div>
-      <div class="skill-item"><span class="skill-dot"></span>Biometric Auth</div>
-      <div class="skill-item"><span class="skill-dot"></span>OTA Updates</div>
-      <div class="skill-item"><span class="skill-dot"></span>Play Store &amp; App Store releases</div>
-    </div>
-    <div class="skill-col">
-      <div class="skill-col-title">Frontend</div>
-      <div class="skill-item"><span class="skill-dot"></span>TypeScript</div>
-      <div class="skill-item"><span class="skill-dot"></span>Angular</div>
-      <div class="skill-item"><span class="skill-dot"></span>HTML / CSS</div>
-      <div class="skill-item"><span class="skill-dot"></span>Bootstrap</div>
-    </div>
-    <div class="skill-col">
-      <div class="skill-col-title">Backend &amp; Data</div>
-      <div class="skill-item"><span class="skill-dot"></span>ASP.NET (C#)</div>
-      <div class="skill-item"><span class="skill-dot"></span>REST APIs</div>
-      <div class="skill-item"><span class="skill-dot"></span>SQL Server</div>
-      <div class="skill-item"><span class="skill-dot"></span>MySQL</div>
-    </div>
-    <div class="skill-col">
-      <div class="skill-col-title">Integrations &amp; Tools</div>
-      <div class="skill-item"><span class="skill-dot"></span>Razorpay</div>
-      <div class="skill-item"><span class="skill-dot"></span>Jitsi</div>
-      <div class="skill-item"><span class="skill-dot"></span>Sentry</div>
-      <div class="skill-item"><span class="skill-dot"></span>Git</div>
-      <div class="skill-item"><span class="skill-dot"></span>Unit Testing &amp; Debugging</div>
-    </div>
-  </div>
-</section>
-
-<!-- ── APPS ── -->
-<section id="apps" style="padding-top:0">
-  <div class="section-label">03 / Published apps</div>
-  <h2 class="section-title">6 apps live on <em>Google Play &amp; the App Store.</em></h2>
-
-  <div class="apps-grid">
-
-    <article class="app-card featured reveal" style="--c1:#ec4899">
-      <div class="mock"><div class="mock-phone"><canvas data-app="hergym" width="600" height="1300"></canvas></div></div>
-      <div class="app-meta">
-        <div class="app-kicker"><span class="app-num">01</span><span class="platform">● Android + iOS</span></div>
-        <h3 class="app-title">HerGym</h3>
-        <div class="app-sub">Fitness coaching app for members and trainers</div>
-        <ul class="app-points">
-          <li>Dual-flow React Native + Expo app with separate trainer and member experiences: session booking, real-time approval status, and program/assessment tracking.</li>
-          <li>Live video coaching via Jitsi (request → accept → join → complete) and Razorpay membership payments that update the package automatically on success.</li>
-        </ul>
-        <div class="app-foot">
-          <div class="tags"><span class="tag hl">React Native</span><span class="tag hl">Expo</span><span class="tag hl">Jitsi</span><span class="tag hl">Razorpay</span><span class="tag">Firebase</span></div>
-          <div class="store-links">
-            <a class="store-btn" href="https://play.google.com/store/apps/details?id=com.hergym.gymtrack" target="_blank" rel="noopener"><svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor"><path d="M3.6 1.8 13.8 12 3.6 22.2c-.4-.2-.6-.6-.6-1.1V2.9c0-.5.2-.9.6-1.1zm11.6 11.6 2.6 2.6-11.5 6.6 8.9-9.2zm0-2.8L6.3 1.4l11.5 6.6-2.6 2.6zm3.9 1.4 2.4 1.4c.7.4.7 1.5 0 1.9l-2.4 1.4-2.9-2.9 2.9-2.9z" transform="translate(0 -1)"/></svg>Google Play</a>
-            <a class="store-btn" href="https://apps.apple.com/in/app/c3-hergym/id6792724908" target="_blank" rel="noopener"><svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor"><path d="M16.37 12.62c-.02-2.4 1.96-3.56 2.05-3.62-1.12-1.63-2.86-1.86-3.48-1.88-1.48-.15-2.89.87-3.64.87-.76 0-1.91-.85-3.14-.83-1.62.02-3.11.94-3.94 2.39-1.68 2.92-.43 7.23 1.21 9.6.8 1.16 1.75 2.46 3 2.41 1.2-.05 1.66-.78 3.11-.78 1.46 0 1.86.78 3.13.75 1.3-.02 2.12-1.18 2.91-2.35.92-1.34 1.3-2.65 1.32-2.72-.03-.01-2.52-.97-2.53-3.84zM13.97 5.58c.66-.8 1.11-1.92.99-3.03-.95.04-2.11.64-2.8 1.44-.61.71-1.15 1.84-1.01 2.93 1.06.08 2.15-.54 2.82-1.34z"/></svg>App Store</a>
-          </div>
-        </div>
-      </div>
-    </article>
-
-    <article class="app-card reveal" style="--c1:#f97316">
-      <div class="mock"><div class="mock-phone"><canvas data-app="kot" width="600" height="1300"></canvas></div></div>
-      <div class="app-meta">
-        <div class="app-kicker"><span class="app-num">02</span><span class="platform">● Android + iOS</span></div>
-        <h3 class="app-title">Detawo Order Manager</h3>
-        <div class="app-sub">Admin &amp; kitchen (KOT) app</div>
-        <ul class="app-points">
-          <li>Kitchen module with orders grouped by panel, cooking instructions per item, and a start-cooking workflow with timers.</li>
-          <li>Real-time stock deduction synced with the ordering app, and thermal-printer receipts for kitchen tickets.</li>
-          <li>Push campaign tool (templated header/body/image) that reaches customers who signed in with OTP.</li>
-        </ul>
-        <div class="app-foot">
-          <div class="tags"><span class="tag hl">React Native</span><span class="tag hl">Push Campaigns</span><span class="tag">Thermal Print</span></div>
-          <div class="store-links">
-            <a class="store-btn" href="https://play.google.com/store/apps/details?id=com.storyboarderp.detawo" target="_blank" rel="noopener"><svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor"><path d="M3.6 1.8 13.8 12 3.6 22.2c-.4-.2-.6-.6-.6-1.1V2.9c0-.5.2-.9.6-1.1zm11.6 11.6 2.6 2.6-11.5 6.6 8.9-9.2zm0-2.8L6.3 1.4l11.5 6.6-2.6 2.6zm3.9 1.4 2.4 1.4c.7.4.7 1.5 0 1.9l-2.4 1.4-2.9-2.9 2.9-2.9z" transform="translate(0 -1)"/></svg>Play</a>
-            <a class="store-btn" href="https://apps.apple.com/in/app/detawo-order-manager/id6798230093" target="_blank" rel="noopener"><svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor"><path d="M16.37 12.62c-.02-2.4 1.96-3.56 2.05-3.62-1.12-1.63-2.86-1.86-3.48-1.88-1.48-.15-2.89.87-3.64.87-.76 0-1.91-.85-3.14-.83-1.62.02-3.11.94-3.94 2.39-1.68 2.92-.43 7.23 1.21 9.6.8 1.16 1.75 2.46 3 2.41 1.2-.05 1.66-.78 3.11-.78 1.46 0 1.86.78 3.13.75 1.3-.02 2.12-1.18 2.91-2.35.92-1.34 1.3-2.65 1.32-2.72-.03-.01-2.52-.97-2.53-3.84zM13.97 5.58c.66-.8 1.11-1.92.99-3.03-.95.04-2.11.64-2.8 1.44-.61.71-1.15 1.84-1.01 2.93 1.06.08 2.15-.54 2.82-1.34z"/></svg>App Store</a>
-          </div>
-        </div>
-      </div>
-    </article>
-
-    <article class="app-card reveal" style="--c1:#22c55e">
-      <div class="mock"><div class="mock-phone"><canvas data-app="detawo" width="600" height="1300"></canvas></div></div>
-      <div class="app-meta">
-        <div class="app-kicker"><span class="app-num">03</span><span class="platform">● Android + iOS</span></div>
-        <h3 class="app-title">DeTaWo — Food, Groceries &amp; More</h3>
-        <div class="app-sub">Customer ordering app</div>
-        <ul class="app-points">
-          <li>React Native + Expo app for ordering food and groceries. Customers can start as guests and verify with OTP when they're ready to order.</li>
-          <li>Live order-status tracking from placed to delivered.</li>
-        </ul>
-        <div class="app-foot">
-          <div class="tags"><span class="tag hl">React Native</span><span class="tag hl">Expo</span><span class="tag">OTP Auth</span><span class="tag">Live Tracking</span></div>
-          <div class="store-links">
-            <a class="store-btn" href="https://play.google.com/store/apps/details?id=com.detawo.sr" target="_blank" rel="noopener"><svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor"><path d="M3.6 1.8 13.8 12 3.6 22.2c-.4-.2-.6-.6-.6-1.1V2.9c0-.5.2-.9.6-1.1zm11.6 11.6 2.6 2.6-11.5 6.6 8.9-9.2zm0-2.8L6.3 1.4l11.5 6.6-2.6 2.6zm3.9 1.4 2.4 1.4c.7.4.7 1.5 0 1.9l-2.4 1.4-2.9-2.9 2.9-2.9z" transform="translate(0 -1)"/></svg>Play</a>
-            <a class="store-btn" href="https://apps.apple.com/in/app/detawo/id6792635697" target="_blank" rel="noopener"><svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor"><path d="M16.37 12.62c-.02-2.4 1.96-3.56 2.05-3.62-1.12-1.63-2.86-1.86-3.48-1.88-1.48-.15-2.89.87-3.64.87-.76 0-1.91-.85-3.14-.83-1.62.02-3.11.94-3.94 2.39-1.68 2.92-.43 7.23 1.21 9.6.8 1.16 1.75 2.46 3 2.41 1.2-.05 1.66-.78 3.11-.78 1.46 0 1.86.78 3.13.75 1.3-.02 2.12-1.18 2.91-2.35.92-1.34 1.3-2.65 1.32-2.72-.03-.01-2.52-.97-2.53-3.84zM13.97 5.58c.66-.8 1.11-1.92.99-3.03-.95.04-2.11.64-2.8 1.44-.61.71-1.15 1.84-1.01 2.93 1.06.08 2.15-.54 2.82-1.34z"/></svg>App Store</a>
-          </div>
-        </div>
-      </div>
-    </article>
-
-    <article class="app-card reveal" style="--c1:#f59e0b">
-      <div class="mock"><div class="mock-phone"><canvas data-app="dosa" width="600" height="1300"></canvas></div></div>
-      <div class="app-meta">
-        <div class="app-kicker"><span class="app-num">04</span><span class="platform">● Android + iOS</span></div>
-        <h3 class="app-title">Dosa Idly</h3>
-        <div class="app-sub">Food ordering app for a restaurant chain</div>
-        <ul class="app-points">
-          <li>Built on the Detawo ordering platform as a branded customer app with live order-status tracking, published on both stores.</li>
-        </ul>
-        <div class="app-foot">
-          <div class="tags"><span class="tag hl">React Native</span><span class="tag hl">Expo</span><span class="tag">White-label</span></div>
-          <div class="store-links">
-            <a class="store-btn" href="https://play.google.com/store/apps/details?id=com.detawo.dosaidly" target="_blank" rel="noopener"><svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor"><path d="M3.6 1.8 13.8 12 3.6 22.2c-.4-.2-.6-.6-.6-1.1V2.9c0-.5.2-.9.6-1.1zm11.6 11.6 2.6 2.6-11.5 6.6 8.9-9.2zm0-2.8L6.3 1.4l11.5 6.6-2.6 2.6zm3.9 1.4 2.4 1.4c.7.4.7 1.5 0 1.9l-2.4 1.4-2.9-2.9 2.9-2.9z" transform="translate(0 -1)"/></svg>Play</a>
-            <a class="store-btn" href="https://apps.apple.com/in/app/dosa-idly-kada-shop/id6792690288" target="_blank" rel="noopener"><svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor"><path d="M16.37 12.62c-.02-2.4 1.96-3.56 2.05-3.62-1.12-1.63-2.86-1.86-3.48-1.88-1.48-.15-2.89.87-3.64.87-.76 0-1.91-.85-3.14-.83-1.62.02-3.11.94-3.94 2.39-1.68 2.92-.43 7.23 1.21 9.6.8 1.16 1.75 2.46 3 2.41 1.2-.05 1.66-.78 3.11-.78 1.46 0 1.86.78 3.13.75 1.3-.02 2.12-1.18 2.91-2.35.92-1.34 1.3-2.65 1.32-2.72-.03-.01-2.52-.97-2.53-3.84zM13.97 5.58c.66-.8 1.11-1.92.99-3.03-.95.04-2.11.64-2.8 1.44-.61.71-1.15 1.84-1.01 2.93 1.06.08 2.15-.54 2.82-1.34z"/></svg>App Store</a>
-          </div>
-        </div>
-      </div>
-    </article>
-
-    <article class="app-card reveal" style="--c1:#6366f1">
-      <div class="mock"><div class="mock-phone"><canvas data-app="textiles" width="600" height="1300"></canvas></div></div>
-      <div class="app-meta">
-        <div class="app-kicker"><span class="app-num">05</span><span class="platform">● Android + iOS</span></div>
-        <h3 class="app-title">Storyboard Textiles</h3>
-        <div class="app-sub">Fabric costing &amp; QC app for manufacturers</div>
-        <ul class="app-points">
-          <li>Automated fabric costing (yarn, dyeing, cost per process, margin analysis) to replace manual spreadsheets.</li>
-          <li>QC approval workflow and one-tap sharing of PDF reports on WhatsApp.</li>
-        </ul>
-        <div class="app-foot">
-          <div class="tags"><span class="tag hl">React Native</span><span class="tag">PDF Export</span><span class="tag">WhatsApp Share</span></div>
-          <div class="store-links">
-            <a class="store-btn" href="https://play.google.com/store/apps/details?id=com.storyboard.textiles" target="_blank" rel="noopener"><svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor"><path d="M3.6 1.8 13.8 12 3.6 22.2c-.4-.2-.6-.6-.6-1.1V2.9c0-.5.2-.9.6-1.1zm11.6 11.6 2.6 2.6-11.5 6.6 8.9-9.2zm0-2.8L6.3 1.4l11.5 6.6-2.6 2.6zm3.9 1.4 2.4 1.4c.7.4.7 1.5 0 1.9l-2.4 1.4-2.9-2.9 2.9-2.9z" transform="translate(0 -1)"/></svg>Play</a>
-            <a class="store-btn" href="https://apps.apple.com/in/app/storyboard-textiles/id6792996979" target="_blank" rel="noopener"><svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor"><path d="M16.37 12.62c-.02-2.4 1.96-3.56 2.05-3.62-1.12-1.63-2.86-1.86-3.48-1.88-1.48-.15-2.89.87-3.64.87-.76 0-1.91-.85-3.14-.83-1.62.02-3.11.94-3.94 2.39-1.68 2.92-.43 7.23 1.21 9.6.8 1.16 1.75 2.46 3 2.41 1.2-.05 1.66-.78 3.11-.78 1.46 0 1.86.78 3.13.75 1.3-.02 2.12-1.18 2.91-2.35.92-1.34 1.3-2.65 1.32-2.72-.03-.01-2.52-.97-2.53-3.84zM13.97 5.58c.66-.8 1.11-1.92.99-3.03-.95.04-2.11.64-2.8 1.44-.61.71-1.15 1.84-1.01 2.93 1.06.08 2.15-.54 2.82-1.34z"/></svg>App Store</a>
-          </div>
-        </div>
-      </div>
-    </article>
-
-    <article class="app-card featured reveal" style="--c1:#14b8a6">
-      <div class="mock"><div class="mock-phone"><canvas data-app="approval" width="600" height="1300"></canvas></div></div>
-      <div class="app-meta">
-        <div class="app-kicker"><span class="app-num">06</span><span class="platform">● Android + iOS</span></div>
-        <h3 class="app-title">Storyboard Approval</h3>
-        <div class="app-sub">Business approvals driven by notifications</div>
-        <ul class="app-points">
-          <li>Replaced email and paper approval chains with one-tap sign-off.</li>
-          <li>Firebase push alerts notify approvers the moment a request is raised.</li>
-        </ul>
-        <div class="app-foot">
-          <div class="tags"><span class="tag hl">React Native</span><span class="tag hl">Firebase FCM</span><span class="tag">REST APIs</span></div>
-          <div class="store-links">
-            <a class="store-btn" href="https://play.google.com/store/apps/details?id=com.vcidex.approval" target="_blank" rel="noopener"><svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor"><path d="M3.6 1.8 13.8 12 3.6 22.2c-.4-.2-.6-.6-.6-1.1V2.9c0-.5.2-.9.6-1.1zm11.6 11.6 2.6 2.6-11.5 6.6 8.9-9.2zm0-2.8L6.3 1.4l11.5 6.6-2.6 2.6zm3.9 1.4 2.4 1.4c.7.4.7 1.5 0 1.9l-2.4 1.4-2.9-2.9 2.9-2.9z" transform="translate(0 -1)"/></svg>Play</a>
-            <a class="store-btn" href="https://apps.apple.com/in/app/storyboard-approval/id6793019440" target="_blank" rel="noopener"><svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor"><path d="M16.37 12.62c-.02-2.4 1.96-3.56 2.05-3.62-1.12-1.63-2.86-1.86-3.48-1.88-1.48-.15-2.89.87-3.64.87-.76 0-1.91-.85-3.14-.83-1.62.02-3.11.94-3.94 2.39-1.68 2.92-.43 7.23 1.21 9.6.8 1.16 1.75 2.46 3 2.41 1.2-.05 1.66-.78 3.11-.78 1.46 0 1.86.78 3.13.75 1.3-.02 2.12-1.18 2.91-2.35.92-1.34 1.3-2.65 1.32-2.72-.03-.01-2.52-.97-2.53-3.84zM13.97 5.58c.66-.8 1.11-1.92.99-3.03-.95.04-2.11.64-2.8 1.44-.61.71-1.15 1.84-1.01 2.93 1.06.08 2.15-.54 2.82-1.34z"/></svg>App Store</a>
-          </div>
-        </div>
-      </div>
-    </article>
-
-  </div>
-
-  <div class="other-card reveal">
-    <div>
-      <div class="app-num" style="margin-bottom:6px">OTHER PROJECT · WEB</div>
-      <h3>Loan Origination System (LOS)</h3>
-      <p>Angular + ASP.NET system for processing loans, with role-based access for Admins, Loan Officers and Customers, and REST APIs for application workflows.</p>
-    </div>
-    <div class="tags"><span class="tag">Angular</span><span class="tag">ASP.NET</span><span class="tag">REST APIs</span><span class="tag">RBAC</span></div>
-  </div>
-</section>
-
-<!-- ── EXPERIENCE ── -->
-<section id="experience" style="padding-top:0">
-  <div class="section-label">04 / Experience</div>
-  <div class="exp-card reveal">
-    <div class="exp-header">
-      <div>
-        <div class="exp-role">Full Stack Developer</div>
-        <div class="exp-company">Vcidex Solution Pvt. Ltd. — Chennai</div>
-      </div>
-      <div class="exp-date">Jan 2025 → Present</div>
-    </div>
-    <ul class="exp-bullets">
-      <li>Build and deploy React Native (Expo) apps with Firebase push notifications and real-time features. Primary contributor on all 6 published apps.</li>
-      <li>Implement biometric authentication (fingerprint and face unlock) and monitor production errors with Sentry to find and fix crashes quickly.</li>
-      <li>Ship OTA updates with Expo EAS Update, so JS and asset fixes reach users without waiting for app-store review.</li>
-      <li>Develop RESTful APIs in ASP.NET (C#) and design the SQL Server and MySQL schemas the apps use.</li>
-      <li>Integrate Razorpay payments and own features end to end: requirements → build → test → app-store release.</li>
-      <li>Build responsive Angular / Bootstrap web apps, including the admin panels for these mobile apps.</li>
+<header class="nav" id="nav">
+  <div class="wrap">
+    <a class="wordmark" href="#top">Kanishkar</a>
+    <ul>
+      <li><a href="#work">Apps</a></li>
+      <li><a href="#skills">Skills</a></li>
+      <li><a href="#about">About</a></li>
+      <li><a href="#experience">Experience</a></li>
+      <li><a class="btn btn-solid" href="#contact">Contact me</a></li>
     </ul>
   </div>
-  <div class="exp-card reveal">
-    <div class="exp-header">
-      <div>
-        <div class="exp-role">B.E. Computer Science &amp; Engineering</div>
-        <div class="exp-company">Kings College of Engineering — Thanjavur</div>
+</header>
+
+<main id="top">
+
+<!-- HERO -->
+<section class="hero">
+  <div class="wrap">
+    <span class="status"><span class="dot"></span>Open to React Native roles</span>
+    <h1 class="name" aria-label="Kanishkar"><span class="mask" id="nameMask">Kanishkar</span></h1>
+    <div class="hero-copy">
+      <p class="hero-role">React Native developer in Chennai. I've shipped 6 apps to Google Play and the App Store.</p>
+      <p class="lede">My main project is HerGym, a two-sided gym app: members book personal training, join live video sessions, follow workout programmes and pay for memberships, while trainers run their day, review progress and manage new leads. I build the mobile apps and the ASP.NET APIs behind them.</p>
+      <div class="cta">
+        <a class="btn btn-solid" href="#hergym">See HerGym</a>
+        <a class="btn btn-line" href="https://wa.me/919080463449" target="_blank" rel="noopener"><svg width="18" height="18"><use href="#i-wa"/></svg>WhatsApp me</a>
+        <a class="text-link" href="mailto:kkanishkar01@gmail.com">Email me</a>
       </div>
-      <div class="exp-date">2019 – 2023</div>
+      <div class="proof">
+        <span><svg><use href="#i-play"/></svg><svg><use href="#i-apple"/></svg>6 apps live on both stores</span>
+        <span>React Native, Expo, TypeScript, Firebase, ASP.NET, SQL Server</span>
+      </div>
     </div>
-    <div style="font-size:14px; color:var(--muted);">CGPA <strong style="color:var(--text);">7.89 / 10</strong></div>
+  </div>
+
+  <div id="hero3d" class="stage" aria-label="3D phones showing the HerGym app">
+    <div class="fallback"><div class="phone"><canvas data-app="hg_trainer" width="600" height="1300"></canvas></div></div>
+  </div>
+  <div class="caption" aria-live="polite"><span id="heroCaption">A trainer accepts a session request</span></div>
+</section>
+
+<!-- WORK -->
+<section class="section" id="work">
+  <div class="wrap">
+    <div class="section-head">
+      <h2>Apps I've shipped</h2>
+      <p class="lede">Six React Native apps, all live on Android and iOS. HerGym is the one I'm proudest of, so it comes first.</p>
+    </div>
+
+    <div class="work-grid">
+      <div class="work-stage">
+        <div class="halo"></div>
+        <div class="ring"></div>
+        <div id="work3d" class="stage" aria-label="3D phone that changes to each app as you scroll"></div>
+        <ul class="work-index">
+          <li><button data-app="hergym" class="active">HerGym</button></li>
+          <li><button data-app="kot">Order Manager</button></li>
+          <li><button data-app="detawo">DeTaWo</button></li>
+          <li><button data-app="dosa">Dosa Idly</button></li>
+          <li><button data-app="textiles">Textiles</button></li>
+          <li><button data-app="approval">Approval</button></li>
+        </ul>
+      </div>
+
+      <div class="work-steps">
+        <!-- HerGym: main project -->
+        <article class="app-step" id="hergym" data-app="hergym" data-screen="hergym">
+          <div class="step-mock"><div class="phone"><canvas data-app="hergym" width="600" height="1300"></canvas></div></div>
+          <div class="app-meta"><span class="chip main">Main project</span><span class="chip">Android and iOS</span></div>
+          <h3 class="hergym-title">HerGym</h3>
+          <p class="role">Fitness coaching app for members and trainers</p>
+          <p>One app with two complete experiences and more than 20 screens. Members check in at the gym, book personal training, follow their workout programme and track their progress. Trainers mark attendance, accept sessions, assign and sign off programmes, record assessments and follow up on enquiries.</p>
+          <p class="stack"><b>Built with</b> React Native 0.81, Expo SDK 54, Expo Router, TypeScript, Jitsi, Razorpay, Firebase Cloud Messaging, ASP.NET (C#), SQL Server</p>
+          <div class="stores">
+            <a class="store" href="https://play.google.com/store/apps/details?id=com.hergym.gymtrack" target="_blank" rel="noopener"><svg><use href="#i-play"/></svg>Google Play</a>
+            <a class="store" href="https://apps.apple.com/in/app/c3-hergym/id6792724908" target="_blank" rel="noopener"><svg><use href="#i-apple"/></svg>App Store</a>
+          </div>
+        </article>
+
+        <article class="app-step sub" data-app="hergym" data-screen="hg_trainer">
+          <div class="step-mock"><div class="phone"><canvas data-app="hg_trainer" width="600" height="1300"></canvas></div></div>
+          <span class="step-n">1</span>
+          <h3>The trainer accepts a request</h3>
+          <p>A member picks a trainer, programme, date and time and requests a session. The trainer sees it in their session requests and accepts or declines it.</p>
+        </article>
+
+        <article class="app-step sub" data-app="hergym" data-screen="hergym">
+          <div class="step-mock"><div class="phone"><canvas data-app="hergym" width="600" height="1300"></canvas></div></div>
+          <span class="step-n">2</span>
+          <h3>The member sees it straight away</h3>
+          <p>The approval status updates on the member's side in real time, with a push notification, so they know their session is confirmed.</p>
+        </article>
+
+        <article class="app-step sub" data-app="hergym" data-screen="hg_call">
+          <div class="step-mock"><div class="phone"><canvas data-app="hg_call" width="600" height="1300"></canvas></div></div>
+          <span class="step-n">3</span>
+          <h3>Live video coaching</h3>
+          <p>At session time, both join a video call inside the app, built with Jitsi. Calls arrive as an incoming-call push notification, and each session moves through request, accept, join and complete.</p>
+        </article>
+
+        <article class="app-step sub" data-app="hergym" data-screen="hg_pay">
+          <div class="step-mock"><div class="phone"><canvas data-app="hg_pay" width="600" height="1300"></canvas></div></div>
+          <span class="step-n">4</span>
+          <h3>Membership payments</h3>
+          <p>Members choose a package and pay with Razorpay. The order ID and payment signature go to the backend for verification, duplicate success events are ignored, and the member's package updates as soon as the payment is confirmed.</p>
+        </article>
+
+        <div class="gym-more">
+          <h3>Everything else in HerGym</h3>
+          <div class="gym-cols">
+            <div>
+              <h4>For members</h4>
+              <ul>
+                <li>Check in and check out at the gym from the home screen</li>
+                <li>Personal training tracker for a 12-session package: completed, missed and remaining</li>
+                <li>Assigned workout programme with sets and reps, marked done each day and sent to the trainer for sign-off</li>
+                <li>Progress tracking: weight journey, body fat, goals and assessment history</li>
+                <li>Chat with the trainer, a gym community feed, gym alerts, and feedback and support</li>
+              </ul>
+            </div>
+            <div>
+              <h4>For trainers</h4>
+              <ul>
+                <li>Dashboard with punch in and out, today's sessions and quick actions</li>
+                <li>Assign workout programmes and sign off what members submit</li>
+                <li>Body assessments with measurements, automatic BMI, daily logs and next-due dates</li>
+                <li>Programme reports for each member</li>
+                <li>Enquiry pipeline: capture new clients, update the lead stage, add remarks, and call or WhatsApp them in one tap</li>
+                <li>Monthly targets and incentives: target, achieved, carried forward and balance</li>
+              </ul>
+            </div>
+          </div>
+          <h4 class="eng-title">Under the hood</h4>
+          <ul class="eng">
+            <li>Tapping a push notification opens the right screen, whether the app was open, in the background or closed.</li>
+            <li>When a session expires, one shared Axios interceptor signs the user out cleanly, even when several requests fail at the same moment.</li>
+            <li>An update prompt, optional or forced, is driven by a version feed shared with my other apps.</li>
+            <li>File-based navigation with Expo Router, written in TypeScript.</li>
+          </ul>
+        </div>
+
+        <div class="others-head">
+          <h3>Five more apps in production</h3>
+          <p>Restaurant ordering, kitchen operations, textile costing and quality control, and ERP approvals.</p>
+        </div>
+
+        <article class="app-step" data-app="kot" data-screen="kot">
+          <div class="step-mock"><div class="phone"><canvas data-app="kot" width="600" height="1300"></canvas></div></div>
+          <div class="app-meta"><span class="chip">Android and iOS</span><span class="chip">Admin and kitchen</span></div>
+          <h3>Detawo Order Manager</h3>
+          <p class="role">Kitchen order tickets (KOT) and admin app for restaurants</p>
+          <ul class="points">
+            <li>A new order arrives as a high-priority push notification with its own ringtone, and the kitchen ticket prints automatically in the background, with no tap needed.</li>
+            <li>The cook sets a cooking time and taps Start cooking. That time goes to the backend as the order's ETA, a live countdown runs on the card, and the order is marked ready for dispatch when it finishes. Orders can also be rejected with a reason.</li>
+            <li>Picks the best available printer automatically: the POS terminal's built-in printer, then USB, then Bluetooth. If no printer is connected, tickets wait in a queue and print as soon as one is plugged in.</li>
+            <li>Duplicate pushes never print the same ticket twice.</li>
+            <li>Admins see revenue, orders and stock for each branch, open or close the shop for online orders, switch products in or out of stock for the online store, manage delivery pincodes and charges, and view order reports.</li>
+            <li>Layouts adapt from small phones to large kitchen tablets.</li>
+          </ul>
+          <div class="stores">
+            <a class="store" href="https://play.google.com/store/apps/details?id=com.storyboarderp.detawo" target="_blank" rel="noopener"><svg><use href="#i-play"/></svg>Google Play</a>
+            <a class="store" href="https://apps.apple.com/in/app/detawo-order-manager/id6798230093" target="_blank" rel="noopener"><svg><use href="#i-apple"/></svg>App Store</a>
+          </div>
+        </article>
+
+        <article class="app-step" data-app="detawo" data-screen="detawo">
+          <div class="step-mock"><div class="phone"><canvas data-app="detawo" width="600" height="1300"></canvas></div></div>
+          <div class="app-meta"><span class="chip">Android and iOS</span><span class="chip">Customer app</span></div>
+          <h3>DeTaWo: Food, Groceries &amp; More</h3>
+          <p class="role">Food and grocery ordering</p>
+          <p>Customers can browse as guests and verify with OTP when they order. Order status updates live, from placed to delivered.</p>
+          <div class="stores">
+            <a class="store" href="https://play.google.com/store/apps/details?id=com.detawo.sr" target="_blank" rel="noopener"><svg><use href="#i-play"/></svg>Google Play</a>
+            <a class="store" href="https://apps.apple.com/in/app/detawo/id6792635697" target="_blank" rel="noopener"><svg><use href="#i-apple"/></svg>App Store</a>
+          </div>
+        </article>
+
+        <article class="app-step" data-app="dosa" data-screen="dosa">
+          <div class="step-mock"><div class="phone"><canvas data-app="dosa" width="600" height="1300"></canvas></div></div>
+          <div class="app-meta"><span class="chip">Android and iOS</span><span class="chip">Restaurant chain</span></div>
+          <h3>Dosa Idly</h3>
+          <p class="role">Branded ordering app for a restaurant chain</p>
+          <p>Built on the Detawo ordering platform and published under the restaurant's own brand, with live order tracking.</p>
+          <div class="stores">
+            <a class="store" href="https://play.google.com/store/apps/details?id=com.detawo.dosaidly" target="_blank" rel="noopener"><svg><use href="#i-play"/></svg>Google Play</a>
+            <a class="store" href="https://apps.apple.com/in/app/dosa-idly-kada-shop/id6792690288" target="_blank" rel="noopener"><svg><use href="#i-apple"/></svg>App Store</a>
+          </div>
+        </article>
+
+        <article class="app-step" data-app="textiles" data-screen="textiles">
+          <div class="step-mock"><div class="phone"><canvas data-app="textiles" width="600" height="1300"></canvas></div></div>
+          <div class="app-meta"><span class="chip">Android and iOS</span><span class="chip">Textile industry</span></div>
+          <h3>Storyboard Textiles</h3>
+          <p class="role">Fabric costing, approvals and quality control for textile manufacturers</p>
+          <ul class="points">
+            <li>A costing engine that replaced spreadsheets: warp and weft yarn weights from count, crimp and allowance, yarn-dyed or fabric-dyed pricing, fabric and finishing processes with their own margins, accessories, wastage, commission, bank interest and freight, converted to the buyer's currency. It's written as a pure, unit-tested module, so the screen, the PDF and the saved data always match.</li>
+            <li>Costings can start from saved templates, be saved as drafts, and go out as a PDF report on WhatsApp in one tap.</li>
+            <li>Approvals for sales orders, invoices, purchase indents and purchase orders (operational and finance), with remarks and reversal. Every approval asks for Face ID, fingerprint or the device passcode first.</li>
+            <li>Quality control: lab test checklists, first-piece checks and 10% inspections with defect counts, A–D grading and photo or document upload.</li>
+            <li>Production order drill-downs, order and shipment dashboards, an attendance report, and an admin screen that controls what each role can see.</li>
+          </ul>
+          <p class="stack"><b>Built with</b> React Native, Expo, TypeScript, Redux Toolkit and RTK Query, expo-secure-store, expo-print, Firebase Cloud Messaging, Sentry, Jest and Maestro</p>
+          <div class="stores">
+            <a class="store" href="https://play.google.com/store/apps/details?id=com.storyboard.textiles" target="_blank" rel="noopener"><svg><use href="#i-play"/></svg>Google Play</a>
+            <a class="store" href="https://apps.apple.com/in/app/storyboard-textiles/id6792996979" target="_blank" rel="noopener"><svg><use href="#i-apple"/></svg>App Store</a>
+          </div>
+        </article>
+
+        <article class="app-step" data-app="approval" data-screen="approval">
+          <div class="step-mock"><div class="phone"><canvas data-app="approval" width="600" height="1300"></canvas></div></div>
+          <div class="app-meta"><span class="chip">Android and iOS</span><span class="chip">ERP approvals</span></div>
+          <h3>Storyboard Approval</h3>
+          <p class="role">Mobile approvals and reports for a business ERP</p>
+          <ul class="points">
+            <li>Nine approval workflows on the phone: sales, accounts, load tracking, purchase indents, operational and finance purchase orders, material requests, material inward and leave.</li>
+            <li>Approve, reject, put on hold or reverse with remarks. Material requests can be partly approved line by line, and leave requests can be approved in bulk.</li>
+            <li>Each approver gets push notifications for their own requests. A live badge counts only truly new records, and tapping a notification opens the pending list.</li>
+            <li>The menu follows the user's permissions in the web ERP, so people only see what they're allowed to approve.</li>
+            <li>About 45 reports across sales, purchase, production, inventory and finance, with 360° customer and vendor views, attachments opened in the phone's viewer, and Excel export.</li>
+          </ul>
+          <p class="stack"><b>Built with</b> React Native 0.81, Expo SDK 54, Expo Router, TypeScript, Axios, Firebase Cloud Messaging, Notifee</p>
+          <div class="stores">
+            <a class="store" href="https://play.google.com/store/apps/details?id=com.vcidex.approval" target="_blank" rel="noopener"><svg><use href="#i-play"/></svg>Google Play</a>
+            <a class="store" href="https://apps.apple.com/in/app/storyboard-approval/id6793019440" target="_blank" rel="noopener"><svg><use href="#i-apple"/></svg>App Store</a>
+          </div>
+        </article>
+      </div>
+    </div>
+
+    <div class="also">
+      <div>
+        <h3>Also built: Loan Origination System</h3>
+        <p>A web system for processing loans, built with Angular and ASP.NET, with separate access for admins, loan officers and customers.</p>
+      </div>
+      <span class="chip">Angular, ASP.NET, REST APIs</span>
+    </div>
   </div>
 </section>
 
-<!-- ── CONTACT ── -->
-<section id="contact" style="padding-top:0">
-  <div class="section-label">05 / Contact</div>
-  <div class="contact-grid reveal">
+<!-- SKILLS -->
+<section class="section" id="skills" style="padding-top:0">
+  <div class="wrap">
+    <div class="section-head">
+      <h2>What's inside the apps</h2>
+      <p class="lede">The features I've built and shipped to production, and where you can see them.</p>
+    </div>
+
+    <div class="feat" role="table" aria-label="Features I have built">
+      <div class="feat-row head" role="row"><span role="columnheader">Feature</span><span role="columnheader">Built into</span><span role="columnheader">Using</span></div>
+      <div class="feat-row" role="row"><span class="f" role="cell">Live video calls</span><span class="u" role="cell">HerGym</span><span class="t" role="cell">Jitsi</span></div>
+      <div class="feat-row" role="row"><span class="f" role="cell">In-app payments</span><span class="u" role="cell">HerGym</span><span class="t" role="cell">Razorpay</span></div>
+      <div class="feat-row" role="row"><span class="f" role="cell">Push notifications that open the right screen</span><span class="u" role="cell">HerGym, Order Manager, Approval</span><span class="t" role="cell">Firebase Cloud Messaging</span></div>
+      <div class="feat-row" role="row"><span class="f" role="cell">Workout programmes with trainer sign-off</span><span class="u" role="cell">HerGym</span><span class="t" role="cell">REST APIs, SQL Server</span></div>
+      <div class="feat-row" role="row"><span class="f" role="cell">Attendance check-in and check-out</span><span class="u" role="cell">HerGym</span><span class="t" role="cell">REST APIs, local state</span></div>
+      <div class="feat-row" role="row"><span class="f" role="cell">Lead and enquiry pipeline</span><span class="u" role="cell">HerGym</span><span class="t" role="cell">Calls and WhatsApp</span></div>
+      <div class="feat-row" role="row"><span class="f" role="cell">Background ticket printing with automatic printer choice</span><span class="u" role="cell">Order Manager</span><span class="t" role="cell">Built-in POS, USB and Bluetooth printers, print queue</span></div>
+      <div class="feat-row" role="row"><span class="f" role="cell">Live order status and stock availability</span><span class="u" role="cell">Order Manager, DeTaWo, Dosa Idly</span><span class="t" role="cell">REST APIs, SQL Server</span></div>
+      <div class="feat-row" role="row"><span class="f" role="cell">Face ID or fingerprint before every approval</span><span class="u" role="cell">Storyboard Textiles</span><span class="t" role="cell">expo-local-authentication, expo-secure-store</span></div>
+      <div class="feat-row" role="row"><span class="f" role="cell">Multi-step approvals with remarks, hold and reversal</span><span class="u" role="cell">Approval, Textiles</span><span class="t" role="cell">Permissions from the web ERP</span></div>
+      <div class="feat-row" role="row"><span class="f" role="cell">Costing engine with unit tests</span><span class="u" role="cell">Storyboard Textiles</span><span class="t" role="cell">TypeScript, Jest</span></div>
+      <div class="feat-row" role="row"><span class="f" role="cell">PDF reports shared to WhatsApp</span><span class="u" role="cell">Storyboard Textiles</span><span class="t" role="cell">expo-print, expo-sharing</span></div>
+      <div class="feat-row" role="row"><span class="f" role="cell">Reports with Excel export</span><span class="u" role="cell">Storyboard Approval</span><span class="t" role="cell">expo-file-system, expo-sharing</span></div>
+      <div class="feat-row" role="row"><span class="f" role="cell">Over-the-air updates and crash monitoring</span><span class="u" role="cell">My production apps</span><span class="t" role="cell">EAS Update, Sentry</span></div>
+      <div class="feat-row" role="row"><span class="f" role="cell">Optional and forced update prompts</span><span class="u" role="cell">All my Storyboard and HerGym apps</span><span class="t" role="cell">Shared version feed</span></div>
+    </div>
+
+    <div class="skills">
+      <div><h4>Mobile</h4><p>React Native, Expo and EAS, Expo Router, React Navigation, Firebase (FCM), biometric authentication, OTA updates, Play Store and App Store releases</p></div>
+      <div><h4>State and testing</h4><p>Redux Toolkit, RTK Query, Jest, React Native Testing Library, Maestro end-to-end tests</p></div>
+      <div><h4>Frontend</h4><p>TypeScript, Angular, HTML and CSS, Bootstrap</p></div>
+      <div><h4>Backend and data</h4><p>ASP.NET (C#), REST APIs, SQL Server, MySQL</p></div>
+      <div><h4>Tools</h4><p>Axios, Razorpay, Jitsi, Notifee, Sentry, expo-secure-store, Git</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section class="section" id="about" style="padding-top:0">
+  <div class="wrap about">
+    <div class="portrait gingham"><img src="kanishkar-portrait.jpg" alt="Portrait of Kanishkar" width="650" height="810" loading="lazy"></div>
     <div>
-      <h2 class="contact-heading">Looking for a <em>React Native developer?</em></h2>
-      <p style="font-size:15px; color:var(--muted); line-height:1.8; max-width:440px;">I'm open to full-time React Native developer roles. The quickest way to reach me is WhatsApp or email.</p>
+      <h2>About me</h2>
+      <p>I'm a React Native developer at <strong>Vcidex Solution Pvt. Ltd. in Chennai</strong>. Since January 2025 I've been the main developer on six apps that are now live on Google Play and the App Store.</p>
+      <p>I own features from start to finish: understanding what the business needs, building it, testing it and releasing it to both stores. When something breaks in production I see it in Sentry, and I can usually ship the fix over the air with EAS Update the same day.</p>
+      <p>Because I also write the <strong>ASP.NET APIs and SQL Server databases</strong> my apps use, I don't need to wait for a backend team to unblock me.</p>
     </div>
-    <div class="contact-links">
-      <a class="contact-row" href="mailto:kkanishkar01@gmail.com">
-        <div><div class="contact-row-label">Email</div><div class="contact-row-val">kkanishkar01@gmail.com</div></div>
-        <div class="contact-row-arrow">↗</div>
-      </a>
-      <a class="contact-row" href="https://wa.me/919080463449" target="_blank" rel="noopener">
-        <div><div class="contact-row-label">WhatsApp</div><div class="contact-row-val">+91 90804 63449</div></div>
-        <div class="contact-row-arrow">↗</div>
-      </a>
-      <a class="contact-row" href="tel:+919080463449">
-        <div><div class="contact-row-label">Phone</div><div class="contact-row-val">+91 90804 63449</div></div>
-        <div class="contact-row-arrow">↗</div>
-      </a>
-      <a class="contact-row" href="https://www.linkedin.com/in/kanishkar-k-321893195" target="_blank" rel="noopener">
-        <div><div class="contact-row-label">LinkedIn</div><div class="contact-row-val">linkedin.com/in/kanishkar-k-321893195</div></div>
-        <div class="contact-row-arrow">↗</div>
-      </a>
-    </div>
+  </div>
+</section>
+
+<!-- EXPERIENCE -->
+<section class="section" id="experience" style="padding-top:0">
+  <div class="wrap">
+    <h2>Experience</h2>
+    <ol class="timeline">
+      <li>
+        <time>January 2025 to now</time>
+        <h3>Full Stack Developer</h3>
+        <p class="org">Vcidex Solution Pvt. Ltd., Chennai</p>
+        <ul>
+          <li>Build and release React Native (Expo) apps with Firebase push notifications and real-time features. Main contributor on all six published apps.</li>
+          <li>Add fingerprint and face unlock, and track production crashes in Sentry to fix them quickly.</li>
+          <li>Ship over-the-air updates with Expo EAS Update, so fixes reach users without waiting for store review.</li>
+          <li>Write REST APIs in ASP.NET (C#) and design the SQL Server and MySQL databases the apps use.</li>
+          <li>Integrate Razorpay payments and own features end to end, from requirements to store release.</li>
+          <li>Build Angular and Bootstrap web apps, including the admin panels for these mobile apps.</li>
+        </ul>
+      </li>
+      <li>
+        <time>2019 to 2023</time>
+        <h3>B.E. Computer Science and Engineering</h3>
+        <p class="org">Kings College of Engineering, Thanjavur. CGPA 7.89 out of 10.</p>
+      </li>
+    </ol>
   </div>
 </section>
 
 </main>
 
+<!-- CONTACT -->
+<section class="section contact gingham" id="contact">
+  <div class="wrap contact-grid">
+    <div>
+      <h2>Hiring a React Native developer?</h2>
+      <p>I'm looking for a full-time React Native role. WhatsApp or email is the quickest way to reach me.</p>
+      <a class="email" href="mailto:kkanishkar01@gmail.com">kkanishkar01@gmail.com</a>
+    </div>
+    <ul class="contact-list">
+      <li><a href="https://wa.me/919080463449" target="_blank" rel="noopener"><span><small>WhatsApp</small><b>+91 90804 63449</b></span><svg><use href="#i-wa"/></svg></a></li>
+      <li><a href="https://www.linkedin.com/in/kanishkar-k-321893195" target="_blank" rel="noopener"><span><small>LinkedIn</small><b>kanishkar-k-321893195</b></span><svg><use href="#i-in"/></svg></a></li>
+      <li><a href="tel:+919080463449"><span><small>Phone</small><b>+91 90804 63449</b></span><svg><use href="#i-phone"/></svg></a></li>
+    </ul>
+  </div>
+</section>
 <footer>
-  <div class="footer-note">© 2026 Kanishkar · React Native Developer, Chennai</div>
-  <div class="avail-badge"><span class="avail-dot"></span> Available for opportunities</div>
+  <div class="wrap">
+    <span>© 2026 Kanishkar, React Native developer, Chennai</span>
+    <span>Colours taken from my favourite shirt</span>
+  </div>
 </footer>
 
-<!-- ── APP SCREEN RENDERER (shared by 3D phone + card mockups) ── -->
+<script src="js/screens.js"></script>
 <script>
-(function () {
-  const APPS = {
-    hergym:   { name: 'HerGym',               sub: 'fitness coaching',   c1: '#ec4899', c2: '#8b5cf6', kicker: 'Good evening',          title: 'Ready to train?' },
-    kot:      { name: 'Detawo Order Manager', sub: 'kitchen KOT',        c1: '#f97316', c2: '#ef4444', kicker: 'Kitchen · Panel 2',     title: 'KOT Orders' },
-    detawo:   { name: 'DeTaWo',               sub: 'food & groceries',   c1: '#22c55e', c2: '#0d9488', kicker: 'Deliver to · Home',     title: 'What do you need?' },
-    dosa:     { name: 'Dosa Idly',            sub: 'restaurant ordering', c1: '#f59e0b', c2: '#dc2626', kicker: 'Hungry?',               title: 'Dosa Idly' },
-    textiles: { name: 'Storyboard Textiles',  sub: 'fabric costing & QC', c1: '#6366f1', c2: '#3b82f6', kicker: 'Costing · Style ST-118', title: 'Fabric Costing' },
-    approval: { name: 'Storyboard Approval',  sub: 'approval workflow',  c1: '#14b8a6', c2: '#0ea5e9', kicker: 'Approvals',             title: '3 pending' }
-  };
-  const ORDER = ['hergym', 'kot', 'detawo', 'dosa', 'textiles', 'approval'];
-  const INK = '#0f172a', SUB = '#64748b', LINE = '#e8edf4';
-  const FONT = 'Inter, system-ui, -apple-system, Segoe UI, sans-serif';
+  // split the name into letters for the entrance animation
+  (function () {
+    const m = document.getElementById('nameMask');
+    m.innerHTML = [...m.textContent].map((c, i) => `<span class="ch" style="--i:${i}" aria-hidden="true">${c}</span>`).join('');
+  })();
 
-  function hexA(hex, a) {
-    const n = parseInt(hex.slice(1), 16);
-    return `rgba(${n >> 16},${(n >> 8) & 255},${n & 255},${a})`;
-  }
-  function rp(ctx, x, y, w, h, r) {
-    r = Math.min(r, w / 2, h / 2);
-    ctx.beginPath();
-    ctx.moveTo(x + r, y);
-    ctx.arcTo(x + w, y, x + w, y + h, r);
-    ctx.arcTo(x + w, y + h, x, y + h, r);
-    ctx.arcTo(x, y + h, x, y, r);
-    ctx.arcTo(x, y, x + w, y, r);
-    ctx.closePath();
-  }
+  // nav border once the page scrolls
+  const nav = document.getElementById('nav');
+  addEventListener('scroll', () => nav.classList.toggle('scrolled', scrollY > 8), { passive: true });
 
-  function draw(ctx, W, H, key) {
-    const a = APPS[key];
-    const s = W / 390, h = H / s;
-    ctx.clearRect(0, 0, W, H);
-    ctx.save();
-    ctx.scale(s, s);
-    rp(ctx, 0, 0, 390, h, 52); ctx.clip();
-
-    const R = (x, y, w, hh, r, fill, shadow) => {
-      if (shadow) { ctx.shadowColor = 'rgba(15,23,42,0.09)'; ctx.shadowBlur = 18; ctx.shadowOffsetY = 6; }
-      rp(ctx, x, y, w, hh, r); ctx.fillStyle = fill; ctx.fill();
-      ctx.shadowColor = 'transparent'; ctx.shadowBlur = 0; ctx.shadowOffsetY = 0;
-    };
-    const T = (str, x, y, size, weight, color, align) => {
-      ctx.font = `${weight} ${size}px ${FONT}`; ctx.fillStyle = color;
-      ctx.textAlign = align || 'left'; ctx.textBaseline = 'alphabetic'; ctx.fillText(str, x, y);
-    };
-    const grad = (x, y, w, hh, c1, c2) => { const g = ctx.createLinearGradient(x, y, x + w, y + hh); g.addColorStop(0, c1); g.addColorStop(1, c2); return g; };
-    const pill = (str, x, y, bg, fg, alignRight) => {
-      ctx.font = `700 11px ${FONT}`; const w = ctx.measureText(str).width + 20;
-      const px = alignRight ? x - w : x;
-      R(px, y, w, 22, 11, bg); T(str, px + 10, y + 15, 11, 700, fg); return w;
-    };
-    const btn = (str, x, y, w, hh, c1, c2) => {
-      R(x, y, w, hh, hh / 2, grad(x, y, w, hh, c1, c2)); T(str, x + w / 2, y + hh / 2 + 5, 13, 700, '#fff', 'center');
-    };
-    const circle = (x, y, r, fill) => { ctx.beginPath(); ctx.arc(x, y, r, 0, Math.PI * 2); ctx.fillStyle = fill; ctx.fill(); };
-
-    // background + header
-    ctx.fillStyle = '#f3f5fa'; ctx.fillRect(0, 0, 390, h);
-    R(0, -40, 390, 272, 34, grad(0, 0, 390, 230, a.c1, a.c2));
-    circle(340, 40, 90, 'rgba(255,255,255,0.08)');
-    circle(30, 210, 60, 'rgba(255,255,255,0.06)');
-
-    // status bar + island
-    T('9:41', 40, 31, 15, 700, '#fff');
-    R(135, 11, 120, 34, 17, '#05070b');
-    for (let i = 0; i < 4; i++) R(300 + i * 6, 25 - i * 2.5, 4, 6 + i * 2.5, 1, '#fff');
-    R(330, 19, 26, 13, 4, 'rgba(255,255,255,0.35)'); R(332, 21, 18, 9, 2.5, '#fff'); R(357, 23, 2, 5, 1, 'rgba(255,255,255,0.5)');
-
-    // title
-    T(a.kicker, 24, 96, 14, 500, 'rgba(255,255,255,0.82)');
-    T(a.title, 24, 128, 27, 800, '#fff');
-    circle(344, 110, 22, 'rgba(255,255,255,0.22)');
-    T(a.name[0], 344, 116, 17, 800, '#fff', 'center');
-
-    BODY[key]({ ctx, a, h, R, T, pill, btn, circle, grad });
-
-    // tab bar
-    R(0, h - 86, 390, 86, 0, '#ffffff');
-    ctx.fillStyle = LINE; ctx.fillRect(0, h - 86, 390, 1);
-    for (let i = 0; i < 4; i++) {
-      const x = 58 + i * 91;
-      if (i === 0) { R(x - 26, h - 76, 52, 32, 16, hexA(a.c1, 0.14)); R(x - 10, h - 70, 20, 20, 6, a.c1); }
-      else R(x - 10, h - 70, 20, 20, 6, '#cbd5e1');
-    }
-    R(128, h - 14, 134, 5, 3, '#0f172a');
-    ctx.restore();
-  }
-
-  const BODY = {
-    hergym({ ctx, a, R, T, pill, btn, circle }) {
-      R(20, 168, 350, 152, 22, '#fff', true);
-      pill('● LIVE', 36, 186, '#fee2e2', '#dc2626');
-      T('Live coaching session', 36, 232, 18, 800, INK);
-      T('Trainer approved · 6:30 PM', 36, 254, 13, 500, SUB);
-      btn('Join video call', 36, 270, 176, 36, a.c1, a.c2);
-      circle(316, 244, 36, hexA(a.c1, 0.14));
-      R(300, 234, 24, 20, 5, a.c1);
-      ctx.beginPath(); ctx.moveTo(326, 240); ctx.lineTo(336, 234); ctx.lineTo(336, 254); ctx.lineTo(326, 248); ctx.closePath(); ctx.fillStyle = a.c1; ctx.fill();
-
-      const stats = [['Sessions', '12'], ['Streak', '5 days']];
-      stats.forEach((st, i) => {
-        const x = 20 + i * 118;
-        R(x, 336, 108, 96, 18, '#fff', true);
-        T(st[0], x + 14, 362, 12, 600, SUB);
-        T(st[1], x + 14, 402, i ? 22 : 28, 800, INK);
-      });
-      R(256, 336, 114, 96, 18, '#fff', true);
-      ctx.lineWidth = 7; ctx.lineCap = 'round';
-      ctx.beginPath(); ctx.arc(313, 384, 26, 0, Math.PI * 2); ctx.strokeStyle = '#eef2f7'; ctx.stroke();
-      ctx.beginPath(); ctx.arc(313, 384, 26, -Math.PI / 2, -Math.PI / 2 + Math.PI * 2 * 0.78); ctx.strokeStyle = a.c1; ctx.stroke();
-      T('78%', 313, 389, 13, 800, INK, 'center');
-
-      R(20, 448, 350, 94, 20, '#fff', true);
-      T('Membership', 36, 476, 12, 600, SUB);
-      T('Gold · 3 months', 36, 504, 18, 800, INK);
-      T('Paid via Razorpay ✓', 36, 526, 12, 700, '#2563eb');
-      pill('Active', 354, 464, '#dcfce7', '#16a34a', true);
-
-      R(20, 558, 350, 150, 20, '#fff', true);
-      T('Program progress', 36, 588, 15, 800, INK);
-      [['Strength', 0.72], ['Cardio', 0.55], ['Mobility', 0.84]].forEach((b, i) => {
-        const y = 606 + i * 32;
-        T(b[0], 36, y + 13, 12, 600, SUB);
-        R(126, y + 4, 226, 10, 5, '#eef2f7');
-        R(126, y + 4, 226 * b[1], 10, 5, a.c1);
-      });
-    },
-
-    kot({ a, R, T, pill, btn }) {
-      R(20, 168, 350, 52, 16, '#fff', true);
-      T('6 active tickets', 36, 200, 14, 800, INK);
-      pill('Stock synced ✓', 354, 183, '#dcfce7', '#16a34a', true);
-      const tickets = [
-        { id: '#KOT-1042', t: 'Table 4 · Dine-in', items: ['2× Masala Dosa', 'Less spicy, extra chutney'], time: '04:12', cooking: 0.62 },
-        { id: '#KOT-1043', t: 'Takeaway', items: ['3× Idly Vada', '1× Ven Pongal'], time: '00:45' },
-        { id: '#KOT-1044', t: 'Table 9 · Dine-in', items: ['1× Ghee Roast', '2× Filter Coffee'], time: '00:10' }
-      ];
-      tickets.forEach((k, i) => {
-        const y = 236 + i * 162;
-        R(20, y, 350, 150, 20, '#fff', true);
-        R(20, y + 18, 4, 40, 2, a.c1);
-        T(k.id, 36, y + 32, 15, 800, INK);
-        T(k.t, 36, y + 52, 12, 600, SUB);
-        pill('⏱ ' + k.time, 354, y + 16, '#ffedd5', '#c2410c', true);
-        T(k.items[0], 36, y + 80, 13, 600, INK);
-        T(k.items[1], 36, y + 98, 12, i === 0 ? 500 : 600, i === 0 ? '#c2410c' : INK);
-        if (k.cooking) {
-          R(36, y + 114, 318, 8, 4, '#f1f5f9');
-          R(36, y + 114, 318 * k.cooking, 8, 4, a.c1);
-          T('Cooking · 62%', 36, y + 140, 12, 700, a.c1);
-        } else {
-          btn('Start cooking', 36, y + 106, 150, 32, a.c1, a.c2);
-          R(196, y + 106, 120, 32, 16, '#f1f5f9');
-          T('Print KOT', 256, y + 127, 12, 700, INK, 'center');
-        }
-      });
-    },
-
-    detawo({ a, R, T, pill, circle }) {
-      R(20, 168, 350, 50, 16, '#fff', true);
-      T('⌕', 34, 200, 20, 700, '#94a3b8');
-      T('Search food, groceries…', 60, 198, 14, 500, '#94a3b8');
-      const cats = [['Food', '#f97316'], ['Groceries', '#22c55e'], ['Fresh', '#ef4444'], ['More', '#6366f1']];
-      cats.forEach((c, i) => {
-        const x = 20 + i * 89;
-        R(x, 234, 81, 88, 18, '#fff', true);
-        circle(x + 40, 266, 18, hexA(c[1], 0.15));
-        circle(x + 40, 266, 8, c[1]);
-        T(c[0], x + 40, 306, 12, 700, INK, 'center');
-      });
-      R(20, 338, 350, 170, 20, '#fff', true);
-      T('Order #DT-2291', 36, 368, 15, 800, INK);
-      pill('● Live', 354, 352, '#dcfce7', '#16a34a', true);
-      R(56, 414, 278, 4, 2, '#e2e8f0');
-      R(56, 414, 186, 4, 2, a.c1);
-      ['Placed', 'Accepted', 'Preparing', 'On the way'].forEach((l, i) => {
-        const x = 56 + i * 92.7;
-        circle(x, 416, 9, i <= 2 ? a.c1 : '#e2e8f0');
-        if (i <= 2) T('✓', x, 420, 10, 800, '#fff', 'center');
-        T(l, x, 448, 11, 600, i <= 2 ? INK : SUB, 'center');
-      });
-      T('Arriving in ~18 min', 36, 488, 13, 600, SUB);
-      T('Order again', 20, 544, 16, 800, INK);
-      [['Veg Biryani', '₹180', '#fed7aa'], ['Fresh Fruits', '₹120', '#bbf7d0']].forEach((p, i) => {
-        const x = 20 + i * 183;
-        R(x, 558, 167, 150, 18, '#fff', true);
-        R(x + 12, 570, 143, 70, 12, p[2]);
-        T(p[0], x + 14, 664, 14, 700, INK);
-        T(p[1], x + 14, 688, 13, 800, a.c1);
-        R(x + 125, 668, 28, 28, 9, a.c1); T('+', x + 139, 688, 18, 700, '#fff', 'center');
-      });
-    },
-
-    dosa({ a, R, T, circle }) {
-      R(20, 168, 350, 110, 22, '#fff', true);
-      T("Today's special", 36, 198, 12, 700, a.c2);
-      T('Ghee Podi Dosa', 36, 226, 20, 800, INK);
-      T('Crispy · 3 chutneys & sambar', 36, 248, 12, 500, SUB);
-      circle(318, 223, 38, '#fef3c7'); circle(318, 223, 27, '#fbbf24'); circle(318, 223, 12, '#f59e0b');
-      T('Menu', 20, 312, 16, 800, INK);
-      ['Dosa', 'Idly', 'Combos', 'Drinks'].forEach((c, i) => {
-        const x = 20 + i * 82;
-        R(x, 324, 74, 28, 14, i === 0 ? a.c1 : '#fff', i !== 0);
-        T(c, x + 37, 343, 12, 700, i === 0 ? '#fff' : INK, 'center');
-      });
-      [['Masala Dosa', 'Potato masala, crisp', '₹90'], ['Idly (2 pcs)', 'Soft, steamed', '₹50'], ['Medu Vada', 'With coconut chutney', '₹40'], ['Filter Coffee', 'Strong & frothy', '₹30']].forEach((m, i) => {
-        const y = 366 + i * 82;
-        R(20, y, 350, 72, 18, '#fff', true);
-        circle(56, y + 36, 22, i % 2 ? '#fde68a' : '#fed7aa');
-        T(m[0], 90, y + 31, 14, 700, INK);
-        T(m[1], 90, y + 51, 12, 500, SUB);
-        T(m[2], 300, y + 42, 14, 800, INK, 'right');
-        R(316, y + 22, 40, 28, 10, i < 2 ? a.c1 : hexA(a.c1, 0.15));
-        T(i < 2 ? '1' : '+', 336, y + 41, 14, 800, i < 2 ? '#fff' : a.c2, 'center');
-      });
-      ctx_btn(R, T, a);
-    },
-
-    textiles({ ctx, a, R, T, pill, btn }) {
-      R(20, 168, 350, 120, 22, '#fff', true);
-      T('Cost per metre', 36, 196, 12, 600, SUB);
-      T('₹ 186.40', 36, 234, 30, 800, INK);
-      pill('Margin 18.5%', 354, 182, '#e0e7ff', '#4338ca', true);
-      const seg = [[0.42, a.c1], [0.24, '#22c55e'], [0.20, '#f59e0b'], [0.14, '#ec4899']];
-      ctx.save(); rp(ctx, 36, 254, 318, 14, 7); ctx.clip();
-      let x = 36; seg.forEach(sg => { ctx.fillStyle = sg[1]; ctx.fillRect(x, 254, 318 * sg[0], 14); x += 318 * sg[0]; });
-      ctx.restore();
-
-      R(20, 304, 350, 196, 20, '#fff', true);
-      T('Breakdown', 36, 332, 15, 800, INK);
-      [['Yarn', '₹ 78.30'], ['Dyeing', '₹ 44.70'], ['Process', '₹ 37.20'], ['Margin', '₹ 26.20']].forEach((r, i) => {
-        const y = 350 + i * 36;
-        if (i) { ctx.fillStyle = LINE; ctx.fillRect(36, y, 318, 1); }
-        R(36, y + 13, 10, 10, 3, seg[i][1]);
-        T(r[0], 56, y + 23, 13, 600, INK);
-        T(r[1], 354, y + 23, 13, 800, INK, 'right');
-      });
-
-      R(20, 516, 350, 86, 20, '#fff', true);
-      T('QC inspection', 36, 544, 12, 600, SUB);
-      T('Lot 24 · 0 defects', 36, 570, 16, 800, INK);
-      pill('Approved ✓', 354, 534, '#dcfce7', '#16a34a', true);
-      btn('Share PDF on WhatsApp', 20, 620, 350, 52, '#22c55e', '#15803d');
-    },
-
-    approval({ a, R, T, pill, btn, circle }) {
-      R(20, 168, 350, 66, 18, '#fff', true);
-      circle(50, 201, 17, hexA(a.c1, 0.15));
-      circle(50, 199, 7, a.c1); R(46, 205, 8, 4, 2, a.c1);
-      T('New request · Purchase', 78, 196, 13, 800, INK);
-      T('PO-7781 · just now', 78, 216, 12, 500, SUB);
-      const list = [
-        ['Purchase Order PO-7781', 'Purchase · ₹2,40,000'],
-        ['Leave request · 2 days', 'HR · 12–13 Jan'],
-        ['Expense claim EX-219', 'Sales · ₹8,450', true]
-      ];
-      list.forEach((it, i) => {
-        const y = 250 + i * 126;
-        R(20, y, 350, 112, 20, '#fff', true);
-        T(it[0], 36, y + 30, 15, 800, INK);
-        T(it[1], 36, y + 50, 12, 500, SUB);
-        if (it[2]) {
-          pill('Approved ✓', 36, y + 70, '#dcfce7', '#16a34a');
-          T('Signed off in 1 tap', 354, y + 85, 12, 600, SUB, 'right');
-        } else {
-          btn('Approve', 36, y + 64, 152, 34, a.c1, a.c2);
-          R(198, y + 64, 156, 34, 17, '#fee2e2');
-          T('Reject', 276, y + 86, 13, 800, '#dc2626', 'center');
-        }
-      });
-    }
-  };
-
-  function ctx_btn(R, T, a) {
-    // floating cart bar for Dosa Idly
-    R(20, 696, 350, 52, 18, a.c2);
-    T('2 items · ₹140', 40, 728, 14, 800, '#fff');
-    T('View cart →', 350, 728, 14, 800, '#fff', 'right');
-  }
-
-  const cache = {};
-  function render(key, W, H) {
-    W = W || 600; H = H || 1300;
-    const id = key + W;
-    if (cache[id]) return cache[id];
-    const c = document.createElement('canvas');
-    c.width = W; c.height = H;
-    draw(c.getContext('2d'), W, H, key);
-    return (cache[id] = c);
-  }
-  function paintAll() {
-    document.querySelectorAll('canvas[data-app]').forEach(cv => {
-      const ctx = cv.getContext('2d');
-      draw(ctx, cv.width, cv.height, cv.dataset.app);
+  // app index buttons scroll to that app
+  document.querySelectorAll('.work-index button').forEach(b => {
+    b.addEventListener('click', () => {
+      const el = document.querySelector(`.app-step[data-app="${b.dataset.app}"]`);
+      if (el) el.scrollIntoView({ behavior: 'smooth', block: 'center' });
     });
-  }
-  function clearCache() { for (const k in cache) delete cache[k]; }
+  });
 
-  window.PhoneScreens = { APPS, ORDER, render, draw, paintAll, clearCache };
-
-  paintAll();
-  if (document.fonts && document.fonts.ready) {
-    document.fonts.ready.then(() => { clearCache(); paintAll(); window.dispatchEvent(new Event('screens-ready')); });
-  }
-})();
+  // if three.js can't load, show flat mockups instead of an empty stage
+  setTimeout(() => { if (!window.__phone3d) document.body.classList.add('no-work-gl'); }, 8000);
 </script>
-
-<!-- ── PAGE SCRIPTS ── -->
-<script>
-const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-
-/* reveal on scroll */
-const obs = new IntersectionObserver(entries => {
-  entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('visible'); obs.unobserve(e.target); } });
-}, { threshold: 0.08 });
-document.querySelectorAll('.reveal').forEach(el => obs.observe(el));
-
-/* count-up */
-function countUp(el) {
-  const raw = el.textContent, target = parseFloat(raw), isDec = raw.includes('.'), suffix = raw.replace(/[\d.]/g, '');
-  const start = performance.now(), dur = 1500;
-  (function step(now) {
-    const t = Math.min((now - start) / dur, 1), v = target * (1 - Math.pow(1 - t, 3));
-    el.textContent = (isDec ? v.toFixed(2) : Math.floor(v)) + suffix;
-    if (t < 1) requestAnimationFrame(step); else el.textContent = raw;
-  })(start);
-}
-if (!reduceMotion) {
-  const statObs = new IntersectionObserver(entries => {
-    entries.forEach(e => { if (e.isIntersecting) { countUp(e.target); statObs.unobserve(e.target); } });
-  }, { threshold: 0.6 });
-  document.querySelectorAll('.stat-num').forEach(el => statObs.observe(el));
-}
-
-/* starfield */
-(function () {
-  const canvas = document.getElementById('starfield'), ctx = canvas.getContext('2d');
-  let stars = [];
-  function resize() {
-    canvas.width = innerWidth; canvas.height = innerHeight;
-    stars = Array.from({ length: Math.floor(innerWidth * innerHeight / 7000) }, () => ({
-      x: Math.random() * canvas.width, y: Math.random() * canvas.height,
-      r: Math.random() * 1.4 + 0.2, a: Math.random(), sp: Math.random() * 0.012 + 0.003, d: Math.random() > 0.5 ? 1 : -1,
-      c: Math.random() > 0.85 ? '122,168,248' : Math.random() > 0.7 ? '200,180,255' : '255,255,255'
-    }));
-  }
-  resize(); addEventListener('resize', resize);
-  function frame() {
-    ctx.clearRect(0, 0, canvas.width, canvas.height);
-    for (const s of stars) {
-      if (!reduceMotion) { s.a += s.sp * s.d; if (s.a >= 1) { s.a = 1; s.d = -1; } if (s.a <= 0.1) { s.a = 0.1; s.d = 1; } }
-      ctx.beginPath(); ctx.arc(s.x, s.y, s.r, 0, Math.PI * 2); ctx.fillStyle = `rgba(${s.c},${s.a})`; ctx.fill();
-    }
-    if (!reduceMotion) requestAnimationFrame(frame);
-  }
-  frame();
-})();
-</script>
-
-<!-- ── 3D PHONE (three.js) ── -->
 <script type="importmap">
 { "imports": {
   "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js",
   "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"
 } }
 </script>
-<script type="module">
-import * as THREE from 'three';
-import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
-
-const stage = document.getElementById('phone3d');
-const labelEl = document.getElementById('appLabel');
-const dotsEl = document.getElementById('appDots');
-const PS = window.PhoneScreens;
-const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-
-/* app switcher dots (work even if WebGL fails) */
-let current = 0, target = 0, fade = 1, lastSwitch = performance.now(), hovering = false;
-PS.ORDER.forEach((key, i) => {
-  const b = document.createElement('button');
-  b.className = 'app-dot' + (i === 0 ? ' active' : '');
-  b.style.setProperty('--dot', PS.APPS[key].c1);
-  b.setAttribute('aria-label', 'Show ' + PS.APPS[key].name);
-  b.onclick = () => go(i);
-  dotsEl.appendChild(b);
-});
-const fallbackCanvas = stage.querySelector('.phone-fallback canvas');
-function go(i) {
-  if (i === target) return;
-  current = target; target = i; fade = 0; lastSwitch = performance.now();
-  const a = PS.APPS[PS.ORDER[i]];
-  labelEl.innerHTML = `${a.name} <span>· ${a.sub}</span>`;
-  [...dotsEl.children].forEach((d, j) => d.classList.toggle('active', j === i));
-  if (fallbackCanvas) { fallbackCanvas.dataset.app = PS.ORDER[i]; PS.draw(fallbackCanvas.getContext('2d'), 600, 1300, PS.ORDER[i]); }
-}
-stage.addEventListener('pointerenter', () => hovering = true);
-stage.addEventListener('pointerleave', () => hovering = false);
-
-function roundedRectShape(w, h, r) {
-  const s = new THREE.Shape(), x = -w / 2, y = -h / 2;
-  s.moveTo(x + r, y);
-  s.lineTo(x + w - r, y); s.quadraticCurveTo(x + w, y, x + w, y + r);
-  s.lineTo(x + w, y + h - r); s.quadraticCurveTo(x + w, y + h, x + w - r, y + h);
-  s.lineTo(x + r, y + h); s.quadraticCurveTo(x, y + h, x, y + h - r);
-  s.lineTo(x, y + r); s.quadraticCurveTo(x, y, x + r, y);
-  return s;
-}
-function roundedSlab(w, h, r, depth, bevel, seg = 6) {
-  const g = new THREE.ExtrudeGeometry(roundedRectShape(w - bevel * 2, h - bevel * 2, Math.max(r - bevel, 0.01)), {
-    depth: Math.max(depth - bevel * 2, 0.001), bevelEnabled: true, bevelThickness: bevel, bevelSize: bevel,
-    bevelSegments: seg, curveSegments: 32
-  });
-  g.translate(0, 0, -(depth - bevel * 2) / 2);
-  return g;
-}
-
-function init() {
-  let renderer;
-  try {
-    renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true, powerPreference: 'high-performance' });
-  } catch (e) { return; }
-  renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
-  renderer.outputColorSpace = THREE.SRGBColorSpace;
-  renderer.toneMapping = THREE.ACESFilmicToneMapping;
-  renderer.toneMappingExposure = 1.05;
-  renderer.domElement.className = 'gl';
-  stage.appendChild(renderer.domElement);
-
-  const scene = new THREE.Scene();
-  const pmrem = new THREE.PMREMGenerator(renderer);
-  scene.environment = pmrem.fromScene(new RoomEnvironment(renderer), 0.04).texture;
-
-  const camera = new THREE.PerspectiveCamera(26, 1, 0.1, 100);
-  camera.position.set(0, 0.1, 13);
-
-  // studio lights (key + coloured rims, Blender-style three-point setup)
-  const key = new THREE.DirectionalLight(0xffffff, 1.4); key.position.set(3, 4, 6); scene.add(key);
-  const rimB = new THREE.PointLight(0x4a7ff4, 60, 30); rimB.position.set(-4, 2, -3); scene.add(rimB);
-  const rimV = new THREE.PointLight(0xa78bfa, 50, 30); rimV.position.set(4, -2.5, -2); scene.add(rimV);
-
-  // ── phone model ──
-  const SW = 1.9, SH = SW * 1300 / 600, BZ = 0.075;
-  const W = SW + BZ * 2, H = SH + BZ * 2, D = 0.26, RAD = 0.34;
-  const phone = new THREE.Group();
-
-  const frameMat = new THREE.MeshPhysicalMaterial({ color: 0x2b3140, metalness: 1, roughness: 0.22, clearcoat: 1, clearcoatRoughness: 0.1 });
-  const body = new THREE.Mesh(roundedSlab(W, H, RAD, D, 0.07, 8), frameMat);
-  phone.add(body);
-
-  const glassMat = new THREE.MeshPhysicalMaterial({ color: 0x030407, metalness: 0.2, roughness: 0.05, clearcoat: 1, clearcoatRoughness: 0.02 });
-  const front = new THREE.Mesh(new THREE.ShapeGeometry(roundedRectShape(W - 0.05, H - 0.05, RAD - 0.03), 32), glassMat);
-  front.position.z = D / 2 + 0.002; phone.add(front);
-
-  const backMat = new THREE.MeshPhysicalMaterial({ color: 0x1b2030, metalness: 0.5, roughness: 0.35, clearcoat: 1, clearcoatRoughness: 0.25 });
-  const back = new THREE.Mesh(new THREE.ShapeGeometry(roundedRectShape(W - 0.05, H - 0.05, RAD - 0.03), 32), backMat);
-  back.rotation.y = Math.PI; back.position.z = -D / 2 - 0.002; phone.add(back);
-
-  // screen texture
-  const screenCanvas = document.createElement('canvas');
-  screenCanvas.width = 600; screenCanvas.height = 1300;
-  const sctx = screenCanvas.getContext('2d');
-  const tex = new THREE.CanvasTexture(screenCanvas);
-  tex.colorSpace = THREE.SRGBColorSpace;
-  tex.anisotropy = renderer.capabilities.getMaxAnisotropy();
-  const screen = new THREE.Mesh(
-    new THREE.PlaneGeometry(SW, SH),
-    new THREE.MeshBasicMaterial({ map: tex, transparent: true, toneMapped: false })
-  );
-  screen.position.z = D / 2 + 0.004; phone.add(screen);
-
-  // glass reflection sheen over screen
-  const sheen = new THREE.Mesh(
-    new THREE.ShapeGeometry(roundedRectShape(W - 0.05, H - 0.05, RAD - 0.03), 32),
-    new THREE.MeshPhysicalMaterial({ color: 0xffffff, transparent: true, opacity: 0.06, roughness: 0, metalness: 0, clearcoat: 1 })
-  );
-  sheen.position.z = D / 2 + 0.006; phone.add(sheen);
-
-  // camera module on back
-  const camBump = new THREE.Mesh(roundedSlab(0.86, 0.86, 0.24, 0.06, 0.02, 4), backMat.clone());
-  camBump.material.color.set(0x262c3d);
-  camBump.position.set(-W / 2 + 0.58, H / 2 - 0.58, -D / 2 - 0.03); phone.add(camBump);
-  const lensRing = new THREE.MeshPhysicalMaterial({ color: 0x3a4152, metalness: 1, roughness: 0.2 });
-  const lensGlass = new THREE.MeshPhysicalMaterial({ color: 0x05060a, metalness: 0.3, roughness: 0.02, clearcoat: 1 });
-  [[-0.17, 0.17], [-0.17, -0.17], [0.19, 0.0]].forEach(([x, y], i) => {
-    const r = i === 2 ? 0.07 : 0.13;
-    const ring = new THREE.Mesh(new THREE.CylinderGeometry(r + 0.03, r + 0.03, 0.06, 40), lensRing);
-    ring.rotation.x = Math.PI / 2; ring.position.set(camBump.position.x + x, camBump.position.y + y, -D / 2 - 0.08);
-    const glass = new THREE.Mesh(new THREE.CylinderGeometry(r, r, 0.065, 40), i === 2 ? new THREE.MeshBasicMaterial({ color: 0xfff3d6 }) : lensGlass);
-    glass.rotation.x = Math.PI / 2; glass.position.copy(ring.position); glass.position.z -= 0.004;
-    phone.add(ring, glass);
-  });
-
-  // side buttons
-  const btnGeo = (h) => roundedSlab(0.05, h, 0.02, 0.09, 0.012, 2);
-  [[W / 2 + 0.012, 0.9, 0.55], [-W / 2 - 0.012, 1.15, 0.3], [-W / 2 - 0.012, 0.65, 0.42]].forEach(([x, y, h]) => {
-    const b = new THREE.Mesh(btnGeo(h), frameMat); b.rotation.y = Math.PI / 2; b.position.set(x, y, 0); phone.add(b);
-  });
-
-  phone.rotation.set(-0.05, -0.35, 0.03);
-  scene.add(phone);
-
-  // ── floating "app icon" tiles ──
-  function iconTexture(color2, glyph) {
-    const c = document.createElement('canvas'); c.width = c.height = 256;
-    const x = c.getContext('2d');
-    x.fillStyle = 'rgba(0,0,0,0)'; x.fillRect(0, 0, 256, 256);
-    x.fillStyle = '#fff'; x.strokeStyle = '#fff'; x.lineWidth = 22; x.lineCap = 'round'; x.lineJoin = 'round';
-    if (glyph === 'play') { x.beginPath(); x.moveTo(96, 70); x.lineTo(186, 128); x.lineTo(96, 186); x.closePath(); x.fill(); }
-    if (glyph === 'rupee') { x.font = '800 150px Inter, system-ui, sans-serif'; x.textAlign = 'center'; x.textBaseline = 'middle'; x.fillText('₹', 128, 136); }
-    if (glyph === 'check') { x.beginPath(); x.moveTo(70, 132); x.lineTo(112, 174); x.lineTo(190, 90); x.stroke(); }
-    if (glyph === 'bell') { x.beginPath(); x.moveTo(128, 60); x.quadraticCurveTo(70, 66, 76, 150); x.lineTo(62, 176); x.lineTo(194, 176); x.lineTo(180, 150); x.quadraticCurveTo(186, 66, 128, 60); x.fill(); x.beginPath(); x.arc(128, 194, 18, 0, Math.PI * 2); x.fill(); }
-    if (glyph === 'bolt') { x.beginPath(); x.moveTo(142, 52); x.lineTo(78, 140); x.lineTo(124, 140); x.lineTo(112, 204); x.lineTo(178, 112); x.lineTo(132, 112); x.closePath(); x.fill(); }
-    if (glyph === 'lock') { x.lineWidth = 18; x.beginPath(); x.arc(128, 108, 34, Math.PI, 0); x.stroke(); x.fillRect(80, 110, 96, 78); }
-    const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; return t;
-  }
-  const tiles = [];
-  const tileDefs = [
-    { c: 0xec4899, g: 'play',  p: [-2.0, 1.25, -0.6], s: 0.6 },
-    { c: 0x3395ff, g: 'rupee', p: [2.0, 2.15, -1.0],  s: 0.54 },
-    { c: 0xf97316, g: 'bell',  p: [-1.95, -1.0, 0.1], s: 0.56 },
-    { c: 0x14b8a6, g: 'bolt',  p: [1.95, -1.45, 0.3], s: 0.56 },
-    { c: 0x22c55e, g: 'check', p: [0.95, 2.95, -1.6],  s: 0.46 },
-    { c: 0x6366f1, g: 'lock',  p: [-1.35, -2.6, -1.0], s: 0.48 }
-  ];
-  tileDefs.forEach((d, i) => {
-    const grp = new THREE.Group();
-    const m = new THREE.Mesh(roundedSlab(d.s, d.s, d.s * 0.26, d.s * 0.28, d.s * 0.07, 5),
-      new THREE.MeshPhysicalMaterial({ color: d.c, metalness: 0.15, roughness: 0.25, clearcoat: 1, clearcoatRoughness: 0.08, emissive: d.c, emissiveIntensity: 0.12 }));
-    const icon = new THREE.Mesh(new THREE.PlaneGeometry(d.s * 0.62, d.s * 0.62),
-      new THREE.MeshBasicMaterial({ map: iconTexture(d.c, d.g), transparent: true, toneMapped: false }));
-    icon.position.z = d.s * 0.14 + 0.003;
-    grp.add(m, icon);
-    grp.position.set(...d.p);
-    grp.userData = { base: new THREE.Vector3(...d.p), phase: i * 1.3, spin: (i % 2 ? 1 : -1) * (0.25 + i * 0.04) };
-    scene.add(grp); tiles.push(grp);
-  });
-
-  // soft contact shadow
-  const shC = document.createElement('canvas'); shC.width = shC.height = 256;
-  const shX = shC.getContext('2d'); const rg = shX.createRadialGradient(128, 128, 0, 128, 128, 128);
-  rg.addColorStop(0, 'rgba(0,0,0,0.55)'); rg.addColorStop(1, 'rgba(0,0,0,0)'); shX.fillStyle = rg; shX.fillRect(0, 0, 256, 256);
-  const shadow = new THREE.Mesh(new THREE.PlaneGeometry(3.4, 1.0), new THREE.MeshBasicMaterial({ map: new THREE.CanvasTexture(shC), transparent: true, depthWrite: false }));
-  shadow.rotation.x = -Math.PI / 2; shadow.position.set(0, -H / 2 - 0.45, 0); scene.add(shadow);
-
-  // ── screen compositing (crossfade between apps) ──
-  let screens = PS.ORDER.map(k => PS.render(k));
-  window.addEventListener('screens-ready', () => { screens = PS.ORDER.map(k => PS.render(k)); paintScreen(true); });
-  let painted = -1;
-  function paintScreen(force) {
-    if (!force && fade >= 1 && painted === target) return;
-    sctx.clearRect(0, 0, 600, 1300);
-    if (fade < 1) {
-      sctx.globalAlpha = 1; sctx.drawImage(screens[current], 0, 0);
-      sctx.globalAlpha = fade; sctx.drawImage(screens[target], 0, 0);
-      sctx.globalAlpha = 1;
-    } else {
-      sctx.drawImage(screens[target], 0, 0);
-    }
-    painted = target; tex.needsUpdate = true;
-  }
-  paintScreen(true);
-
-  // ── interaction ──
-  let mx = 0, my = 0, dragging = false, lastX = 0, spin = 0, spinVel = 0;
-  window.addEventListener('pointermove', e => {
-    const r = stage.getBoundingClientRect();
-    mx = ((e.clientX - r.left) / r.width - 0.5) * 2;
-    my = ((e.clientY - r.top) / r.height - 0.5) * 2;
-    if (dragging) { const dx = e.clientX - lastX; lastX = e.clientX; spinVel = dx * 0.012; spin += spinVel; }
-  });
-  stage.addEventListener('pointerdown', e => { dragging = true; lastX = e.clientX; });
-  window.addEventListener('pointerup', () => { dragging = false; });
-
-  // ── sizing / visibility ──
-  function resize() {
-    const w = stage.clientWidth, h = stage.clientHeight;
-    renderer.setSize(w, h, false);
-    camera.aspect = w / h;
-    // keep the whole phone + tiles in frame on narrow screens
-    camera.position.z = w / h < 0.85 ? 15.5 : 13;
-    camera.updateProjectionMatrix();
-  }
-  new ResizeObserver(resize).observe(stage); resize();
-
-  let visible = true;
-  new IntersectionObserver(([e]) => { visible = e.isIntersecting; }, { threshold: 0 }).observe(stage);
-
-  const clock = new THREE.Clock();
-  let rotX = phone.rotation.x, rotY = phone.rotation.y;
-  function tick() {
-    requestAnimationFrame(tick);
-    if (!visible || document.hidden) return;
-    const t = clock.getElapsedTime();
-
-    if (!reduce && !hovering && performance.now() - lastSwitch > 3800) go((target + 1) % PS.ORDER.length);
-    if (fade < 1) fade = Math.min(1, fade + 0.05);
-    paintScreen(false);
-
-    if (!dragging) {
-      spinVel *= 0.94; spin += spinVel;
-      const nearest = Math.round(spin / (Math.PI * 2)) * Math.PI * 2;
-      if (Math.abs(spinVel) < 0.02) spin += (nearest - spin) * 0.06;
-    }
-    const sway = reduce ? 0 : Math.sin(t * 0.5) * 0.18;
-    const tY = -0.32 + sway + mx * 0.35;
-    const tX = -0.04 + my * 0.18;
-    rotY += (tY - rotY) * 0.06;
-    rotX += (tX - rotX) * 0.06;
-    phone.rotation.y = rotY + spin;
-    phone.rotation.x = rotX;
-    phone.rotation.z = reduce ? 0.03 : 0.03 + Math.sin(t * 0.7) * 0.02;
-    const bob = reduce ? 0 : Math.sin(t * 1.1) * 0.09;
-    phone.position.y = bob;
-    shadow.material.opacity = 0.75 - bob * 1.5;
-    shadow.scale.setScalar(1 - bob * 0.4);
-
-    tiles.forEach(g => {
-      const u = g.userData;
-      if (!reduce) {
-        g.position.y = u.base.y + Math.sin(t * 0.9 + u.phase) * 0.14;
-        g.position.x = u.base.x + mx * 0.12 * (u.base.z + 2);
-        g.rotation.y = Math.sin(t * u.spin + u.phase) * 0.6;
-        g.rotation.x = Math.cos(t * 0.6 + u.phase) * 0.25;
-      }
-    });
-
-    renderer.render(scene, camera);
-  }
-  tick();
-  requestAnimationFrame(() => stage.classList.add('ready'));
-}
-
-init();
-</script>
+<script type="module" src="js/phone3d.js"></script>
 </body>
 </html>
